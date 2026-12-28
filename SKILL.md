@@ -230,7 +230,7 @@ description: >
 ## 知识底座：GIStudioNote
 
 判断背后要有知识。GIStudioNote 是同系列的知识花园，有更深的讲解（概念、推导、案例）——
-[Think in Complexity 专区](https://notes.gistudio.xyz/Think/think-in-complexity) · [复杂性和适应性城市](https://notes.gistudio.xyz/Philosophy/complexity) · [涌现和城市整体的形成](https://notes.gistudio.xyz/Philosophy/emergence) · [还原论](https://notes.gistudio.xyz/Philosophy/reductionism) · [信息量、表征与「模糊的层」](https://notes.gistudio.xyz/Math/information-entropy-and-reversible-transforms) · [ABM 智能体与社会模拟](https://notes.gistudio.xyz/AI/ABM) · [图学习与城市计算](https://notes.gistudio.xyz/Graph/index)。
+[Think in Complexity 专区](https://notes.gistudio.xyz/think/think-in-complexity) · [复杂性和适应性城市](https://notes.gistudio.xyz/philosophy/complexity) · [涌现和城市整体的形成](https://notes.gistudio.xyz/philosophy/emergence) · [还原论](https://notes.gistudio.xyz/philosophy/reductionism) · [信息量、表征与「模糊的层」](https://notes.gistudio.xyz/math/information-entropy-and-reversible-transforms) · [ABM 智能体与社会模拟](https://notes.gistudio.xyz/ai/abm) · [图学习与城市计算](https://notes.gistudio.xyz/graph/index)。
 遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
 
 ## 维护：增删文献
