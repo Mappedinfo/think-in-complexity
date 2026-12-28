@@ -58,6 +58,7 @@
 
 ## 临界、标度与幂律
 
+- **Arcaute et al. (2015)** Constructing cities, deconstructing scaling laws. 用英格兰和威尔士数千种城市边界划分方案检验城市标度律：大多数城市指标随人口近似线性，指数对边界定义高度敏感、只对存在非线性相关的指标稳定；普适的城市标度律未得到证实，具体指数不宜直接用于预测。 *边界*：单一国别（英格兰和威尔士）案例；不能据此否定所有标度发现，但说明具体指数需谨慎。
 - **Bak (1996)** How nature works: The science of self-organized criticality. 用自组织临界性解释地震、物种灭绝、股市等看似不同的幂律现象，主张复杂系统会自发停在临界态附近。 *边界*：科普性论述，把大量现象归并入自组织临界性的论证较弱。
 - **Bak et al. (1987)** Self-organized criticality: An explanation of the 1/f noise. 提出自组织临界性：沙堆模型在无外部调参下自发演化到临界态，产生幂律分布的雪崩，说明复杂性可以自发出现。 *边界*：沙堆模型的幂律是模型性质，不能直接推出真实系统处于自组织临界。
 - **Barabási (2005)** The origin of bursts and heavy tails in human dynamics. 人类行为的时间统计：任务排队模型产生重尾的等待时间分布，说明人类活动不是泊松过程，而是具有突发性。 *边界*：基于电子邮件等特定数据，普适性有争议。

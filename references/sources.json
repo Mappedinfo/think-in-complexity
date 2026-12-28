@@ -6757,6 +6757,135 @@
       "caveat": "概念史综述，未给出统一的形式化定义。",
       "cite_year": "2002",
       "year_label": "2002"
+    },
+    {
+      "id": "10.1098/rsif.2014.0745",
+      "kind": "doi",
+      "theme": "临界、标度与幂律",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "Constructing cities, deconstructing scaling laws",
+        "container": "Journal of The Royal Society Interface",
+        "authors": [
+          {
+            "given": "Elsa",
+            "family": "Arcaute",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Centre for Advanced Spatial Analysis (CASA), University College London, London, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Erez",
+            "family": "Hatna",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Advanced Spatial Analysis (CASA), University College London, London, UK"
+              },
+              {
+                "name": "Center for Advanced Modeling, The Johns Hopkins University, Baltimore, MD 21209, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Peter",
+            "family": "Ferguson",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Advanced Spatial Analysis (CASA), University College London, London, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hyejin",
+            "family": "Youn",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "The Institute for New Economic Thinking at the Oxford Martin School, University of Oxford, Oxford, UK"
+              },
+              {
+                "name": "Santa Fe Institute, Santa Fe, MN 87501, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Anders",
+            "family": "Johansson",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Advanced Spatial Analysis (CASA), University College London, London, UK"
+              },
+              {
+                "name": "Department of Civil Engineering, University of Bristol, Bristol, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Michael",
+            "family": "Batty",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Centre for Advanced Spatial Analysis (CASA), University College London, London, UK"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2015,
+        "volume": "12",
+        "issue": "102",
+        "page": "20140745",
+        "publisher": "The Royal Society",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1098/rsif.2014.0745"
+      },
+      "note": "用英格兰和威尔士数千种城市边界划分方案检验城市标度律：大多数城市指标随人口近似线性，指数对边界定义高度敏感、只对存在非线性相关的指标稳定；普适的城市标度律未得到证实，具体指数不宜直接用于预测。",
+      "caveat": "单一国别（英格兰和威尔士）案例；不能据此否定所有标度发现，但说明具体指数需谨慎。"
     }
   ]
 }

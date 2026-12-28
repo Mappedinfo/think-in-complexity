@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_references.py build` 从 `sources.json` 生成，请勿手改——增删文献改 `sources.json` 后重新 build。
 > 每条的作者、年份、卷期页与 DOI 取自 Crossref / DataCite 的注册记录；HTML 注释里是 DOI 或手工条目编号。
-> 共 106 条。
+> 共 107 条。
 
 Albert, R., & Barabási, A.-L. (2002). Statistical mechanics of complex networks. *Reviews of Modern Physics*, *74*(1), 47–97. https://doi.org/10.1103/revmodphys.74.47
 <!-- 10.1103/revmodphys.74.47 -->
@@ -15,6 +15,9 @@ Allesina, S., & Tang, S. (2012). Stability criteria for complex ecosystems. *Nat
 
 Anderson, P. W. (1972). More is different. *Science*, *177*(4047), 393–396. https://doi.org/10.1126/science.177.4047.393
 <!-- 10.1126/science.177.4047.393 -->
+
+Arcaute, E., Hatna, E., Ferguson, P., Youn, H., Johansson, A., & Batty, M. (2015). Constructing cities, deconstructing scaling laws. *Journal of The Royal Society Interface*, *12*(102), 20140745. https://doi.org/10.1098/rsif.2014.0745
+<!-- 10.1098/rsif.2014.0745 -->
 
 Arenas, A., Díaz-Guilera, A., Kurths, J., Moreno, Y., & Zhou, C. (2008). Synchronization in complex networks. *Physics Reports*, *469*(3), 93–153. https://doi.org/10.1016/j.physrep.2008.09.002
 <!-- 10.1016/j.physrep.2008.09.002 -->
