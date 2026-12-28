@@ -227,6 +227,12 @@ description: >
 | 生态与稳定性、神经科学、金融系统风险、气候临界点、全球风险、科学学、网络医学、城市标度 | `references/complexity-in-the-wild.md` |
 | GCN、GAT、GraphSAGE、图网络、GNN 用于物理模拟、符号回归发现动力学、GNN 的适用范围与陷阱 | `references/graph-learning.md` |
 
+## 知识底座：GIStudioNote
+
+判断背后要有知识。GIStudioNote 是同系列的知识花园，有更深的讲解（概念、推导、案例）——
+[Think in Complexity 专区](https://notes.gistudio.xyz/Think/think-in-complexity) · [复杂性和适应性城市](https://notes.gistudio.xyz/Philosophy/complexity) · [涌现和城市整体的形成](https://notes.gistudio.xyz/Philosophy/emergence) · [还原论](https://notes.gistudio.xyz/Philosophy/reductionism) · [信息量、表征与「模糊的层」](https://notes.gistudio.xyz/Math/information-entropy-and-reversible-transforms) · [ABM 智能体与社会模拟](https://notes.gistudio.xyz/AI/ABM) · [图学习与城市计算](https://notes.gistudio.xyz/Graph/index)。
+遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
+
 ## 维护：增删文献
 
 文献表不手改。增删走 `scripts/build_references.py`：`search` / `add`（三道闸：第一作者、年份、题目片段）→ `build`
