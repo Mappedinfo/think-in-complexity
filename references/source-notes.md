@@ -144,3 +144,8 @@
 - **Strogatz (2003)** Sync: The emerging science of spontaneous order. 讲述同步现象的历史与科学：从惠更斯摆钟到萤火虫、心脏起搏细胞与社交网络，说明耦合振子自发同步是自然界与人类社会的普遍现象。 *边界*：科普著作，不能替代严格的模型分析。
 - **Strogatz (2015)** Nonlinear dynamics and chaos: With applications to physics, biology, chemistry, and engineering. 非线性动力学的标准教科书：覆盖一维流、分岔、极限环、混沌、分形与同步，强调几何直观与实际应用。 *边界*：偏入门到研究生课程，未覆盖高维与随机动力学前沿。
 
+## 研究范式综述
+
+- **Robins et al. (2007)** An introduction to exponential random graph (p*) models for social networks. ERGM（指数随机图模型，p* 模型）的方法导论：把网络结构的理论假设写成局部构型（如互惠、传递、度分布）的统计模型，用最大伪似然等方法拟合观测网络，并解释参数与模型拟合。 *边界*：面向社会网络的方法导论；ERGM 依赖模型设定与拟合收敛，参数显著不等于因果效应，退化与拟合失败在实际数据中常见。
+- **Squartini & Garlaschelli (2017)** Maximum-Entropy Networks: Pattern Detection, Network Reconstruction and Graph Combinatorics. 最大熵网络短著：以最大熵原理系统构造零模型，用于模式检测、网络重构与图组合计数，说明在给定约束（如度序列、强度）下最随机的网络如何作为统计基准。 *边界*：零模型结论依赖约束的选择与设定；它是统计基准而非生成机制，不能把「符合最大熵零模型」当作因果解释。
+

@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_references.py build` 从 `sources.json` 生成，请勿手改——增删文献改 `sources.json` 后重新 build。
 > 每条的作者、年份、卷期页与 DOI 取自 Crossref / DataCite 的注册记录；HTML 注释里是 DOI 或手工条目编号。
-> 共 107 条。
+> 共 109 条。
 
 Albert, R., & Barabási, A.-L. (2002). Statistical mechanics of complex networks. *Reviews of Modern Physics*, *74*(1), 47–97. https://doi.org/10.1103/revmodphys.74.47
 <!-- 10.1103/revmodphys.74.47 -->
@@ -247,6 +247,9 @@ Prokopenko, M., Boschetti, F., & Ryan, A. J. (2009). An information‐theoretic 
 Reynolds, C. W. (1987). Flocks, herds and schools: A distributed behavioral model. *ACM SIGGRAPH Computer Graphics*, *21*(4), 25–34. https://doi.org/10.1145/37402.37406
 <!-- 10.1145/37402.37406 -->
 
+Robins, G., Pattison, P., Kalish, Y., & Lusher, D. (2007). An introduction to exponential random graph (p*) models for social networks. *Social Networks*, *29*(2), 173–191. https://doi.org/10.1016/j.socnet.2006.08.002
+<!-- 10.1016/j.socnet.2006.08.002 -->
+
 Rosas, F. E., Mediano, P. A. M., Jensen, H. J., Seth, A. K., Barrett, A. B., Carhart-Harris, R. L., & Bor, D. (2020). Reconciling emergences: An information-theoretic approach to identify causal emergence in multivariate data. *PLOS Computational Biology*, *16*(12), e1008289. https://doi.org/10.1371/journal.pcbi.1008289
 <!-- 10.1371/journal.pcbi.1008289 -->
 
@@ -279,6 +282,9 @@ Simon, H. A. (1962). The architecture of complexity. *Proceedings of the America
 
 Sornette, D. (2000). *Critical phenomena in natural sciences: Chaos, fractals, selforganization and disorder: Concepts and tools*. Springer. https://doi.org/10.1007/978-3-662-04174-1
 <!-- 10.1007/978-3-662-04174-1 -->
+
+Squartini, T., & Garlaschelli, D. (2017). *Maximum-entropy networks: Pattern detection, network reconstruction and graph combinatorics*. Springer International Publishing. https://doi.org/10.1007/978-3-319-69438-2
+<!-- 10.1007/978-3-319-69438-2 -->
 
 Strogatz, S. H. (2000). From Kuramoto to Crawford: Exploring the onset of synchronization in populations of coupled oscillators. *Physica D: Nonlinear Phenomena*, *143*(1-4), 1–20. https://doi.org/10.1016/s0167-2789(00)00094-4
 <!-- 10.1016/s0167-2789(00)00094-4 -->

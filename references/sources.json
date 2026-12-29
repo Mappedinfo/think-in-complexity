@@ -6886,6 +6886,126 @@
       },
       "note": "用英格兰和威尔士数千种城市边界划分方案检验城市标度律：大多数城市指标随人口近似线性，指数对边界定义高度敏感、只对存在非线性相关的指标稳定；普适的城市标度律未得到证实，具体指数不宜直接用于预测。",
       "caveat": "单一国别（英格兰和威尔士）案例；不能据此否定所有标度发现，但说明具体指数需谨慎。"
+    },
+    {
+      "id": "10.1016/j.socnet.2006.08.002",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "An introduction to exponential random graph (p*) models for social networks",
+        "container": "Social Networks",
+        "authors": [
+          {
+            "given": "Garry",
+            "family": "Robins",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pip",
+            "family": "Pattison",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yuval",
+            "family": "Kalish",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Dean",
+            "family": "Lusher",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2007,
+        "volume": "29",
+        "issue": "2",
+        "page": "173-191",
+        "publisher": "Elsevier BV",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1016/j.socnet.2006.08.002"
+      },
+      "note": "ERGM（指数随机图模型，p* 模型）的方法导论：把网络结构的理论假设写成局部构型（如互惠、传递、度分布）的统计模型，用最大伪似然等方法拟合观测网络，并解释参数与模型拟合。",
+      "caveat": "面向社会网络的方法导论；ERGM 依赖模型设定与拟合收敛，参数显著不等于因果效应，退化与拟合失败在实际数据中常见。"
+    },
+    {
+      "id": "10.1007/978-3-319-69438-2",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "book",
+        "title": "Maximum-Entropy Networks: Pattern Detection, Network Reconstruction and Graph Combinatorics",
+        "container": "SpringerBriefs in Complexity",
+        "authors": [
+          {
+            "given": "Tiziano",
+            "family": "Squartini",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Diego",
+            "family": "Garlaschelli",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2017,
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "publisher": "Springer International Publishing",
+        "isbn": "9783319694368",
+        "edition": "",
+        "doi": "10.1007/978-3-319-69438-2"
+      },
+      "note": "最大熵网络短著：以最大熵原理系统构造零模型，用于模式检测、网络重构与图组合计数，说明在给定约束（如度序列、强度）下最随机的网络如何作为统计基准。",
+      "caveat": "零模型结论依赖约束的选择与设定；它是统计基准而非生成机制，不能把「符合最大熵零模型」当作因果解释。"
     }
   ]
 }
