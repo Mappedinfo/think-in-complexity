@@ -1,127 +1,94 @@
-# 集体行为：个体局部互动如何长成群体模式——从鸟群到级联与恐慌
+# Collective behavior: How local individual interactions grow into group patterns — from flocks to cascades and panic
 
-回答"为什么大家突然都这么做""某个行为为什么传不开""群体为什么会同步/踩踏""朋友间的相似是传染吗""怎么设计传播与动员"这类问题。
-用户在研究传播、社会网络、群体决策、疏散安全，或解释热点、流行与恐慌时读。
-网络上的传播阈值与级联模型在 `network-dynamics.md`；隔离与阈值模型的多主体视角在 `complex-adaptive-systems.md`；
-临界与相变在 `criticality-and-scaling.md`。
+Use this when answering questions such as “why is everyone doing this all of a sudden”, “why does a behavior fail to spread”, “why do crowds synchronize / stampede”, “is similarity among friends contagion”, and “how do you design spreading and mobilization”.
+Read it when the user is studying spreading, social networks, collective decision-making, or evacuation safety, or explaining hot topics, fads, and panic.
+Spreading thresholds and cascade models on networks are in `network-dynamics.md`; the agent-based perspective on segregation and threshold models is in `complex-adaptive-systems.md`;
+criticality and phase transitions are in `criticality-and-scaling.md`.
 
-## 核心观点
+## Core claims
 
-1. **集体行为不需要中心指挥：个体按同一条局部规则与少数邻居互动，就能产生全局有序的群体运动。** Reynolds (1987)
-   的 Boids 用分离、对齐、聚合三条规则生成逼真的鸟群与鱼群；Vicsek et al. (1995) 的自驱动粒子模型只让每个个体
-   按邻居的平均方向调整，就在噪声下出现从无序到集体定向的相变；Couzin et al. (2002) 用有限邻居的局部感知解释
-   群体转向与集体记忆。边界：这些模型简化了真实动物的感知与学习；Boids 的规则是设计出来的，不是从生物数据估计的
-   (Reynolds, 1987)。证据强度：机制层面是共识，具体物种的经验验证各有边界。
+1. **Collective behavior needs no central command: individuals following the same local rule and interacting with a few neighbors can produce globally ordered group motion.** The Boids model of Reynolds (1987) generates realistic bird flocks and fish schools with three rules — separation, alignment, cohesion; the self-propelled particle model of Vicsek et al. (1995) only has each individual adjust to the average direction of its neighbors, yet exhibits a noise-driven phase transition from disorder to collective alignment; Couzin et al. (2002) use local perception of a finite number of neighbors to explain group turning and collective memory. Boundaries: these models simplify the perception and learning of real animals; the Boids rules were designed, not estimated from biological data (Reynolds, 1987). Evidence strength: consensus at the mechanistic level; empirical validation for specific species has its own limits.
 
-2. **群体有序是一类相变：噪声、密度或耦合强度跨过阈值，系统从无序突然转为有序。** Vicsek et al. (1995) 的
-   噪声驱动有序—无序转变是群体运动的标准模型；统计物理把舆论、选民、文化传播与群体行为也放进相变与临界性的框架
-   (Castellano et al., 2009)。边界：模型里的尖锐相变对应真实群体到什么程度，需要该系统的数据检验；模型与经验
-   社会数据的距离仍大 (Castellano et al., 2009)。
+2. **Group order is a kind of phase transition: when noise, density, or coupling strength crosses a threshold, the system suddenly shifts from disorder to order.** The noise-driven order–disorder transition of Vicsek et al. (1995) is the standard model of collective motion; statistical physics also places opinion, voters, cultural transmission, and collective behavior within the framework of phase transitions and criticality (Castellano et al., 2009). Boundaries: how closely sharp transitions in models correspond to real groups requires data from the system in question; the gap between models and empirical social data remains large (Castellano et al., 2009).
 
-3. **阈值模型（threshold model）：参与取决于"多少人已经参与了"，个体阈值的分布决定结果是局部小波澜还是全面爆发。**
-   Granovetter (1978) 显示，阈值分布的一点点变化，可以让集体行为从无人响应跳到全面爆发；关键不是平均意愿，
-   而是阈值的分布与最容易被触发的那部分人。边界：阈值同质、静态的模型简化了真实决策；网络结构与动态更新会改变
-   结果 (Granovetter, 1978)。实践含义：**预测动员或骚乱先估阈值分布，不要只问平均态度。**
+3. **Threshold models: participation depends on “how many others have already participated”, and the distribution of individual thresholds determines whether the outcome is a small local ripple or a full-scale eruption.** Granovetter (1978) showed that a slight change in the threshold distribution can make collective behavior jump from no response to a full eruption; what matters is not average willingness but the distribution of thresholds and the segment most easily triggered. Boundaries: models with homogeneous, static thresholds simplify real decision-making; network structure and dynamic updating change outcomes (Granovetter, 1978). Practical implication: **to predict mobilization or riots, estimate the threshold distribution first; do not just ask about average attitudes.**
 
-4. **信息级联（informational cascade）：理性的人会忽略自己的私有信息、跟随前人，形成脆弱且易反转的"人人都这样"。** Bikhchandani et al. (1992)
-   说明，个体按顺序行动，观察到足够多的前人选择后，自己的信息不再影响决策，于是出现信息级联；时尚、文化变迁与
-   集体行为的突然转向都可由此解释。边界：依赖顺序行动与同质先验；打破级联只需少量新信息或一个不同信号
-   (Bikhchandani et al., 1992)。注意：这种"跟着走"是理性的信息推断，不是"群体愚蠢"。
+4. **Informational cascades: rational people ignore their private information and follow predecessors, producing a fragile and easily reversed “everyone is doing it”.** Bikhchandani et al. (1992) show that when individuals act in sequence and observe enough predecessors' choices, their own information no longer affects their decision, so an informational cascade arises; fashions, cultural change, and sudden reversals in collective behavior can all be explained this way. Boundaries: relies on sequential action and homogeneous priors; breaking a cascade requires only a small amount of new information or one divergent signal (Bikhchandani et al., 1992). Note: this “following the crowd” is rational information inference, not “collective stupidity”.
 
-5. **复杂传染（complex contagion）：需要多次暴露或社会强化才传播的行为，弱连接和长程边不给力，稠密局部网络与强连接更有效。**
-   Centola & Macy (2007) 指出，当行为需要多个邻居同时采纳才成立时，长弱连接反而无效；Centola (2010) 的在线社会网络
-   实验验证健康行为在强连接网络中传播更快更广。边界：该结论针对需要社会强化的行为；简单传染（一次接触就够的
-   信息或病原体）规律不同 (Centola & Macy, 2007)。实践含义：**先判断行为是简单传染还是复杂传染，再决定
-   投放弱连接还是强连接。**
+5. **Complex contagion: behaviors that need multiple exposures or social reinforcement do not spread well through weak ties and long-range edges; dense local networks and strong ties are more effective.** Centola & Macy (2007) point out that when a behavior requires several neighbors to adopt it at the same time, long weak ties are actually ineffective; the online social network experiment of Centola (2010) verified that health behaviors spread faster and wider in strong-tie networks. Boundaries: this conclusion applies to behaviors requiring social reinforcement; simple contagion (information or pathogens where one exposure suffices) follows different rules (Centola & Macy, 2007). Practical implication: **first determine whether the behavior is simple or complex contagion, then decide whether to deploy weak ties or strong ties.**
 
-6. **社会网络中的"传染"常被高估：朋友相似可以是同质性、共同环境或传染，观察数据分不开。** Christakis & Fowler (2007)
-   用 32 年纵向数据发现肥胖在朋友网络中成簇；但观察性网络存在同质性与共同环境，因果推断有争议 (Christakis & Fowler, 2007)。
-   推论：**"朋友都胖所以我胖"不是传染证据**；要用实验、准实验或动态网络模型把三者分开 (Christakis & Fowler, 2007; Centola, 2010)。
+6. **“Contagion” in social networks is often overestimated: similarity among friends can reflect homophily, shared environment, or contagion, and observational data cannot separate them.** Christakis & Fowler (2007) used 32 years of longitudinal data and found that obesity clusters in friendship networks; but observational networks contain homophily and shared environment, so causal inference is contested (Christakis & Fowler, 2007). Implication: **“my friends are fat, so I am fat” is not evidence of contagion**; experiments, quasi-experiments, or dynamic network models are needed to separate the three (Christakis & Fowler, 2007; Centola, 2010).
 
-7. **社会影响会放大不平等与不可预测性：同样的质量，先来者可能凭偶然性锁定胜局。** Salganik et al. (2006) 的人工
-   文化市场实验显示，加入社会影响后，流行度分布更不平等、更不可预测；"强者恒强"与偶然性同时起作用。边界：在线
-   音乐市场，外推到其他文化市场需谨慎 (Salganik et al., 2006)。推论：**不要从流行度反推质量，也别以为"好内容自然会赢"。**
+7. **Social influence amplifies inequality and unpredictability: with equal quality, early movers can lock in a win by chance.** The artificial cultural market experiment of Salganik et al. (2006) shows that adding social influence makes popularity distributions more unequal and less predictable; “the strong get stronger” and chance operate together. Boundaries: an online music market; extrapolating to other cultural markets requires caution (Salganik et al., 2006). Implication: **do not infer quality from popularity, and do not assume “good content will win naturally”.**
 
-8. **恐慌与疏散是"个体理性变集体灾难"的典型：从众与加速会把出口变成壅塞点。** Helbing et al. (2000) 的逃生模拟
-   显示，受困者在出口处的从众与加速会把相向人流变成壅塞与踩踏；每个个体都在做局部最优选择，宏观结果却是
-   集体次优。边界：模型参数来自有限实验，真实人群行为更复杂 (Helbing et al., 2000)。对管理的含义：改出口结构、
-   信息与引导，比要求个体"别慌"更有效【经验】。
+8. **Panic and evacuation are a classic case of “individual rationality becomes collective disaster”: conformity and acceleration turn exits into choke points.** The escape simulation of Helbing et al. (2000) shows that conformity and acceleration among trapped people at exits turn counterflowing crowds into congestion and stampedes; each individual makes a locally optimal choice, yet the macro outcome is collectively suboptimal. Boundaries: model parameters come from limited experiments; real crowd behavior is more complex (Helbing et al., 2000). Implication for management: changing exit structure, information, and guidance is more effective than telling individuals to “not panic” [Experience].
 
-9. **意见动力学：舆论、选民、文化传播可以写成统计物理模型，相变、临界与网络结构是核心变量。** Castellano et al. (2009)
-   综述了舆论、选民、文化传播与群体行为的模型，讨论相变、临界与网络效应。边界：理论模型与经验社会数据的距离仍大，
-   别把模型结论当预测 (Castellano et al., 2009)。
+9. **Opinion dynamics: public opinion, voters, and cultural transmission can be written as statistical physics models, with phase transitions, criticality, and network structure as core variables.** Castellano et al. (2009) review models of opinion, voters, cultural transmission, and collective behavior, discussing phase transitions, criticality, and network effects. Boundaries: the gap between theoretical models and empirical social data remains large; do not treat model conclusions as predictions (Castellano et al., 2009).
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**判断传播类型，再选策略**
-- 先问三个问题：行为是一次暴露就够（简单传染）还是需要多个邻居、多次暴露（复杂传染）？靠信息推断（级联）
-  还是靠社会强化？(Centola & Macy, 2007; Bikhchandani et al., 1992)
-- 简单传染：跨群体的弱连接有价值；复杂传染：优先经营强连接与稠密局部网络 (Centola & Macy, 2007; Centola, 2010)。
-- 信息级联：早期几个人的选择会被后来者放大，安排初始信号与顺序很重要；级联反转也只需要少量新信息 (Bikhchandani et al., 1992)。
+**Determine the type of contagion, then choose a strategy**
+- Ask three questions first: does the behavior require only one exposure (simple contagion) or multiple neighbors and multiple exposures (complex contagion)? Does it rely on informational inference (cascades) or social reinforcement? (Centola & Macy, 2007; Bikhchandani et al., 1992)
+- Simple contagion: weak ties across groups are valuable; complex contagion: prioritize cultivating strong ties and dense local networks (Centola & Macy, 2007; Centola, 2010).
+- Informational cascades: the choices of the first few people are amplified by later movers, so initial signals and order matter; reversing a cascade also needs only a small amount of new information (Bikhchandani et al., 1992).
 
-**预测集体行动与动员**
-- 估阈值分布，而不是平均态度：找低阈值的人、看分布最密集处；小扰动可能跨过临界质量 (Granovetter, 1978)。
-- 把网络结构纳入：局部集群与强连接决定能不能"凑够多个邻居" (Centola & Macy, 2007)。
-- 阈值与网络结构测不准时，只给区间与情景，不给点预测【经验】。
+**Predicting collective action and mobilization**
+- Estimate the threshold distribution, not average attitudes: find low-threshold people and look where the distribution is densest; small perturbations may cross the critical mass (Granovetter, 1978).
+- Bring network structure in: local clustering and strong ties determine whether “enough neighbors” can be assembled (Centola & Macy, 2007).
+- When thresholds and network structure cannot be measured precisely, give ranges and scenarios only, not point predictions [Experience].
 
-**研究社会网络中的传播**
-- 先区分同质性、共同环境与传染；观察网络的聚类不足以做因果推断 (Christakis & Fowler, 2007)。
-- 优先用随机化实验：随机分配网络结构或社会线索 (Centola, 2010; Salganik et al., 2006)。
-- 记录动态：谁在何时采纳、暴露了几次；静态快照会丢掉"多次暴露"的证据 (Centola & Macy, 2007; Centola, 2010)。
+**Studying spreading in social networks**
+- First distinguish homophily, shared environment, and contagion; clustering in observational networks is not enough for causal inference (Christakis & Fowler, 2007).
+- Prefer randomized experiments: randomize network structure or social cues (Centola, 2010; Salganik et al., 2006).
+- Record dynamics: who adopted when, and how many exposures they had; static snapshots lose the evidence of “multiple exposures” (Centola & Macy, 2007; Centola, 2010).
 
-**模拟群体运动与疏散**
-- 用局部规则模型，而不是"群体意图"叙事：对齐、吸引、排斥，或有限邻居感知 (Vicsek et al., 1995; Reynolds, 1987; Couzin et al., 2002)。
-- 展示相变：画序参量随噪声或密度变化的曲线，而不是只放几张好看的截图 (Vicsek et al., 1995)。
-- 疏散场景用模型比较出口宽度、引导信息与从众程度的影响 (Helbing et al., 2000)。
+**Simulating collective motion and evacuation**
+- Use local-rule models, not “group intention” narratives: alignment, attraction, repulsion, or finite-neighbor perception (Vicsek et al., 1995; Reynolds, 1987; Couzin et al., 2002).
+- Show the phase transition: plot the order parameter against noise or density, not just a few pretty snapshots (Vicsek et al., 1995).
+- For evacuation scenarios, use models to compare the effects of exit width, guidance information, and degree of conformity (Helbing et al., 2000).
 
-**解释热点与流行**
-- 区分"质量好"与"社会影响放大"：用随机化实验或自然实验分开 (Salganik et al., 2006)。
-- 流行度不可预测是结构性事实，不要给"下一个爆款"的确定性预测 (Salganik et al., 2006)。
-- 引用意见动力学框架时，说明它只给机制与定性趋势，不当选举或舆论预测 (Castellano et al., 2009)。
+**Explaining hot topics and fads**
+- Separate “good quality” from “amplification by social influence”: use randomized or natural experiments to distinguish them (Salganik et al., 2006).
+- Unpredictable popularity is a structural fact; do not give deterministic predictions of “the next hit” (Salganik et al., 2006).
+- When invoking opinion-dynamics frameworks, state that they only give mechanisms and qualitative trends, not predictions of elections or public opinion (Castellano et al., 2009).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 群体行为需要领导者或中心协调 | 个体按局部规则与邻居互动即可涌现全局有序 | (Vicsek et al., 1995; Reynolds, 1987) |
-| 鸟群/鱼群看起来有集体意图 | 局部规则模型里没有全局目标；集体记忆也可由有限邻居感知产生 | (Reynolds, 1987; Couzin et al., 2002) |
-| 朋友之间相似，说明行为在传染 | 同质性与共同环境也能造成聚类；观察数据难分因果 | (Christakis & Fowler, 2007) |
-| 跟大众走的人是非理性的 | 信息级联里忽略私人信息可以是理性的；问题出在信息结构 | (Bikhchandani et al., 1992) |
-| 弱连接总是传播力更强 | 只对简单传染成立；复杂传染需要多次暴露，强连接更有效 | (Centola & Macy, 2007; Centola, 2010) |
-| 行为像传染病，一次接触就传播 | 简单传染才如此；需要社会强化的行为要多次暴露 | (Centola & Macy, 2007) |
-| 复杂传染与信息级联是一回事 | 机制不同：前者靠多次暴露与社会强化，后者靠观察与信息推断 | (Centola & Macy, 2007; Bikhchandani et al., 1992) |
-| 社会影响只是让好内容更火 | 社会影响放大不平等与不可预测；流行度不反映质量 | (Salganik et al., 2006) |
-| 动员能不能成，看平均支持率 | 阈值分布的形状决定突变与否，均值会丢掉关键信息 | (Granovetter, 1978) |
-| 恐慌踩踏是因为人人都自私 | 从众与加速的局部行为即可生成出口壅塞 | (Helbing et al., 2000) |
-| 动物群体遵循复杂的等级规则 | 分离、对齐、聚合三条局部规则就能生成逼真群体运动（模型层面） | (Reynolds, 1987; Vicsek et al., 1995) |
-| 意见动力学模型能预测选举 | 模型与经验数据距离仍大；它提供机制与定性趋势 | (Castellano et al., 2009) |
+| Group behavior requires a leader or central coordination | Individuals interacting with neighbors by local rules can generate global order | (Vicsek et al., 1995; Reynolds, 1987) |
+| Flocks / fish schools seem to have collective intention | Local-rule models have no global goal; collective memory can also arise from finite-neighbor perception | (Reynolds, 1987; Couzin et al., 2002) |
+| Friends are similar, so behavior is contagious | Homophily and shared environment can also produce clustering; observational data cannot easily separate causes | (Christakis & Fowler, 2007) |
+| People who follow the crowd are irrational | Ignoring private information in an informational cascade can be rational; the problem lies in the information structure | (Bikhchandani et al., 1992) |
+| Weak ties always spread more strongly | Only true for simple contagion; complex contagion needs multiple exposures, and strong ties are more effective | (Centola & Macy, 2007; Centola, 2010) |
+| Behavior spreads like an infectious disease, with one contact | Only simple contagion works that way; behaviors needing social reinforcement require multiple exposures | (Centola & Macy, 2007) |
+| Complex contagion and informational cascades are the same thing | Different mechanisms: the former relies on multiple exposures and social reinforcement, the latter on observation and informational inference | (Centola & Macy, 2007; Bikhchandani et al., 1992) |
+| Social influence just makes good content more popular | Social influence amplifies inequality and unpredictability; popularity does not reflect quality | (Salganik et al., 2006) |
+| Whether mobilization succeeds depends on average support | The shape of the threshold distribution determines whether a sudden shift occurs; the mean loses critical information | (Granovetter, 1978) |
+| Panic stampedes happen because everyone is selfish | Local behavior — conformity and acceleration — is enough to generate exit congestion | (Helbing et al., 2000) |
+| Animal groups follow complex hierarchical rules | Three local rules — separation, alignment, cohesion — can generate realistic group motion (at the model level) | (Reynolds, 1987; Vicsek et al., 1995) |
+| Opinion-dynamics models can predict elections | The gap between models and empirical data remains large; they provide mechanisms and qualitative trends | (Castellano et al., 2009) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **复杂传染的界限**（有争议）：哪些行为需要多重暴露、需要几个邻居，模拟与实验给出了方向 (Centola & Macy, 2007; Centola, 2010)，
-  但阈值因行为而异，没有统一判据。
-- **网络传染的因果推断**（有争议）：Christakis & Fowler (2007) 的肥胖传播结论受到同质性与共同环境的质疑；
-  观察网络中的"传染"需要实验或准实验补强。
-- **动物群体模型的规则可辨识性**（前沿，初步）：Vicsek 式对齐规则与 Couzin 式有限邻居感知都能复现群体现象，
-  数据与模型之间如何一一对应仍不清楚 (Vicsek et al., 1995; Couzin et al., 2002)；Reynolds (1987) 的规则本来就是设计出来的。
-- **信息级联何时反转**（初步）：需要多少异质信息、什么顺序能打破级联，依赖先验与行动顺序的设定 (Bikhchandani et al., 1992)；
-  网络与动态结构下的扩展仍在发展。
-- **大语言模型主体与生成式社会模拟**（前沿，本表未收）：用大语言模型扮演被试做集体行为实验是近年新方向；
-  本表未收相关文献，回答中若提及需先走 add 流程核实。
-- **疏散模型与真实人群**（初步）：Helbing et al. (2000) 的参数来自有限实验，真实人群的从众、信息与身体接触更复杂；
-  用于实际场馆设计要本地校准。
-- **意见动力学与经验数据**：Castellano et al. (2009) 明确理论模型与经验数据距离仍大；用统计物理模型预测真实舆论或选举要非常克制。
+- **The limits of complex contagion** (contested): which behaviors require multiple exposures, and how many neighbors are needed; simulations and experiments give directions (Centola & Macy, 2007; Centola, 2010), but thresholds vary by behavior, and there is no unified criterion.
+- **Causal inference for network contagion** (contested): the obesity-contagion conclusion of Christakis & Fowler (2007) has been challenged on homophily and shared environment grounds; “contagion” in observational networks needs experimental or quasi-experimental support.
+- **Identifiability of rules in animal-group models** (frontier, preliminary): Vicsek-style alignment rules and Couzin-style finite-neighbor perception can both reproduce group phenomena; how data and models correspond one-to-one remains unclear (Vicsek et al., 1995; Couzin et al., 2002); the rules of Reynolds (1987) were designed in the first place.
+- **When informational cascades reverse** (preliminary): how much heterogeneous information is needed and what order breaks a cascade depend on priors and the action-order setup (Bikhchandani et al., 1992); extensions to networks and dynamic structures are still developing.
+- **LLM agents and generative social simulation** (frontier, not covered in this list): using large language models to play participants in collective-behavior experiments is a recent direction; no related literature is included in this list, and if mentioned in an answer it must first be verified through the add workflow.
+- **Evacuation models and real crowds** (preliminary): parameters in Helbing et al. (2000) come from limited experiments; conformity, information, and physical contact in real crowds are more complex; use in actual venue design requires local calibration.
+- **Opinion dynamics and empirical data**: Castellano et al. (2009) explicitly note that the gap between theoretical models and empirical data remains large; be very restrained about using statistical physics models to predict real public opinion or elections.
 
-## 引用边界
+## Citation boundaries
 
-- Vicsek et al. (1995)：恒速率与局部平均规则的极简模型，噪声与邻域大小是主要参数，不包含学习与异质速度。
-- Reynolds (1987)：图形学论文，规则是设计出来的，不是从生物数据估计的。
-- Couzin et al. (2002)：模型未包含真实动物的感知与学习细节。
-- Granovetter (1978)：阈值同质、静态模型；网络结构与动态更新会改变结果。
-- Bikhchandani et al. (1992)：依赖顺序行动与同质先验假设。
-- Centola & Macy (2007)：模拟研究；经验检验依赖具体行为。
-- Centola (2010)：单一平台与特定健康行为；外推到其他行为需谨慎。
-- Christakis & Fowler (2007)：观察性网络数据，同质性与共同环境影响，因果推断有争议。
-- Salganik et al. (2006)：在线音乐市场实验；外推到其他文化市场需谨慎。
-- Helbing et al. (2000)：模型参数来自有限实验，真实人群更复杂。
-- Castellano et al. (2009)：理论模型与经验社会数据的距离仍大。
+- Vicsek et al. (1995): a minimal model with constant speed and local averaging rules; noise and neighborhood size are the main parameters; it does not include learning or heterogeneous speeds.
+- Reynolds (1987): a graphics paper; the rules were designed, not estimated from biological data.
+- Couzin et al. (2002): the model does not include the perception and learning details of real animals.
+- Granovetter (1978): homogeneous, static threshold model; network structure and dynamic updating change the results.
+- Bikhchandani et al. (1992): relies on sequential action and homogeneous priors.
+- Centola & Macy (2007): a simulation study; empirical tests depend on the specific behavior.
+- Centola (2010): a single platform and a specific health behavior; extrapolating to other behaviors requires caution.
+- Christakis & Fowler (2007): observational network data; homophily and shared environment affect results, and causal inference is contested.
+- Salganik et al. (2006): an online music market experiment; extrapolating to other cultural markets requires caution.
+- Helbing et al. (2000): model parameters come from limited experiments; real crowds are more complex.
+- Castellano et al. (2009): the gap between theoretical models and empirical social data remains large.

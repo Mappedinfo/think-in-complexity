@@ -1,42 +1,42 @@
 # Think in Complexity
 
-像复杂科学（complexity science）与网络科学（network science）的研究者一样思考并回答问题的 skill。
+A skill for thinking and answering like a complexity science and network science researcher.
 
-涌现、自组织、临界、幂律、标度、网络结构、网络动力学、集体行为、复杂适应系统、复杂性测度、
-跨领域应用、图神经网络——先给判断，再给依据和建议；每条有依据的判断都带 APA 第 7 版引用。
-只转述文献，不放原文全文。
+Emergence, self-organization, criticality, power laws, scaling, network structure, network dynamics, collective behavior, complex adaptive systems, complexity measures,
+cross-domain applications, graph neural networks — lead with a judgment, then give the evidence and recommendations; every evidence-backed judgment carries an APA 7th edition citation.
+Paraphrase the literature only; do not reproduce source texts.
 
-> 在线预览：<https://mappedinfo.github.io/think-series/think-in-complexity/> · 系列站：<https://mappedinfo.github.io/think-series/>
+> Online preview: <https://mappedinfo.github.io/think-series/think-in-complexity/> · Series site: <https://mappedinfo.github.io/think-series/>
 
-## 内容
+## Contents
 
-| 文件 | 说明 |
+| File | Description |
 |---|---|
-| `SKILL.md` | 入口：学科世界观、核心概念速查、常见误区、常见做法、回答流程、引用规则、路由表 |
-| `references/<主题>.md` | 12 个主题文件（见下） |
-| `references/references.md` | 参考文献表（109 条，APA 第 7 版，DOI 可解析） |
-| `references/source-notes.md` | 要点卡：短引用 → 主张转述 → 引用边界 |
-| `references/sources.json` | 文献元数据快照（Crossref / DataCite 注册记录） |
-| `scripts/build_references.py` | 文献入库、生成与核对脚本 |
+| `SKILL.md` | Entry point: disciplinary worldview, core concepts at a glance, common misconceptions, common practice, answering workflow, citation rules, routing table |
+| `references/<topic>.md` | 12 topic files (see below) |
+| `references/references.md` | Reference list (109 entries, APA 7th edition, resolvable DOIs) |
+| `references/source-notes.md` | Key-point cards: short citation → paraphrase of claim → citation boundaries |
+| `references/sources.json` | Literature metadata snapshot (Crossref / DataCite registry records) |
+| `scripts/build_references.py` | Script for adding, generating, and checking references |
 
-主题文件：`research-paradigms` · `foundations` · `network-science` · `network-dynamics` · `higher-order-networks` ·
+Topic files: `research-paradigms` · `foundations` · `network-science` · `network-dynamics` · `higher-order-networks` ·
 `criticality-and-scaling` · `chaos-and-nonlinear-dynamics` · `complex-adaptive-systems` ·
 `collective-behavior` · `complexity-measures` · `complexity-in-the-wild` · `graph-learning`
 
-## 使用
+## Usage
 
-把本目录放到 ZCode 的 skill 目录（如 `~/.zcode/skills/think-in-complexity/`）即可被自动发现；
-也可以直接让 agent 读 `SKILL.md` 并按其中的路由表查阅 `references/`。
+Place this directory in ZCode's skill directory (e.g. `~/.zcode/skills/think-in-complexity/`) and it will be discovered automatically;
+you can also have an agent read `SKILL.md` directly and consult `references/` via its routing table.
 
-## 维护
+## Maintenance
 
-文献表不手改。增删文献走 `scripts/build_references.py`：
+Do not edit the reference list by hand. Add or remove references through `scripts/build_references.py`:
 
 ```
-python scripts/build_references.py search "…"     # Crossref 检索
+python scripts/build_references.py search "…"     # Crossref search
 python scripts/build_references.py add DOI --author … --year … --expect "…" --theme "…" --note "…" --caveat "…"
-python scripts/build_references.py build          # 重新生成 references.md 与 source-notes.md
-python scripts/build_references.py check          # 核对正文引用
+python scripts/build_references.py build          # regenerate references.md and source-notes.md
+python scripts/build_references.py check          # verify in-text citations
 ```
 
 ## License

@@ -1,118 +1,93 @@
-# 图学习：图神经网络能学什么、不能保证什么
+# Graph learning: What graph neural networks can learn and what they cannot guarantee
 
-回答"该不该用 GNN""GCN、GAT、GraphSAGE 怎么选""GNN 能不能当物理模拟器 / 发现动力学""为什么一深就糊、一出训练分布就崩"
-这类问题。用户在图上做节点 / 链接 / 图级预测、用图网络做科学模拟、或审一篇"GNN + 复杂系统"的文章时读。
-图的统计与零模型在 `network-science.md`，网络重构与高阶表示在 `higher-order-networks.md`。
+Read this when answering questions such as “should I use a GNN”, “how do I choose between GCN, GAT, and GraphSAGE”, “can a GNN serve as a physics simulator / discover dynamics”, and “why does it blur once deep and collapse once off the training distribution”.
+Read it when a user is doing node/link/graph-level prediction on graphs, using graph networks for scientific simulation, or reviewing an article on “GNNs + complex systems”.
+The statistics and null models of graphs are in `network-science.md`; network reconstruction and higher-order representation are in `higher-order-networks.md`.
 
-## 核心观点
+## Core claims
 
-1. **GNN（graph neural network）的关键不是"更深"，而是把关系当作归纳偏置：在邻居之间做消息传递（message passing）。**
-   Scarselli et al. (2009) 最早的图神经网络用递归信息传播与不动点迭代学习图上的函数；Battaglia et al. (2018) 的
-   "图网络"（graph network）框架把图结构当作关系归纳偏置，统一消息传递与组合泛化。**所以"数据是网络、系统很复杂"
-   不是用 GNN 的理由；先问关系是否真的携带预测所需的信息。**
+1. **The key to GNNs (graph neural networks) is not “deeper” but treating relations as an inductive bias: message passing among neighbors.** Scarselli et al. (2009), the earliest graph neural network, learns functions on graphs with recursive information propagation and fixed-point iteration; the “graph network” framework of Battaglia et al. (2018) treats graph structure as a relational inductive bias, unifying message passing and combinatorial generalization. **So “the data are a network and the system is complex” is not a reason to use a GNN; first ask whether the relations actually carry the information needed for prediction.**
 
-2. **三大主流家族在"怎么聚合邻居"和"能不能推广到新节点"上有实质差异。** GCN（graph convolutional network）用局部
-   一阶近似谱卷积做半监督节点分类，计算复杂度随边数线性增长 (Kipf & Welling, 2016)；GAT（graph attention network）
-   用注意力机制为邻居分配权重，不依赖预先指定的图卷积结构 (Veličković et al., 2017)；GraphSAGE 通过邻居采样与
-   聚合函数做归纳式（inductive）学习，可推广到训练时未见过的节点与图 (Hamilton et al., 2017)。Wu et al. (2021) 把这类
-   方法分为谱方法（spectral methods）与空间方法（spatial methods），并梳理门控、注意力、池化与自编码器等变体。
+2. **The three mainstream families differ substantially in “how neighbors are aggregated” and “whether they can generalize to new nodes”.** GCN (graph convolutional network) uses a localized first-order approximation of spectral convolution for semi-supervised node classification, with computational complexity growing linearly in the number of edges (Kipf & Welling, 2016); GAT (graph attention network) uses attention to assign weights to neighbors and does not depend on a pre-specified graph convolution structure (Veličković et al., 2017); GraphSAGE does inductive learning through neighbor sampling and aggregation functions, and can generalize to nodes and graphs not seen during training (Hamilton et al., 2017). Wu et al. (2021) divide such methods into spectral methods and spatial methods, and review variants such as gating, attention, pooling, and autoencoders.
 
-3. **消息传递 GNN 的表达力有硬上限：理论上不超过 1-WL 测试。** Xu et al. (2018) 用 Weisfeiler-Lehman 测试分析
-   GNN 的表达力：消息传递 GNN 的上限等同于 1-WL 测试，某些结构不同的图无法区分。
-   **结构辨识问题不能靠"加层、加宽"硬解决；需要区分 1-WL 区分不了的结构时，要换表示或换架构。** 关系本身是多体
-   的时候，成对图可能不够——高阶网络综述指出成对边不足以刻画群体效应 (Battiston et al., 2020)。
+3. **Message-passing GNNs have a hard ceiling on expressivity: theoretically no more than the 1-WL test.** Xu et al. (2018) analyze GNN expressivity with the Weisfeiler-Lehman test: the ceiling of message-passing GNNs equals the 1-WL test, and some graphs with different structures cannot be distinguished. **Structure discrimination problems cannot be solved by simply adding layers or width; when you need to distinguish structures that 1-WL cannot, change the representation or the architecture.** When the relation itself is many-body, a pairwise graph may be insufficient — the higher-order network review notes that pairwise edges cannot capture group effects (Battiston et al., 2020).
 
-4. **"深"不是 GNN 的优点：过平滑（over-smoothing）让层数受限。** 经典 GCN 层数浅，过平滑限制了深度
-   (Kipf & Welling, 2016)。【经验】有效配置多为浅层；要加深就得用跳跃连接、归一化等设计，而且不保证收益。
+4. **“Deep” is not a virtue of GNNs: over-smoothing limits the number of layers.** Classic GCNs have few layers, and over-smoothing limits depth (Kipf & Welling, 2016). [Experience] Effective configurations are mostly shallow; to go deeper you need designs such as skip connections and normalization, and even then gains are not guaranteed.
 
-5. **GNN 能学物理模拟，但它学的是"下一步状态"，不是物理定律。** Sanchez-Gonzalez et al. (2020) 用图网络学习
-   粒子物理模拟器，在保持平移与旋转等对称性的同时预测复杂流体与结构，速度优于传统物理引擎；边界是长时程滚动
-   误差累积、泛化到不同物理条件需验证。Cranmer et al. (2020) 把图网络先验与符号回归（symbolic regression）结合，
-   从数据中恢复力定律与哈密顿量等符号表达式；依赖先验归纳偏置，高维噪声数据适用性待验证。**"能滚动预测"与
-   "发现了定律"是两种不同的成就。**
+5. **GNNs can learn physical simulation, but what they learn is the “next state”, not physical laws.** Sanchez-Gonzalez et al. (2020) use graph networks to learn a particle physics simulator that predicts complex fluids and structures while preserving symmetries such as translation and rotation, and is faster than traditional physics engines; the boundaries are accumulation of long-horizon rollout error and the need to verify generalization to different physical conditions. Cranmer et al. (2020) combine graph network priors with symbolic regression to recover symbolic expressions such as force laws and Hamiltonians from data; this relies on prior inductive bias, and applicability to high-dimensional noisy data remains to be verified. **“Can roll out predictions” and “discovered a law” are two different achievements.**
 
-6. **"拟合得好"不等于"解释了机制"：GNN 的解释要过因果与不变性检验。** 注意力权重不一定是可解释的因果重要性
-   (Veličković et al., 2017)；1-WL 界限说明模型连某些结构都区分不了 (Xu et al., 2018)，更谈不上自动发现机制。
-   **GNN 是建模工具，不是复杂系统的自动科学发现机**——从相关到机制还要干预、对称性 / 守恒检查与符号化表达
-   (Cranmer et al., 2020)。
+6. **“Fits well” is not “explains the mechanism”: GNN explanations must pass causal and invariance checks.** Attention weights are not necessarily interpretable causal importance (Veličković et al., 2017); the 1-WL bound shows that models cannot even distinguish some structures (Xu et al., 2018), let alone automatically discover mechanisms. **GNNs are modeling tools, not automatic scientific discovery machines for complex systems** — going from correlation to mechanism still requires interventions, symmetry/conservation checks, and symbolic expression (Cranmer et al., 2020).
 
-7. **图从哪来，决定 GNN 能学到什么：观测的边、推断的边，还是完全图？** 从动力学观测重构网络需要假设生成过程，
-   例如随机块模型与连续时间马尔可夫动力学 (Peixoto, 2019)；若图本身是推断的，下游 GNN 就继承了重构误差与这些假设。
-   **"先构图、再上 GNN"的第一个风险在图里，不在模型结构里。**
+7. **Where the graph comes from determines what a GNN can learn: observed edges, inferred edges, or a complete graph?** Reconstructing a network from dynamical observations requires assumptions about the generative process, such as stochastic block models and continuous-time Markov dynamics (Peixoto, 2019); if the graph itself is inferred, the downstream GNN inherits reconstruction error and those assumptions. **The first risk of “build the graph first, then apply a GNN” lies in the graph, not in the model architecture.**
 
-8. **外推是 GNN 最薄弱的一环，而随机点切分常把它掩盖。** 归纳式设定让模型能处理训练时未见过的节点与图
-   (Hamilton et al., 2017)，但"没见过的节点 / 图"不等于"新物理条件、新尺度、分布外结构"；物理模拟的长时程
-   误差累积 (Sanchez-Gonzalez et al., 2020) 与符号回归的先验依赖 (Cranmer et al., 2020) 都说明外推要单独验证。
-   **评估按时间、图大小、条件切分，别只做随机点切分【经验】。**
+8. **Extrapolation is the weakest link of GNNs, and random point splits often hide it.** The inductive setting lets models handle nodes and graphs not seen during training (Hamilton et al., 2017), but “unseen nodes/graphs” is not the same as “new physical conditions, new scales, out-of-distribution structure”; long-horizon error accumulation in physical simulation (Sanchez-Gonzalez et al., 2020) and the prior dependence of symbolic regression (Cranmer et al., 2020) both show that extrapolation must be validated separately. **Split evaluation by time, graph size, and condition, not only by random points [Experience].**
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**要不要上 GNN**
-- 先问：节点 / 边是否真实存在、关系是否对预测有增量？关系只是伴随特征时，先跑非图基线【经验】。
-- 跑结构基线：邻居均值、度特征、标签传播、图核；GNN 打不过它们，说明问题不在模型【经验】。
-- 关系本质上是多体的（需要三个以上节点共同作用）时，成对图可能不够，考虑高阶表示 (Battiston et al., 2020)。
+**Should I use a GNN?**
+- First ask: do the nodes/edges actually exist, and do the relations add predictive value? When relations are only incidental features, run non-graph baselines first [Experience].
+- Run structural baselines: neighbor averages, degree features, label propagation, graph kernels; if a GNN cannot beat them, the problem is not the model [Experience].
+- When relations are inherently many-body (three or more nodes interacting jointly), a pairwise graph may be insufficient; consider higher-order representations (Battiston et al., 2020).
 
-**选模型**
-- 半监督节点分类的强基线：GCN (Kipf & Welling, 2016)。
-- 大图、要归纳式学习：GraphSAGE 的邻居采样 (Hamilton et al., 2017)。
-- 邻居重要性差异大：GAT (Veličković et al., 2017)；但别把注意力权重读成因果重要性。
-- 学粒子 / 场动力学：带对称性的图网络 (Sanchez-Gonzalez et al., 2020)；想要可读公式：图网络 + 符号回归 (Cranmer et al., 2020)。
+**Choosing a model**
+- Strong baseline for semi-supervised node classification: GCN (Kipf & Welling, 2016).
+- Large graphs, inductive learning needed: GraphSAGE's neighbor sampling (Hamilton et al., 2017).
+- Large differences in neighbor importance: GAT (Veličković et al., 2017); but do not read attention weights as causal importance.
+- Learning particle/field dynamics: graph networks with symmetries (Sanchez-Gonzalez et al., 2020); wanting readable formulas: graph networks + symbolic regression (Cranmer et al., 2020).
 
-**评估与调参**
-- 切分：随机点切分之外，加时间 / 图大小 / 条件切分，并报告分布外结果【经验】。
-- 层数先浅：过平滑会限制深度 (Kipf & Welling, 2016)；加深需要跳跃连接 / 归一化等设计【经验】。
-- 表达力检查：任务是否要求区分 1-WL 区分不了的结构 (Xu et al., 2018)。
-- 报告多次运行的方差；别用注意力权重当解释 (Veličković et al., 2017)。
+**Evaluation and tuning**
+- Splits: besides random point splits, add time/graph-size/condition splits and report out-of-distribution results [Experience].
+- Start shallow: over-smoothing limits depth (Kipf & Welling, 2016); going deeper requires designs such as skip connections/normalization [Experience].
+- Expressivity check: does the task require distinguishing structures that 1-WL cannot (Xu et al., 2018).
+- Report variance across multiple runs; do not use attention weights as explanations (Veličković et al., 2017).
 
-**做科学模拟 / 发现动力学**
-- 把对称性、守恒律、边界条件写进架构或损失 (Sanchez-Gonzalez et al., 2020)。
-- 报告长时程滚动误差曲线，不只报单步误差 (Sanchez-Gonzalez et al., 2020)。
-- 用符号回归把网络压成可读表达式，再与领域机制对照 (Cranmer et al., 2020)。
-- 外推测试：新的初始条件、参数区、边界条件【经验】。
-- 图未知时，先做网络重构，并报告假设与不确定性 (Peixoto, 2019)。
+**Scientific simulation / discovering dynamics**
+- Build symmetries, conservation laws, and boundary conditions into the architecture or loss (Sanchez-Gonzalez et al., 2020).
+- Report long-horizon rollout error curves, not only one-step error (Sanchez-Gonzalez et al., 2020).
+- Use symbolic regression to compress the network into readable expressions, then compare with domain mechanisms (Cranmer et al., 2020).
+- Extrapolation tests: new initial conditions, parameter regimes, boundary conditions [Experience].
+- When the graph is unknown, reconstruct the network first and report assumptions and uncertainty (Peixoto, 2019).
 
-**审稿时**
-- 图怎么构建的？边是否来自标签或未来信息（泄漏）？【经验】
-- 基线、调参预算与方差是否对等【经验】。
-- 泛化声明是否超出证据范围 (Hamilton et al., 2017; Sanchez-Gonzalez et al., 2020)。
-- 是否把注意力 / 隐层权重当成机制解释 (Veličković et al., 2017)。
+**Reviewing**
+- How is the graph constructed? Do edges come from labels or future information (leakage)? [Experience]
+- Are baselines, tuning budgets, and variance comparable? [Experience]
+- Do generalization claims exceed the evidence (Hamilton et al., 2017; Sanchez-Gonzalez et al., 2020).
+- Are attention/hidden weights treated as mechanistic explanations (Veličković et al., 2017).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| GNN 什么图都能学 | 消息传递 GNN 的表达力上限是 1-WL 测试 | (Xu et al., 2018) |
-| 层越深效果越好 | 过平滑限制深度，经典 GCN 层数浅 | (Kipf & Welling, 2016) |
-| 注意力权重就是邻居的重要性 / 因果作用 | 注意力权重不一定是可解释的因果重要性 | (Veličković et al., 2017) |
-| GNN 模拟器可以替代传统物理引擎 | 长时程误差累积，跨物理条件泛化待验证 | (Sanchez-Gonzalez et al., 2020) |
-| 模型拟合了轨迹就说明发现了物理定律 | 符号回归依赖先验归纳偏置，高维噪声待验证 | (Cranmer et al., 2020) |
-| GraphSAGE 能泛化到任何新图 | 归纳式覆盖训练时未见的节点与图；分布外条件要另测 | (Hamilton et al., 2017) |
-| GCN 就是图神经网络的起点 | 最早的 GNN 用递归传播与不动点迭代 | (Scarselli et al., 2009) |
-| 图卷积是唯一的 GNN 路线 | 谱方法与空间方法并行，变体众多 | (Wu et al., 2021) |
-| 系统是网络，所以 GNN 天然适合 | 关系是否携带信息、图从哪来、是否多体，都要单独论证 | (Battaglia et al., 2018; Battiston et al., 2020) |
-| 用 GNN 推断出的图就是真实结构 | 网络重构依赖随机块模型与马尔可夫假设 | (Peixoto, 2019) |
+| GNNs can learn any graph | The expressivity ceiling of message-passing GNNs is the 1-WL test | (Xu et al., 2018) |
+| The deeper the layers, the better | Over-smoothing limits depth; classic GCNs have few layers | (Kipf & Welling, 2016) |
+| Attention weights are the importance / causal role of neighbors | Attention weights are not necessarily interpretable causal importance | (Veličković et al., 2017) |
+| GNN simulators can replace traditional physics engines | Long-horizon error accumulates; cross-condition generalization remains to be verified | (Sanchez-Gonzalez et al., 2020) |
+| If the model fits the trajectory, it has discovered physical laws | Symbolic regression relies on prior inductive bias; high-dimensional noisy data remain to be verified | (Cranmer et al., 2020) |
+| GraphSAGE can generalize to any new graph | The inductive setting covers nodes and graphs unseen in training; out-of-distribution conditions need separate testing | (Hamilton et al., 2017) |
+| GCN is the starting point of graph neural networks | The earliest GNN used recursive propagation and fixed-point iteration | (Scarselli et al., 2009) |
+| Graph convolution is the only GNN route | Spectral and spatial methods coexist, with many variants | (Wu et al., 2021) |
+| The system is a network, so a GNN is naturally suitable | Whether relations carry information, where the graph comes from, and whether it is many-body all need separate argument | (Battaglia et al., 2018; Battiston et al., 2020) |
+| A graph inferred by a GNN is the real structure | Network reconstruction relies on stochastic block models and Markov assumptions | (Peixoto, 2019) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **表达力与性能**（前沿）：1-WL 上限是理论结果 (Xu et al., 2018)；用高阶结构、位置特征等突破上限仍在探索，
-  尚无定论【经验】。
-- **学习模拟器 vs 数值求解器**（前沿，初步证据）：Sanchez-Gonzalez et al. (2020) 展示了速度优势；但长时程稳定性、
-  物理一致性与误差界尚无共识。
-- **GNN + 符号回归**（初步证据）：Cranmer et al. (2020) 依赖先验归纳偏置；高维、噪声、非守恒系统是否适用待验证。
-- **图结构未知**（前沿）：先重构再学习 (Peixoto, 2019) 的假设较强；与表示联合学习是方向，但没有标准做法【经验】。
-- **同质化假设（homophily）**（争议）：多数 GNN 默认相连节点相似；连接异质的图上，标准 GNN 未必优于简单基线【经验】。
-- **多体 / 高阶关系**（前沿）：成对图是否足够刻画群体效应，高阶网络综述认为不够 (Battiston et al., 2020)。
+- **Expressivity and performance** (frontier): the 1-WL ceiling is a theoretical result (Xu et al., 2018); breaking past it with higher-order structures, positional features, and so on is still being explored, with no settled conclusion [Experience].
+- **Learned simulators vs. numerical solvers** (frontier, preliminary evidence): Sanchez-Gonzalez et al. (2020) demonstrate a speed advantage; but there is no consensus on long-horizon stability, physical consistency, and error bounds.
+- **GNNs + symbolic regression** (preliminary evidence): Cranmer et al. (2020) rely on prior inductive bias; whether they apply to high-dimensional, noisy, non-conservative systems remains to be verified.
+- **Unknown graph structure** (frontier): reconstruct-then-learn (Peixoto, 2019) rests on strong assumptions; joint learning with the representation is a direction, but there is no standard practice [Experience].
+- **Homophily assumption** (contested): most GNNs assume connected nodes are similar; on graphs with heterophilous connections, standard GNNs may not outperform simple baselines [Experience].
+- **Many-body / higher-order relations** (frontier): whether pairwise graphs suffice to characterize group effects — the higher-order network review argues they do not (Battiston et al., 2020).
 
-## 引用边界
+## Citation boundaries
 
-- Scarselli et al. (2009)：最早的 GNN 模型计算开销大、难训练深层；不要当成现代 GCN 的性能基线。
-- Kipf & Welling (2016)：按 arXiv 2016 版注册（ICLR 2017），年份写 2016；经典 GCN 层数浅，过平滑限制深度。
-- Veličković et al. (2017)：按 arXiv 2017 版注册（ICLR 2018）；注意力权重不一定是可解释的因果重要性。
-- Hamilton et al. (2017)：NeurIPS 2017；邻居采样会丢失部分结构信息。
-- Xu et al. (2018)：按 arXiv 2018 版注册（ICLR 2019）；理论假设理想化聚合与可数节点特征，不等于实践中一定区分不了。
-- Battaglia et al. (2018)：观点性综述，缺少统一基准的实验比较。
-- Wu et al. (2021)：综述截至 2020 年，未涵盖最新架构。
-- Sanchez-Gonzalez et al. (2020)：长时程滚动误差累积；泛化到不同物理条件需验证。
-- Cranmer et al. (2020)：依赖先验归纳偏置；高维噪声数据的适用性待验证。
-- Peixoto (2019)：假设生成过程符合特定随机块模型与连续时间马尔可夫动力学。
-- Battiston et al. (2020)：高阶结构定义与数据重构仍在发展，结论依赖所采用的表示。
+- Scarselli et al. (2009): the earliest GNN model is computationally expensive and hard to train deep; do not use it as a performance baseline for modern GCNs.
+- Kipf & Welling (2016): registered per the arXiv 2016 version (ICLR 2017), year given as 2016; classic GCNs have few layers, and over-smoothing limits depth.
+- Veličković et al. (2017): registered per the arXiv 2017 version (ICLR 2018); attention weights are not necessarily interpretable causal importance.
+- Hamilton et al. (2017): NeurIPS 2017; neighbor sampling loses some structural information.
+- Xu et al. (2018): registered per the arXiv 2018 version (ICLR 2019); the theory assumes idealized aggregation and countable node features, which does not mean practice must fail to distinguish.
+- Battaglia et al. (2018): a position review lacking experimental comparison on unified benchmarks.
+- Wu et al. (2021): the review covers work up to 2020 and does not include the latest architectures.
+- Sanchez-Gonzalez et al. (2020): long-horizon rollout error accumulates; generalization to different physical conditions needs verification.
+- Cranmer et al. (2020): relies on prior inductive bias; applicability to high-dimensional noisy data remains to be verified.
+- Peixoto (2019): assumes the generative process follows a specific stochastic block model and continuous-time Markov dynamics.
+- Battiston et al. (2020): definitions of higher-order structure and data reconstruction are still developing, and conclusions depend on the representation used.

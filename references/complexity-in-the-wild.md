@@ -1,141 +1,140 @@
-# 复杂系统方法在真实领域：什么时候网络思维有用，什么时候只是借了个说法
+# Complex-systems methods in real domains: When network thinking helps, and when it is just borrowing a phrase
 
-回答"生态 / 金融 / 气候 / 大脑 / 城市 / 科学学里，复杂系统方法到底给出了什么""这个领域该不该上网络工具"这类问题。
-用户在做跨学科应用、写项目申请，或审一篇"用复杂网络分析 X"的论文时读。
-方法定义在 `network-science.md`，级联与鲁棒性在 `network-dynamics.md`，临界与预警在 `criticality-and-scaling.md`。
+Read this when answering questions such as “what do complex-systems methods actually deliver in ecology / finance / climate / the brain / cities / science of science” and “should this domain use network tools”.
+Read when the user is doing an interdisciplinary application, writing a project proposal, or reviewing a paper that “analyzes X with complex networks”.
+Method definitions are in `network-science.md`; cascades and robustness are in `network-dynamics.md`; criticality and early warning are in `criticality-and-scaling.md`.
 
-## 核心观点
+## Core claims
 
-1. **跨领域应用的价值在"换问题"，不在"贴标签"：先把领域问题翻译成结构（网络）、动力学（规则与反馈）、尺度三件事。**
-   站得住的成果都是先指出领域理论解释不了的现象（多样性-稳定性、临界突变、系统性风险），再把相互作用结构写进模型
-   (May, 1972; Scheffer et al., 2009)。Goldenfeld & Kadanoff (1999) 提醒，不同复杂系统共享的是临界附近的标度、幂律
-   与普适类（universality classes），不是所有细节；Mitchell (2009) 也把涌现、适应与不可预测性当作共同线索，
-   而不是统一预测公式。
-   **把"复杂"当解释、当形容词用，是这类工作最常见的失败方式。**
+1. **The value of cross-domain application is in “re-posing the question”, not “sticking on a label”: first translate the domain problem into three things — structure (network), dynamics (rules and feedback), and scale.**
+   Work that holds up first identifies a phenomenon that domain theory cannot explain (diversity–stability, critical transitions, systemic risk), then writes interaction structure into the model
+   (May, 1972; Scheffer et al., 2009). Goldenfeld & Kadanoff (1999) remind us that what different complex systems share is scaling, power laws,
+   and universality classes near criticality, not all the details; Mitchell (2009) likewise treats emergence, adaptation, and unpredictability as common threads,
+   not a unified prediction formula.
+   **Using “complex” as an explanation or an adjective is the most common way this kind of work fails.**
 
-2. **生态：May (1972) 的复杂性-稳定性（complexity–stability）不是"多样 = 不稳定"的定理，而是"随机耦合的大系统
-   趋于不稳定"的条件性结果。**
-   May (1972) 用随机矩阵证明线性化随机系统中组分越多越难稳定，所以真实生态系统要稳定必须有非随机结构或约束。
-   Allesina & Tang (2012) 用随机矩阵理论重检后指出，混合相互作用类型会改变稳定性判据，捕食者-猎物型相互作用
-   可以让复杂生态比随机预期更稳定。**要稳定就(至少)需要结构——但不要把 May (1972) 引成"多样性必然破坏稳定"。**
+2. **Ecology: The complexity–stability result of May (1972) is not a theorem that “diversity = instability”, but the conditional result that “large randomly coupled systems
+   tend to be unstable”.**
+   May (1972) uses random matrices to show that in linearized random systems the more components there are, the harder stability becomes, so real ecosystems must have non-random structure or constraints to be stable.
+   Allesina & Tang (2012), re-examining the question with random-matrix theory, point out that mixed interaction types change the stability criterion, and that predator–prey type interactions
+   can make a complex ecosystem more stable than random expectation. **Stability requires structure (at least) — but do not cite May (1972) as “diversity necessarily destroys stability”.**
 
-3. **神经科学：网络把大脑变成图，但"节点怎么定、边怎么连"决定了你看到什么结构。** Bullmore & Sporns (2009) 综述
-   脑网络的小世界（small-world）、无标度（scale-free）与模块结构，把结构连接与功能连接的分析放进统一图论框架；
-   其边界很关键：成像数据的分辨率与连接定义会影响结论。Bassett & Sporns (2017) 提网络神经科学，用多尺度网络模型
-   连接分子、神经元、脑区与行为，并自述方法整合仍处于早期。**读脑网络论文，先看节点与边怎么定义，再看"小世界 /
-   无标度"的结论。**
+3. **Neuroscience: Networks turn the brain into a graph, but “how nodes are defined and how edges are connected” determines what structure you see.** Bullmore & Sporns (2009) review
+   the small-world, scale-free, and modular structure of brain networks, placing the analysis of structural and functional connectivity in a unified graph-theoretic framework;
+   their boundary is crucial: the resolution of imaging data and the definition of connections affect the conclusions. Bassett & Sporns (2017) propose network neuroscience, using multiscale network models
+   to connect molecules, neurons, brain regions, and behavior, and themselves note that methodological integration is still in its early stage. **When reading a brain-network paper, look first at how nodes and edges are defined, then at the “small-world /
+   scale-free” conclusions.**
 
-4. **金融：系统性风险（systemic risk）是网络与激励问题，不是单个机构的问题；但"银行生态系统"给出的是监管
-   方向，不是预测工具。**
-   Haldane & May (2011) 把银行系统视作生态系统：网络结构与规模异质性放大系统性风险，监管应看机构之间的相互
-   关联而非单个机构；但这是比喻性论述，缺乏细致的银行网络数据。Battiston et al. (2016) 主张监管需要复杂系统
-   视角——异质主体、网络传播与反馈使传统风险模型失效，应转向宏观审慎与压力测试；这是政策评论，具体制度建议
-   争议较大。
+4. **Finance: Systemic risk is a problem of networks and incentives, not of individual institutions; but the “banking ecosystem” offers a regulatory
+   direction, not a prediction tool.**
+   Haldane & May (2011) treat the banking system as an ecosystem: network structure and size heterogeneity amplify systemic risk, and regulation should look at the interconnections
+   among institutions rather than individual institutions; but this is a metaphorical argument lacking detailed banking-network data. Battiston et al. (2016) argue that regulation needs a complex-systems
+   perspective — heterogeneous agents, network propagation, and feedback make traditional risk models fail, so the field should move to macroprudential policy and stress testing; this is a policy commentary, and specific institutional recommendations
+   are widely contested.
 
-5. **气候：临界点（tipping point）研究给的是"有没有突变风险、看什么指标"的判断，不是阈值日期表。** Lenton et al. (2008)
-   识别气候系统中可能跨临界点的关键元素（tipping elements，如冰盖、季风、森林等），并讨论阈值与级联风险；边界是
-   阈值估计不确定性大，部分元素是否临界有争议。Scheffer et al. (2009) 总结临界转变的早期预警信号
-   （early-warning signals）：接近临界点时恢复速率变慢、方差与自相关升高；但预警信号不是充分条件，噪声与季节性
-   会产生假阳性。Scheffer et al. (2012) 说明预测何时跨越阈值仍受随机性与观测尺度限制。
+5. **Climate: Tipping-point research gives a judgment about “is there a risk of abrupt change, and which indicators to watch”, not a table of threshold dates.** Lenton et al. (2008)
+   identify key elements in the climate system that may cross tipping points (tipping elements, such as ice sheets, monsoons, forests), and discuss thresholds and cascade risk; the boundary is that
+   threshold estimates are highly uncertain and whether some elements are critical is contested. Scheffer et al. (2009) summarize early-warning signals of critical transitions:
+   near a critical point the recovery rate slows and variance and autocorrelation rise; but early-warning signals are not sufficient conditions, and noise and seasonality
+   produce false positives. Scheffer et al. (2012) explain that predicting when a threshold will be crossed is still limited by randomness and the observation scale.
 
-6. **全球互联风险：局部故障可能升级为系统性危机，但这条命题目前更多是机制论证与政策主张。** Helbing (2013) 指出
-   高度互联的金融、能源、交通与信息系统让局部故障可演变为系统性危机，需要更强的韧性治理；这是宏观评论，实证
-   机制有限。机制层面的支撑来自网络动力学：相互依存网络在级联失效下出现一阶相变、突然崩塌 (Buldyrev et al., 2010)；
-   无标度网络对随机故障鲁棒、对蓄意攻击脆弱 (Albert et al., 2000)。**两者都基于简化模型（静态拓扑、简化耦合与
-   失效规则），不能直接当风险预测。**
+6. **Globally interconnected risk: Local failures can escalate into systemic crises, but this proposition is currently more a mechanistic argument and a policy position.** Helbing (2013) points out that
+   highly interconnected financial, energy, transport, and information systems allow local failures to evolve into systemic crises, requiring stronger resilience governance; this is a macro-level commentary with limited empirical
+   mechanism. Support at the mechanistic level comes from network dynamics: interdependent networks show a first-order phase transition and sudden collapse under cascading failure (Buldyrev et al., 2010);
+   scale-free networks are robust to random failures and fragile to deliberate attacks (Albert et al., 2000). **Both are based on simplified models (static topology, simplified coupling and
+   failure rules) and cannot be used directly as risk predictions.**
 
-7. **科学学：大规模文献数据让"科学如何运行"可定量，但结论高度依赖数据库覆盖与指标选择。** Fortunato et al. (2018)
-   综述用文献数据与网络方法研究科学家职业轨迹、合作与引文网络、创新扩散与科学奖励；数据偏差（引文数据库覆盖
-   不均）与方法选择会影响结论。Wang et al. (2013) 提出用参数化函数描述单篇论文的长期引用轨迹，并指出短期难以
-   预测长期影响；模型基于特定数据库，跨领域预测有限。**用科学学结论做评价政策前，先问它是哪个数据库、哪种指标。**
+7. **Science of science: Large-scale bibliographic data make “how science works” quantifiable, but conclusions depend heavily on database coverage and indicator choice.** Fortunato et al. (2018)
+   review the use of bibliographic data and network methods to study scientists' career trajectories, collaboration and citation networks, innovation diffusion, and scientific rewards; data bias (uneven coverage of citation databases)
+   and method choice affect the conclusions. Wang et al. (2013) propose describing the long-term citation trajectory of a single paper with a parametric function, and note that short-term data predict long-term impact poorly; the model is based on a specific database, and cross-domain prediction is limited. **Before using science-of-science conclusions for evaluation policy, ask which database and which indicator it uses.**
 
-8. **网络医学（network medicine）与城市标度（urban scaling）：结构解释力强，但因果链与定义敏感是共同软肋。**
-   Barabási et al. (2011) 的网络医学认为疾病基因位于分子相互作用网络的模块中，模块间连接解释共病与药物副作用；
-   但分子网络数据不完整，因果方向难以确定。Bettencourt et al. (2007) 发现城市规模扩大时基础设施与面积呈亚线性、
-   社会经济产出与创新呈超线性，多数指标遵循幂律；边界是截面数据与特定国家的城市定义会让标度系数变化。
-   West et al. (1997) 用分形运输网络解释生物异速标度（allometric scaling，代谢率与体重的 3/4 次幂），这是理论
-   推导，后来对部分生物数据的拟合存在争议。**别把生物异速标度与城市标度当成同一条定律。**
+8. **Network medicine and urban scaling: Strong structural explanatory power, but causal chains and sensitivity to definitions are common weak spots.**
+   The network medicine of Barabási et al. (2011) holds that disease genes sit in modules of the molecular interaction network, and that connections between modules explain comorbidity and drug side effects;
+   but molecular network data are incomplete and causal direction is hard to determine. Bettencourt et al. (2007) find that as city size grows, infrastructure and area scale sublinearly
+   while socioeconomic output and innovation scale superlinearly, with most indicators following power laws; the boundary is that cross-sectional data and country-specific city definitions change the scaling coefficients.
+   West et al. (1997) explain biological allometric scaling (metabolic rate as the 3/4 power of body mass) with a fractal transport network; this is a theoretical
+   derivation, and later fits to some biological data are contested. **Do not treat biological allometric scaling and urban scaling as the same law.**
 
-9. **"韧性"（resilience）正成为跨领域的一般框架，但目前还是待检验的主张，不是现成定律。** Gao et al. (2016) 提出
-   用"节点到恢复阈值的有效距离"这一维景观预测网络崩溃与恢复，主张不同网络的弹性可用统一框架刻画；边界是依赖
-   特定动力学与近似，对高度异质或多层网络需谨慎。**跨领域借用"韧性"时，先确认自己系统的动力学是否落在该框架的
-   适用范围内。**
+9. **“Resilience” is becoming a general cross-domain framework, but it is still a claim awaiting test, not an established law.** Gao et al. (2016) propose
+   using a one-dimensional landscape — each node's effective distance to the recovery threshold — to predict network collapse and recovery, arguing that the resilience of different networks can be characterized in a unified framework; the boundary is that it relies on
+   specific dynamics and approximations and requires caution for highly heterogeneous or multilayer networks. **When borrowing “resilience” across domains, first confirm whether your system's dynamics fall within the
+   scope of that framework.**
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**判断一个领域问题值不值得上复杂系统方法**
-- 先回答四个问题：节点是什么、边是什么（何时存在）、节点上发生什么动力学、观察尺度是什么；答不出就先别建网【经验】。
-- 有没有领域理论解释不了的具体现象作为动机？没有动机的"复杂网络分析"多半只是描述性统计 (Mitchell, 2009)。
-- 先读该领域的批判性文献：很多"经典结论"是有条件的 (May, 1972; Allesina & Tang, 2012)。
+**Judging whether a domain problem is worth complex-systems methods**
+- Answer four questions first: what are the nodes, what are the edges (and when do they exist), what dynamics occur on the nodes, and what is the observation scale; if you cannot answer them, do not build a network yet [Experience].
+- Is there a concrete phenomenon that domain theory cannot explain as motivation? “Complex network analysis” without motivation is mostly descriptive statistics (Mitchell, 2009).
+- Read the critical literature in that domain first: many “classic conclusions” are conditional (May, 1972; Allesina & Tang, 2012).
 
-**读一篇"复杂系统 + X 领域"的论文，按顺序查**
-- 结构：节点与边怎么定义、数据覆盖多完整？(Bullmore & Sporns, 2009; Barabási et al., 2011)
-- 动力学：用了什么模型、简化了哪些机制？(Buldyrev et al., 2010; Allesina & Tang, 2012)
-- 尺度与定义：结论随定义 / 尺度变吗？(Bettencourt et al., 2007; Bullmore & Sporns, 2009)
-- 证据层级：是机制演示、统计关联，还是政策主张？(Battiston et al., 2016; Helbing, 2013)
+**Reading a “complex systems + X domain” paper, check in order**
+- Structure: how are nodes and edges defined, and how complete is the data coverage? (Bullmore & Sporns, 2009; Barabási et al., 2011)
+- Dynamics: what model is used, and which mechanisms are simplified? (Buldyrev et al., 2010; Allesina & Tang, 2012)
+- Scale and definitions: do conclusions change with definition / scale? (Bettencourt et al., 2007; Bullmore & Sporns, 2009)
+- Level of evidence: is it a mechanism demonstration, a statistical association, or a policy claim? (Battiston et al., 2016; Helbing, 2013)
 
-**做跨学科合作**
-- 先把变量、尺度、观测单位对齐再谈"网络"；多尺度是常态而非特例 (Bassett & Sporns, 2017)。
-- 让领域专家把已知机制写进模型结构；复杂系统方法通常补充而不是替代领域理论 (Allesina & Tang, 2012)。
-- 先承诺可检验的领域预测，再谈普适性 (Lenton et al., 2008; Scheffer et al., 2009)。
+**Cross-disciplinary collaboration**
+- Align variables, scales, and units of observation before talking about “networks”; multiscale is the norm, not the exception (Bassett & Sporns, 2017).
+- Have domain experts write known mechanisms into the model structure; complex-systems methods usually supplement rather than replace domain theory (Allesina & Tang, 2012).
+- Commit to testable domain predictions before talking about generality (Lenton et al., 2008; Scheffer et al., 2009).
 
-**给决策者写结论**
-- 分开说"结构确实存在"与"结构导致风险"；后者需要动力学与因果证据 (Haldane & May, 2011; Battiston et al., 2016)。
-- 给情景、区间与监测指标，不给单点预测或阈值日期 (Scheffer et al., 2012; Lenton et al., 2008)。
-- 预警信号是"值得进一步查"的线索，不是"确定会发生" (Scheffer et al., 2009)。
-- 引用评论类文献时标明证据层级，不要把评论写成实证定论 (Helbing, 2013; Battiston et al., 2016)。
+**Writing conclusions for decision makers**
+- Separate “the structure does exist” from “the structure causes risk”; the latter needs dynamical and causal evidence (Haldane & May, 2011; Battiston et al., 2016).
+- Give scenarios, ranges, and monitoring indicators; do not give point predictions or threshold dates (Scheffer et al., 2012; Lenton et al., 2008).
+- Early-warning signals are leads “worth investigating further”, not “certain to happen” (Scheffer et al., 2009).
+- When citing commentary literature, state the level of evidence; do not present commentary as empirical findings (Helbing, 2013; Battiston et al., 2016).
 
-**用城市或生物标度律做外推**
-- 先看指标定义与城市定义；跨国家、跨时期外推前重新估计系数 (Bettencourt et al., 2007)。
-- 不要混用生物异速标度与城市标度 (West et al., 1997; Bettencourt et al., 2007)。
+**Extrapolating with urban or biological scaling laws**
+- Look first at indicator definitions and city definitions; re-estimate coefficients before extrapolating across countries or periods (Bettencourt et al., 2007).
+- Do not mix biological allometric scaling with urban scaling (West et al., 1997; Bettencourt et al., 2007).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| May 1972 证明了生态系统越复杂越不稳定 | 这是随机矩阵 + 线性稳定性下的条件结论；相互作用类型会改变判据 | (May, 1972; Allesina & Tang, 2012) |
-| 无标度网络怕攻击，所以真实电网 / 银行网络一打就垮 | 静态拓扑与理想攻击模型，忽略负载、恢复与耦合规则 | (Albert et al., 2000; Buldyrev et al., 2010) |
-| 脑网络是小世界 / 无标度，所以大脑结构最优 | 成像分辨率与连接定义会改变结论；结构连接不等于功能 | (Bullmore & Sporns, 2009) |
-| 早期预警信号能预报临界点 | 预警信号不是充分条件，噪声与季节性会产生假阳性 | (Scheffer et al., 2009; Scheffer et al., 2012) |
-| 气候临界点有公认的阈值数字 | 阈值估计不确定，部分元素是否临界仍有争议 | (Lenton et al., 2008) |
-| 城市标度律与生物 3/4 律是同一条规律 | 对象与推导都不同；城市标度系数随定义变化 | (Bettencourt et al., 2007; West et al., 1997) |
-| 论文引用可以被模型精确预测 | 参数化模型刻画平均轨迹，短期难预测长期，依赖数据库 | (Wang et al., 2013) |
-| 疾病基因在模块里，按模块找药水到渠成 | 分子网络数据不完整，因果方向难定 | (Barabási et al., 2011) |
-| 全球互联必然放大危机 | 宏观评论，实证机制有限；机制模型高度简化 | (Helbing, 2013; Buldyrev et al., 2010) |
-| 把银行系统叫生态系统，就能用生态模型预测风险 | 比喻性论述，缺乏细致的银行网络数据 | (Haldane & May, 2011) |
+| May 1972 proved that the more complex an ecosystem, the more unstable it is | This is a conditional result under random matrices + linear stability; interaction types change the criterion | (May, 1972; Allesina & Tang, 2012) |
+| Scale-free networks are vulnerable to attack, so real power grids / banking networks collapse at the first strike | Static topology and idealized attack models; ignores loads, recovery, and coupling rules | (Albert et al., 2000; Buldyrev et al., 2010) |
+| Brain networks are small-world / scale-free, so the brain's structure is optimal | Imaging resolution and connection definitions change conclusions; structural connectivity is not function | (Bullmore & Sporns, 2009) |
+| Early-warning signals can forecast tipping points | Early-warning signals are not sufficient conditions; noise and seasonality produce false positives | (Scheffer et al., 2009; Scheffer et al., 2012) |
+| Climate tipping points have agreed threshold numbers | Threshold estimates are uncertain; whether some elements are critical is still contested | (Lenton et al., 2008) |
+| Urban scaling laws and the biological 3/4 law are the same regularity | Different objects and derivations; urban scaling coefficients change with definitions | (Bettencourt et al., 2007; West et al., 1997) |
+| Paper citations can be precisely predicted by a model | A parametric model describes the average trajectory; short-term data predict the long term poorly; depends on the database | (Wang et al., 2013) |
+| Disease genes sit in modules, so finding drugs by module is straightforward | Molecular network data are incomplete; causal direction is hard to establish | (Barabási et al., 2011) |
+| Global interconnection necessarily amplifies crises | Macro-level commentary with limited empirical mechanism; mechanistic models are highly simplified | (Helbing, 2013; Buldyrev et al., 2010) |
+| Calling the banking system an ecosystem means ecological models can predict its risk | Metaphorical argument lacking detailed banking-network data | (Haldane & May, 2011) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **复杂性-稳定性**（争议未定）：May (1972) 的结论依赖随机矩阵与线性稳定性；Allesina & Tang (2012) 表明相互作用
-  类型可以改变判据。两派的分歧在于"随机性与结构各占多少"，没有定论。
-- **气候临界点**（争议 + 前沿）：Lenton et al. (2008) 给出元素清单与阈值讨论，争议在阈值不确定、级联如何量化；
-  Scheffer et al. (2012) 承认预测何时跨越阈值仍受随机性与观测尺度限制。
-- **金融监管的复杂系统转向**（政策争议）：Battiston et al. (2016) 是政策评论，Haldane & May (2011) 是比喻性论述；
-  具体制度设计、数据与验证方法争议较大。
-- **网络神经科学的多尺度整合**（前沿，初步证据）：Bassett & Sporns (2017) 自述方法整合仍处于早期；结构连接与
-  功能连接如何对应，还没有统一答案。
-- **城市标度的普适性**（争议）：系数是否跨国家 / 跨时期稳定、城市如何定义，都会改变结论 (Bettencourt et al., 2007)。
-- **韧性的一般规律**（前沿，初步证据）：Gao et al. (2016) 提出统一框架，但依赖特定动力学与近似（要点据通识，未核全文），
-  是否普适仍在检验。
-- **网络医学的因果链**（前沿）：从模块结构到临床与药物，因果验证仍不足 (Barabási et al., 2011)。
+- **Complexity–stability** (contested, unsettled): The conclusion of May (1972) depends on random matrices and linear stability; Allesina & Tang (2012) show that interaction
+  type can change the criterion. The disagreement between the two camps is over “how much randomness versus structure”, with no settled answer.
+- **Climate tipping points** (contested + frontier): Lenton et al. (2008) give a list of elements and a discussion of thresholds; the disputes concern threshold uncertainty and how to quantify cascades;
+  Scheffer et al. (2012) acknowledge that predicting when a threshold will be crossed is still limited by randomness and the observation scale.
+- **The complex-systems turn in financial regulation** (policy dispute): Battiston et al. (2016) is a policy commentary, and Haldane & May (2011) is a metaphorical argument;
+  specific institutional design, data, and validation methods are widely contested.
+- **Multiscale integration in network neuroscience** (frontier, preliminary evidence): Bassett & Sporns (2017) themselves note that methodological integration is still in its early stage; how structural connectivity and
+  functional connectivity correspond still has no unified answer.
+- **Generality of urban scaling** (contested): Stability of coefficients across countries / periods and the definition of cities both change the conclusions (Bettencourt et al., 2007).
+- **General laws of resilience** (frontier, preliminary evidence): Gao et al. (2016) propose a unified framework, but it relies on specific dynamics and approximations (key points rest on general knowledge; full text not checked);
+  whether it is universal is still being tested.
+- **Causal chains in network medicine** (frontier): From module structure to the clinic and to drugs, causal validation remains insufficient (Barabási et al., 2011).
 
-## 引用边界
+## Citation boundaries
 
-- May (1972)：线性稳定性 + 随机矩阵假设；不是"多样性降低稳定性"的普适定律，也不能直接搬用到非线性系统。
-- Allesina & Tang (2012)：线性稳定性分析与随机矩阵假设，不能直接预测真实生态系统的崩溃。
-- Bullmore & Sporns (2009)：成像数据的分辨率与连接定义会影响结论；小世界 / 无标度不是脑功能的直接解释。
-- Bassett & Sporns (2017)：综述性文章，方法整合仍处早期，不能当成成熟方法手册。
-- Haldane & May (2011)：比喻性论述，缺乏细致的银行网络数据；不要当预测模型引用。
-- Battiston et al. (2016)：政策评论，具体制度建议争议较大。
-- Lenton et al. (2008)：阈值估计不确定性大，部分元素是否临界有争议。
-- Scheffer et al. (2009)：预警信号并非充分条件，噪声与季节性会产生假阳性。
-- Scheffer et al. (2012)：综述性文章，未给出通用的预测方法；何时跨越阈值仍受随机性与观测尺度限制。
-- Helbing (2013)：宏观评论，实证机制有限。
-- Buldyrev et al. (2010)：模型简化了耦合方式与失效传播规则。
-- Albert et al. (2000)：基于静态拓扑与理想化攻击模型，未考虑负载重分配与恢复。
-- Fortunato et al. (2018)：数据偏差（引文数据库覆盖不均）与方法选择会影响结论。
-- Wang et al. (2013)：基于特定数据库，跨领域论文的预测有限；短期难预测长期。
-- Barabási et al. (2011)：分子网络数据不完整，因果方向难以确定。
-- Bettencourt et al. (2007)：基于截面数据与特定国家的城市定义，标度系数会随定义变化。
-- West et al. (1997)：理论推导，后来对部分生物数据的拟合存在争议；不要与城市标度混用。
-- Gao et al. (2016)：依赖特定动力学与近似，对高度异质或多层网络需谨慎；要点据通识，未核全文。
+- May (1972): linear stability + random-matrix assumptions; not a universal law that “diversity reduces stability”, and cannot be transferred directly to nonlinear systems.
+- Allesina & Tang (2012): linear stability analysis and random-matrix assumptions; cannot directly predict the collapse of real ecosystems.
+- Bullmore & Sporns (2009): imaging resolution and connection definitions affect conclusions; small-world / scale-free is not a direct explanation of brain function.
+- Bassett & Sporns (2017): a review article; methodological integration is still early, and it cannot be used as a mature methods manual.
+- Haldane & May (2011): metaphorical argument lacking detailed banking-network data; do not cite as a prediction model.
+- Battiston et al. (2016): policy commentary; specific institutional recommendations are widely contested.
+- Lenton et al. (2008): threshold estimates are highly uncertain; whether some elements are critical is contested.
+- Scheffer et al. (2009): early-warning signals are not sufficient conditions; noise and seasonality produce false positives.
+- Scheffer et al. (2012): a review article; gives no general prediction method; when a threshold will be crossed is still limited by randomness and the observation scale.
+- Helbing (2013): macro-level commentary with limited empirical mechanism.
+- Buldyrev et al. (2010): the model simplifies coupling patterns and failure propagation rules.
+- Albert et al. (2000): based on static topology and idealized attack models; does not consider load redistribution and recovery.
+- Fortunato et al. (2018): data bias (uneven coverage of citation databases) and method choice affect the conclusions.
+- Wang et al. (2013): based on a specific database; cross-domain prediction of papers is limited; short-term data predict the long term poorly.
+- Barabási et al. (2011): molecular network data are incomplete; causal direction is hard to determine.
+- Bettencourt et al. (2007): based on cross-sectional data and country-specific city definitions; scaling coefficients change with definitions.
+- West et al. (1997): theoretical derivation; later fits to some biological data are contested; do not mix with urban scaling.
+- Gao et al. (2016): relies on specific dynamics and approximations; caution is needed for highly heterogeneous or multilayer networks; key points rest on general knowledge, full text not checked.

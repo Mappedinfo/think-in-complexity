@@ -1,133 +1,133 @@
-# 网络上的动力学：结构如何改变传播、同步、级联与博弈的结果
+# Dynamics on networks: How structure changes the outcomes of spreading, synchronization, cascades, and games
 
-回答"疫情/谣言会不会爆发""这张网络对攻击有多稳""为什么会同步/失稳""合作在网络上能不能活""扩散要多快"这类问题。
-用户在做网络上的传播模型、鲁棒性评估、同步分析或演化博弈时读。拓扑本身（度分布、中心性、社团）见 `network-science.md`；
-超越成对连边（高阶、多层、时序）见 `higher-order-networks.md`；集体行为的阈值模型见 `collective-behavior.md`。
+Read this when answering questions such as “will an epidemic / rumor break out”, “how robust is this network to attack”, “why does it synchronize / lose stability”, “can cooperation survive on a network”, and “how fast does diffusion go”.
+Read when the user is building spreading models on networks, doing robustness assessment, synchronization analysis, or evolutionary games. Topology itself (degree distribution, centrality, communities) is in `network-science.md`;
+beyond pairwise edges (higher-order, multilayer, temporal) is in `higher-order-networks.md`; threshold models of collective behavior are in `collective-behavior.md`.
 
-## 核心观点
+## Core claims
 
-1. **网络上的动力学结果首先由度分布的尾部决定，不是平均度。** Pastor-Satorras & Vespignani (2001) 在无标度网络上
-   发现 SIS 型传播没有非零流行阈值：重尾让低度节点被高度节点反复感染，阻断传播需要移除极大比例的节点。
-   Newman (2002) 用生成函数给出随机网络 SIR 的阈值与最终规模。**同一平均度，度分布不同，结论可以相反。**
-   证据强度：对模型类别的理论共识；换到有聚类、有关联、有时序的经验网络要重新检验。
+1. **Outcomes of dynamics on networks are determined first by the tail of the degree distribution, not by the average degree.** Pastor-Satorras & Vespignani (2001), on scale-free networks,
+   find that SIS-type spreading has no nonzero epidemic threshold: the heavy tail lets low-degree nodes be repeatedly infected by high-degree nodes, and blocking spreading requires removing a very large fraction of nodes.
+   Newman (2002) uses generating functions to give the threshold and final size of SIR on random networks. **At the same average degree, different degree distributions can give opposite conclusions.**
+   Evidence strength: theoretical consensus for the model class; must be re-checked when moving to empirical networks with clustering, correlations, or temporal ordering.
 
-2. **失效会级联，而且可以是"一阶"的：不是渐进变差，而是突然崩塌。** Watts (2002) 的全局级联模型说明：节点需要
-   多个邻居激活才被拉入，因此级联是否发生取决于激活阈值与网络结构，出现从局部失败到全局雪崩的相变。
-   Buldyrev et al. (2010) 证明相互依存的网络在递归失效下形成一阶相变，连通分量在转变点突然崩塌，比单层网络
-   脆弱得多。证据强度：模型与理论共识；细节取决于阈值异质性与耦合规则。
+2. **Failures cascade, and the cascade can be “first-order”: not gradual deterioration, but sudden collapse.** The global cascade model of Watts (2002) shows that nodes are pulled in
+   only after several neighbors are active, so whether a cascade occurs depends on activation thresholds and network structure, with a phase transition from local failure to global avalanche.
+   Buldyrev et al. (2010) prove that interdependent networks form a first-order phase transition under recursive failure, and that the connected component collapses suddenly at the transition point,
+   making them far more fragile than a single-layer network. Evidence strength: consensus on model and theory; details depend on threshold heterogeneity and coupling rules.
 
-3. **鲁棒性是双面的："对随机故障稳健"与"对蓄意攻击脆弱"是同一枚硬币的两面。** Albert et al. (2000) 发现
-   无标度网络随机移除节点后几乎不受影响，但移除少数高度节点就会迅速瓦解。原因在异质性：随机故障大概率打到
-   低度节点，定向攻击专门打枢纽。**问"这张网稳不稳"之前先问"面对哪种失效"。** 证据强度：模型共识；
-   静态拓扑、理想化攻击、未含负载重分配与恢复。
+3. **Robustness has two faces: “robust to random failure” and “fragile to deliberate attack” are two sides of the same coin.** Albert et al. (2000) find that
+   scale-free networks are almost unaffected by random node removal, but disintegrate quickly when a few high-degree nodes are removed. The reason is heterogeneity: random failures most likely hit
+   low-degree nodes, while targeted attacks aim at hubs. **Before asking “is this network stable”, ask “what kind of failure it faces”.** Evidence strength: model consensus;
+   static topology, idealized attacks, no load redistribution or recovery.
 
-4. **同步不是"连得越强越同步"：耦合强度、振子异质性与拓扑三者缺一不可。** Strogatz (2000) 梳理 Kuramoto 模型：
-   同步随耦合强度出现相变，频率分布越宽需要越强耦合。Pecora & Carroll (1998) 的主稳定性函数把网络（拉普拉斯谱）
-   与节点动力学分开：先算谱，再在单个振子方程上求同步区。Arenas et al. (2008) 综述指出拓扑、耦合方式与振子
-   异质性共同决定同步的出现与稳定性。证据强度：线性耦合模型的理论共识；高阶相互作用会改变结论。
+4. **Synchronization is not “the stronger the coupling, the more synchronized”: coupling strength, oscillator heterogeneity, and topology are all indispensable.** Strogatz (2000) reviews the Kuramoto model:
+   synchronization appears as a phase transition with coupling strength, and a wider frequency distribution requires stronger coupling. The master stability function of Pecora & Carroll (1998) separates the network (Laplacian spectrum)
+   from the node dynamics: compute the spectrum first, then find the synchronization region on the single-oscillator equation. The review of Arenas et al. (2008) points out that topology, coupling scheme, and oscillator
+   heterogeneity jointly determine the emergence and stability of synchronization. Evidence strength: theoretical consensus for linearly coupled models; higher-order interactions change the conclusions.
 
-5. **传播的机制决定哪种网络结构有利：单次暴露还是多次暴露是分水岭。** 简单传染一次接触就够，通常由度分布与
-   阈值控制 (Newman, 2002)。复杂传染需要多个邻居同时采纳：Centola & Macy (2007) 说明此时长弱连接无效，
-   稠密局部网络与强连接更有利；Centola (2010) 的在线实验验证了强连接网络中行为传播更快更广。
-   Granovetter (1978) 的阈值模型给出同一个直觉：阈值分布决定"局部骚乱"还是"全面爆发"。证据强度：
-   复杂传染有模拟与单平台实验；外推到其他行为要谨慎。
+5. **The mechanism of spreading determines which network structure is favorable: single exposure versus multiple exposure is the watershed.** Simple contagion needs only one contact and
+   is usually controlled by the degree distribution and the threshold (Newman, 2002). Complex contagion requires adoption by multiple neighbors at once: Centola & Macy (2007) show that in this case long weak ties are ineffective,
+   while dense local networks and strong ties are more favorable; the online experiment of Centola (2010) confirms that behavior spreads faster and more widely in strong-tie networks.
+   The threshold model of Granovetter (1978) gives the same intuition: the threshold distribution determines whether there is a “local disturbance” or a “full-scale outburst”. Evidence strength:
+   complex contagion has simulations and single-platform experiments; be cautious when extrapolating to other behaviors.
 
-6. **网络结构是演化博弈的机制，不只是背景。** Nowak & May (1992) 在空间格点上的囚徒困境里，合作者能通过
-   空间互惠形成斑块并存活，经典充分混合的预测（背叛占优）失效。**"合作在网络上能活"取决于结构，而结论又依赖
-   更新规则与收益参数**：同步/异步更新、收益矩阵都会改变结果。证据强度：模型结果；普适性有争议。
+6. **Network structure is a mechanism in evolutionary games, not just background.** In the prisoner's dilemma on a spatial lattice, Nowak & May (1992) show that
+   cooperators can form patches and survive through spatial reciprocity, so the classic well-mixed prediction (defection dominates) fails. **“Cooperation can survive on networks” depends on structure, and the conclusion in turn depends on
+   update rules and payoff parameters**: synchronous/asynchronous updating and the payoff matrix all change the result. Evidence strength: model results; generality is contested.
 
-7. **社会动力学共享同一套相变语言，但模型与经验数据仍有距离。** Castellano et al. (2009) 把舆论、选民、
-   文化传播与群体行为放在统一统计物理框架下，讨论相变、临界与网络效应。**能用模型解释，不等于模型已被数据
-   验证**；引用这类模型时要区分"理论预测"与"经验检验"。证据强度：综述；理论模型与实证距离仍大。
+7. **Social dynamics share the same language of phase transitions, but models and empirical data are still far apart.** Castellano et al. (2009) place opinion, voter,
+   cultural transmission, and collective behavior models in a unified statistical-physics framework, discussing phase transitions, criticality, and network effects. **Being explainable by a model does not mean the model has been
+   validated by data**; when citing such models, distinguish “theoretical prediction” from “empirical test”. Evidence strength: review; the gap between theoretical models and empirical evidence remains large.
 
-8. **扩散与混合速度由谱、度异质性与瓶颈/社团结构决定，不是平均最短路径一个数字。** Newman (2010) 与
-   Barabási (2016) 的教科书把网络上的扩散与动力学放进完整的数学框架；需要具体的到达时间分布时，直接模拟或
-   做谱分析。证据强度：教科书共识。
+8. **Diffusion and mixing speed are determined by the spectrum, degree heterogeneity, and bottleneck/community structure, not by the single number that is the average shortest path.** The textbooks of Newman (2010) and
+   Barabási (2016) place diffusion and dynamics on networks in a complete mathematical framework; when you need the actual arrival-time distribution, simulate directly or
+   do spectral analysis. Evidence strength: textbook consensus.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**先定机制，再选模型**
-- 先问三个问题：暴露一次就够还是要多次？失效是阈值型还是负荷型？关不关心同步/博弈？【经验】
-- 单次暴露的传播：用 SIR/SIS 类模型，先看度分布 (Newman, 2002; Pastor-Satorras & Vespignani, 2001)。
-- 多次暴露、需要同伴采纳：用复杂传染或阈值级联模型 (Centola & Macy, 2007; Watts, 2002)。
-- 两张网相互依赖：用相互依赖网络的递归失效模型，不要拿单层阈值外推 (Buldyrev et al., 2010)。
-- 网络与动力学一起变（行为反馈、连边重连）：静态模型不够；先明确反馈机制【经验】。
+**Fix the mechanism first, then choose the model**
+- Ask three questions first: is a single exposure enough or are multiple exposures needed? Is failure threshold-type or load-type? Do you care about synchronization / games? [Experience]
+- Spreading with single exposure: use SIR/SIS-type models, and look at the degree distribution first (Newman, 2002; Pastor-Satorras & Vespignani, 2001).
+- Multiple exposures, needing peer adoption: use complex contagion or threshold cascade models (Centola & Macy, 2007; Watts, 2002).
+- Two interdependent networks: use a recursive failure model for interdependent networks; do not extrapolate from single-layer thresholds (Buldyrev et al., 2010).
+- Network and dynamics change together (behavioral feedback, rewiring): static models are not enough; specify the feedback mechanism first [Experience].
 
-**算阈值、判断规模**
-- SIR/渗流：用生成函数或矩方法把阈值写成度分布的函数；报告一二阶矩与度关联 (Newman, 2002)。
-- 无标度、SIS 型：别假设存在非零阈值；结论对度关联与传播异质性敏感 (Pastor-Satorras & Vespignani, 2001)。
-- 级联：先写出节点被激活的邻居阈值条件，再检查网络有多少节点满足"脆弱"条件 (Watts, 2002)。
-- 检查模型假设：树状、无关联、无强聚类、无时序。强聚类或时序网络下用相应模型或直接模拟 (Newman, 2002; Holme & Saramäki, 2012)。
-- 【经验】做敏感性分析：换阈值分布、换度分布尾部、换初始种子规模，看结论是否翻转。
+**Computing thresholds and judging size**
+- SIR / percolation: use generating functions or moment methods to write the threshold as a function of the degree distribution; report first and second moments and degree correlations (Newman, 2002).
+- Scale-free, SIS-type: do not assume a nonzero threshold exists; conclusions are sensitive to degree correlations and transmission heterogeneity (Pastor-Satorras & Vespignani, 2001).
+- Cascades: first write down the neighbor-threshold condition for a node to be activated, then check how many nodes in the network satisfy the “vulnerable” condition (Watts, 2002).
+- Check model assumptions: tree-like, uncorrelated, no strong clustering, no temporal ordering. Under strong clustering or temporal networks, use the corresponding model or simulate directly (Newman, 2002; Holme & Saramäki, 2012).
+- [Experience] Run sensitivity analyses: change the threshold distribution, the degree-distribution tail, and the initial seed size, and see whether conclusions flip.
 
-**鲁棒性与攻击评估**
-- 随机故障与定向攻击都做：报告不同移除比例下的剩余连通性 (Albert et al., 2000)。
-- 别把"随机故障下稳健"写成"网络安全"：攻击者专挑高度节点 (Albert et al., 2000)。
-- 相互依赖系统做递归失效模拟，注意一阶崩塌；不要用单层渗流阈值估算 (Buldyrev et al., 2010)。
-- 静态模型不含负载重分配与恢复；做工程评估时补上负载与修复时间 (Albert et al., 2000)。
+**Robustness and attack assessment**
+- Do both random failure and targeted attack: report the remaining connectivity at different removal fractions (Albert et al., 2000).
+- Do not write “robust to random failure” as “network security”: attackers target high-degree nodes (Albert et al., 2000).
+- For interdependent systems, run recursive-failure simulations and watch for first-order collapse; do not estimate with single-layer percolation thresholds (Buldyrev et al., 2010).
+- Static models omit load redistribution and recovery; add loads and repair times for engineering assessments (Albert et al., 2000).
 
-**同步分析**
-- 线性耦合：用主稳定性函数。先算拉普拉斯谱，再在单振子方程上找同步区 (Pecora & Carroll, 1998)。
-- Kuramoto 类：报告耦合强度、频率分布宽度与同步序参量；异质性越大通常需要越强耦合 (Strogatz, 2000; Arenas et al., 2008)。
-- 报告图的类型（加权/二值、有向/无向）、更新方式与延迟；这些改变同步判据 (Arenas et al., 2008)。
-- 【经验】别把全连接/Kuramoto 的临界耦合直接套到稀疏异质网络；先做数值实验。
+**Synchronization analysis**
+- Linear coupling: use the master stability function. Compute the Laplacian spectrum first, then find the synchronization region on the single-oscillator equation (Pecora & Carroll, 1998).
+- Kuramoto-type: report coupling strength, frequency-distribution width, and the synchronization order parameter; greater heterogeneity usually requires stronger coupling (Strogatz, 2000; Arenas et al., 2008).
+- Report the graph type (weighted/binary, directed/undirected), update scheme, and delays; these change the synchronization criterion (Arenas et al., 2008).
+- [Experience] Do not apply the critical coupling of all-to-all / Kuramoto directly to sparse heterogeneous networks; run numerical experiments first.
 
-**演化博弈**
-- 把充分混合的结果当零假设，再在目标网络上做空间/网络博弈 (Nowak & May, 1992)。
-- 报告更新规则、收益矩阵、网络类型与初始条件；结论依赖它们 (Nowak & May, 1992)。
-- 【经验】做规则与参数敏感性分析；一次格点模拟的"合作存活"不等于一般结论。
+**Evolutionary games**
+- Treat the well-mixed result as the null hypothesis, then run spatial / network games on the target network (Nowak & May, 1992).
+- Report the update rule, payoff matrix, network type, and initial conditions; the conclusions depend on them (Nowak & May, 1992).
+- [Experience] Run sensitivity analyses over rules and parameters; “cooperation survives” in one lattice simulation is not a general conclusion.
 
-**社会动力学与意见传播**
-- 明确模型类型（选民、舆论、文化传播）与序参量，再谈"临界" (Castellano et al., 2009)。
-- 用调查/实验数据对照；模型拟合不自动等于验证 (Castellano et al., 2009)。
-- 【经验】把"网络效应"与"个体异质性"分开检验，否则无法判断机制。
+**Social dynamics and opinion spreading**
+- Specify the model type (voter, opinion, cultural transmission) and the order parameter before talking about “criticality” (Castellano et al., 2009).
+- Compare against survey / experimental data; model fitting is not automatically validation (Castellano et al., 2009).
+- [Experience] Test “network effects” and “individual heterogeneity” separately; otherwise the mechanism cannot be identified.
 
-**扩散与随机游走**
-- 需要到达时间/覆盖时间：直接用目标网络做模拟或谱分析，不从平均最短路径外推 (Newman, 2010; Barabási, 2016)。
-- 报告度分布、社团结构、是否有向/加权；这些决定扩散行为 (Newman, 2010; Barabási, 2016)。
+**Diffusion and random walks**
+- When you need arrival time / cover time: simulate on the target network directly or do spectral analysis; do not extrapolate from the average shortest path (Newman, 2010; Barabási, 2016).
+- Report the degree distribution, community structure, and whether the network is directed / weighted; these determine diffusion behavior (Newman, 2010; Barabási, 2016).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 无标度网络上什么传播都会爆发 | 阈值消失依赖 SIS 型重复感染与无关联假设；SIR、聚类与时序网络仍可有阈值 | (Pastor-Satorras & Vespignani, 2001; Newman, 2002) |
-| 随机故障下稳健，说明网络安全 | 对定向攻击高度脆弱，二者是一体两面 | (Albert et al., 2000) |
-| 连接越多，级联风险一定越大 | 阈值级联中过度连接反而让邻居比例难达阈值；相互依赖则会放大 | (Watts, 2002; Buldyrev et al., 2010) |
-| 只要耦合足够强，任何网络都会同步 | 同步区由拓扑谱与节点动力学共同决定，存在稳定与不稳定区间 | (Pecora & Carroll, 1998; Arenas et al., 2008) |
-| 囚徒困境里合作注定失败 | 空间网络通过互惠让合作斑块存活；但依赖更新规则与收益 | (Nowak & May, 1992) |
-| 信息和行为传播和病菌一样，一次接触就够 | 复杂传染需要多次/多邻居暴露，长弱连接反而无效 | (Centola & Macy, 2007; Centola, 2010) |
-| 平均度相同的网络动力学相同 | 阈值与最终规模由度分布（含尾部）决定 | (Newman, 2002; Pastor-Satorras & Vespignani, 2001) |
-| 单层网络的阈值可直接用于相互依赖系统 | 相互依赖导致递归失效与一阶突变 | (Buldyrev et al., 2010) |
-| 社会动力学模型已经能预测舆论 | 模型与经验数据的距离仍大 | (Castellano et al., 2009) |
-| 把时间聚合掉不影响传播结论 | 时序会改变传播、同步与级联 | (Holme & Saramäki, 2012) |
+| Everything spreads and breaks out on scale-free networks | Threshold vanishing depends on SIS-type reinfection and the uncorrelated assumption; SIR, clustering, and temporal networks can still have thresholds | (Pastor-Satorras & Vespignani, 2001; Newman, 2002) |
+| Robust to random failure means the network is secure | Highly fragile to targeted attack; the two are two sides of one coin | (Albert et al., 2000) |
+| More connections always mean greater cascade risk | In threshold cascades, over-connection actually makes it harder for the neighbor fraction to reach the threshold; interdependence amplifies | (Watts, 2002; Buldyrev et al., 2010) |
+| If coupling is strong enough, any network will synchronize | The synchronization region is determined jointly by the topology spectrum and node dynamics; stable and unstable intervals exist | (Pecora & Carroll, 1998; Arenas et al., 2008) |
+| Cooperation is doomed in the prisoner's dilemma | Spatial networks let cooperation patches survive through reciprocity; but it depends on update rules and payoffs | (Nowak & May, 1992) |
+| Information and behavior spread like germs: one contact is enough | Complex contagion needs multiple / multi-neighbor exposures; long weak ties are ineffective | (Centola & Macy, 2007; Centola, 2010) |
+| Networks with the same average degree have the same dynamics | Threshold and final size are determined by the degree distribution (including its tail) | (Newman, 2002; Pastor-Satorras & Vespignani, 2001) |
+| Single-layer network thresholds can be used directly for interdependent systems | Interdependence leads to recursive failure and a first-order jump | (Buldyrev et al., 2010) |
+| Social dynamics models can already predict opinion | The gap between models and empirical data remains large | (Castellano et al., 2009) |
+| Aggregating away time does not affect spreading conclusions | Temporal ordering changes spreading, synchronization, and cascades | (Holme & Saramäki, 2012) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **无标度网络的阈值是否真的消失**（两派意见）：Pastor-Satorras & Vespignani (2001) 的模型给出零阈值；但真实网络
-  的度关联、聚类、社团与行为反馈会改变阈值，模型假设不成立时结论要收回。争论的是"模型外推到真实传播有多远"。
-- **网络结构促进合作的条件**（有争议）：Nowak & May (1992) 证明空间互惠能让合作存活；但结果依赖更新规则、
-  收益参数与网络类型，结构在什么条件下真正促进合作没有统一结论。
-- **同步的最优拓扑**（前沿）：Arenas et al. (2008) 综述中不同拓扑与耦合方式的结论并不一致；高阶相互作用
-  (Battiston et al., 2021) 提示成对模型可能漏掉爆炸式同步与双稳态。
-- **复杂传染的经验边界**（初步）：Centola & Macy (2007) 基于模拟，Centola (2010) 是单一平台、单一行为的实验；
-  外推到其他行为与平台仍在检验中。
-- **相互依赖网络的实证校准**（初步）：Buldyrev et al. (2010) 简化了耦合方式与失效传播规则，真实基础设施的
-  参数与耦合结构难以标定。
-- **社会动力学的经验检验**：Castellano et al. (2009) 承认理论模型与经验社会数据的距离仍大。
+- **Does the threshold on scale-free networks really vanish** (two camps): The model of Pastor-Satorras & Vespignani (2001) gives a zero threshold; but degree correlations, clustering, communities, and behavioral feedback in real networks
+  change the threshold, and the conclusion must be retracted when the model assumptions fail. What is at stake is “how far the model extrapolates to real spreading”.
+- **Conditions under which network structure promotes cooperation** (contested): Nowak & May (1992) prove that spatial reciprocity can let cooperation survive; but the result depends on update rules,
+  payoff parameters, and network type, and there is no unified conclusion on when structure genuinely promotes cooperation.
+- **Optimal topology for synchronization** (frontier): In the review of Arenas et al. (2008), conclusions for different topologies and coupling schemes are not consistent; higher-order interactions
+  (Battiston et al., 2021) suggest that pairwise models may miss explosive synchronization and bistability.
+- **Empirical boundaries of complex contagion** (preliminary): Centola & Macy (2007) is simulation-based, and Centola (2010) is an experiment on a single platform and a single behavior;
+  extrapolation to other behaviors and platforms is still being tested.
+- **Empirical calibration of interdependent networks** (preliminary): Buldyrev et al. (2010) simplifies coupling patterns and failure propagation rules; the parameters and coupling structure of real infrastructure
+  are hard to calibrate.
+- **Empirical tests of social dynamics**: Castellano et al. (2009) acknowledge that the gap between theoretical models and empirical social data remains large.
 
-## 引用边界
+## Citation boundaries
 
-- Pastor-Satorras & Vespignani (2001)：假设无关联网络与均匀传播；只直接适用于 SIS 型重复感染；行为反馈会改变阈值。
-- Newman (2002)：随机网络、局部树状、均匀混合；强聚类与时序网络不适用。
-- Albert et al. (2000)：静态拓扑与理想化攻击；未考虑负载重分配与恢复；不要把"对随机故障鲁棒"读成"安全"。
-- Buldyrev et al. (2010)：简化了层间耦合方式与失效传播规则；具体临界点依赖模型设定。
-- Watts (2002)：简化了阈值异质性与网络相关性；给出的是机制，不是具体系统的预测。
-- Nowak & May (1992)：规则晶格上的同步更新模型；结论依赖更新规则与收益参数。
-- Pecora & Carroll (1998)：只适用于可分离的线性耦合与特定同步流形；非线性耦合要另分析。
-- Strogatz (2000)：以均值场与全连接耦合为主，网络拓扑讨论有限。
-- Arenas et al. (2008)：综述覆盖到 2008 年，未包括高阶相互作用。
-- Centola & Macy (2007)：基于模拟；经验检验依赖具体行为。Centola (2010)：单一平台与特定行为，外推需谨慎。
-- Granovetter (1978)：阈值同质与静态模型简化了真实参与决策。
-- Castellano et al. (2009)：理论模型与经验社会数据仍有距离。
-- Holme & Saramäki (2012)：时序网络的统计检验与模型比较仍不成熟（细节见 `higher-order-networks.md`）。
-- Newman (2010)、Barabási (2016)：教科书框架，具体结论要看你用的动力学与网络条件。
+- Pastor-Satorras & Vespignani (2001): assumes uncorrelated networks and homogeneous transmission; directly applies only to SIS-type reinfection; behavioral feedback changes the threshold.
+- Newman (2002): random networks, locally tree-like, homogeneous mixing; not applicable to strongly clustered or temporal networks.
+- Albert et al. (2000): static topology and idealized attacks; does not consider load redistribution and recovery; do not read “robust to random failure” as “secure”.
+- Buldyrev et al. (2010): simplifies interlayer coupling and failure propagation rules; the specific critical point depends on model settings.
+- Watts (2002): simplifies threshold heterogeneity and network correlations; gives a mechanism, not a prediction for a specific system.
+- Nowak & May (1992): synchronous updating on regular lattices; conclusions depend on update rules and payoff parameters.
+- Pecora & Carroll (1998): applies only to separable linear coupling and specific synchronization manifolds; nonlinear coupling needs separate analysis.
+- Strogatz (2000): mainly mean-field and all-to-all coupling; limited discussion of network topology.
+- Arenas et al. (2008): the review covers work up to 2008 and does not include higher-order interactions.
+- Centola & Macy (2007): simulation-based; empirical tests depend on the specific behavior. Centola (2010): a single platform and a specific behavior; extrapolation requires caution.
+- Granovetter (1978): homogeneous thresholds and a static model simplify real participation decisions.
+- Castellano et al. (2009): theoretical models and empirical social data are still far apart.
+- Holme & Saramäki (2012): statistical tests and model comparison for temporal networks are still immature (details in `higher-order-networks.md`).
+- Newman (2010), Barabási (2016): textbook frameworks; specific conclusions depend on the dynamics and network conditions you use.

@@ -1,123 +1,122 @@
-# 混沌与非线性动力学：简单规则为什么能产生不可预测的复杂行为
+# Chaos and nonlinear dynamics: Why simple rules can produce unpredictable complex behavior
 
-回答"这个系统为什么这么难预测""看起来乱是不是混沌""要不要用混沌模型解释""分形/幂律可信吗""参数一改为何突变"这类问题。
-用户在分析时间序列、建动力系统模型、做预测与预警、审读一篇用"混沌/分形"解释现象的文章时读。
-临界、幂律与早期预警的系统讨论在 `criticality-and-scaling.md`；网络上的同步与传播在 `network-dynamics.md`。
+Read this when answering questions such as “why is this system so hard to predict”, “is this messiness chaos”, “should I use a chaos model to explain it”, “are fractals / power laws credible”, and “why does changing a parameter cause a sudden change”.
+Read when the user is analyzing time series, building dynamical-systems models, doing prediction and early warning, or reviewing an article that explains a phenomenon with “chaos / fractals”.
+Systematic discussion of criticality, power laws, and early warning is in `criticality-and-scaling.md`; synchronization and spreading on networks are in `network-dynamics.md`.
 
-## 核心观点
+## Core claims
 
-1. **确定性不等于可预测：三个变量的确定性方程，也能产生对初值极度敏感、永不重复的轨道。** Lorenz (1963)
-   在简化的对流模型里发现，初始条件的微小差异随时间指数放大，系统长期非周期、无法逐点预报，动摇了"方程确定就能
-   长期预报天气"的幻想；这是确定性混沌（deterministic chaos）的起点，在数学与物理内部已是共识。边界：那是高度简化的
-   大气模型，不是真实大气的定量模型；"蝴蝶效应"是后来的通俗概括，不是这篇论文的结论。
+1. **Determinism is not the same as predictability: a deterministic equation with three variables can also produce orbits that are extremely sensitive to initial conditions and never repeat.** Lorenz (1963),
+   in a simplified convection model, finds that tiny differences in initial conditions grow exponentially with time, and that the system is non-periodic in the long run and cannot be forecast point by point, shaking the illusion that “deterministic equations allow
+   long-term weather forecasting”; this is the starting point of deterministic chaos, and it is already consensus within mathematics and physics. Boundary: that is a highly simplified
+   atmospheric model, not a quantitative model of the real atmosphere; “the butterfly effect” is a later popular summary, not a conclusion of this paper.
 
-2. **复杂动力学不需要复杂的原因：一条单峰非线性映射的反复迭代，就能给出稳定点、倍周期分岔、混沌与周期窗口。**
-   May (1976) 的逻辑斯蒂映射（logistic map）说明，参数在一小段区间内变化，长期行为可以经历多次定性改变。
-   这是"用极简模型讲机制"的正当性来源：写一行映射就能展示非线性系统的定性行为；在模型层面这是共识，也是教材的
-   标准例子 (Strogatz, 2015)。边界：极简模型不能直接套到真实种群，不要把映射的参数当成观测到的种群参数 (May, 1976)。
+2. **Complex dynamics do not need complex causes: repeated iteration of a single unimodal nonlinear map can give fixed points, period-doubling bifurcations, chaos, and periodic windows.**
+   The logistic map of May (1976) shows that as a parameter varies over a small interval, long-term behavior can undergo several qualitative changes.
+   This is the justification for “explaining mechanism with a minimal model”: one line of a map displays the qualitative behavior of nonlinear systems; at the model level this is consensus and a standard textbook example (Strogatz, 2015). Boundary: a minimal model cannot be applied directly to real populations; do not treat the parameters of the map as observed population parameters (May, 1976).
 
-3. **通向混沌的一条典型道路是倍周期分岔，而且这条道路的数值规律是普适的。** Feigenbaum (1978) 发现，单峰映射在
-   倍周期级联中，相邻分岔点间隔的比值收敛到同一个常数（δ ≈ 4.669），与映射的具体形式无关。普适性意味着：
-   属于同一类的机制，细节不影响定性路线。边界：只适用于单峰映射的倍周期路线；准周期、间歇等其他通向混沌的路径
-   不在其覆盖范围内 (Feigenbaum, 1978; Strogatz, 2015)。
+3. **A typical route to chaos is the period-doubling bifurcation, and the numerical regularity along this route is universal.** Feigenbaum (1978) finds that for unimodal maps in a
+   period-doubling cascade, the ratio of successive bifurcation-point intervals converges to the same constant (δ ≈ 4.669), independent of the specific form of the map. Universality means that:
+   for mechanisms in the same class, details do not affect the qualitative route. Boundary: applies only to the period-doubling route of unimodal maps; other routes to chaos such as quasi-periodicity and intermittency
+   are outside its scope (Feigenbaum, 1978; Strogatz, 2015).
 
-4. **"乱"不是混沌的判据：诊断要看有界性、非周期性、正 Lyapunov 指数、奇异吸引子与分形维数。** Lyapunov 指数
-   度量相邻轨道分离的平均速率，为正才说明存在敏感依赖；奇异吸引子（strange attractor）是轨道长期停留的几何对象，
-   具有分形结构 (Ruelle & Takens, 1971; Ott, 2002)。从标量时间序列也能估计吸引子的关联维数
-   (Grassberger & Procaccia, 1983)。边界：估计需要足够长、低噪声的序列；嵌入参数与尺度选择都会影响结果，
-   "看起来乱"的噪声序列同样通不过诊断。
+4. **“Messy” is not a criterion for chaos: diagnosis requires boundedness, aperiodicity, a positive Lyapunov exponent, a strange attractor, and a fractal dimension.** The Lyapunov exponent
+   measures the average rate at which nearby orbits separate; only a positive value indicates sensitive dependence; a strange attractor is the geometric object on which orbits linger in the long run,
+   and it has a fractal structure (Ruelle & Takens, 1971; Ott, 2002). The correlation dimension of the attractor can also be estimated from a scalar time series
+   (Grassberger & Procaccia, 1983). Boundary: estimation requires sufficiently long, low-noise series; embedding parameters and scale choice both affect the result,
+   and a “messy-looking” noise series will equally fail the diagnosis.
 
-5. **混沌不是随机：它有确定性的生成机制和几何结构，短期可预测，统计性质可能稳定。** Ruelle & Takens (1971)
-   把湍流刻画为相空间中具有分形结构的奇怪吸引子上的混沌运动，而不是完全随机；混沌轨道还能被小扰动引导到期望
-   轨道上，这是混沌控制的基础 (Ott, 2002)。实践含义：**别把"不可长期预测"说成"什么都预测不了"**——可预测窗口
-   由 Lyapunov 时间给出，超出窗口后就该转向分布、统计量或集合预报【经验】。
+5. **Chaos is not randomness: it has a deterministic generating mechanism and geometric structure, is predictable in the short term, and its statistical properties may be stable.** Ruelle & Takens (1971)
+   characterize turbulence as chaotic motion on a strange attractor with fractal structure in phase space, rather than as completely random; chaotic orbits can also be steered onto a desired
+   orbit by small perturbations, which is the basis of chaos control (Ott, 2002). Practical implication: **do not turn “not predictable in the long run” into “nothing can be predicted”** — the predictable window
+   is given by the Lyapunov time, and beyond the window you should switch to distributions, statistics, or ensemble forecasts [Experience].
 
-6. **分形与自相似：很多自然结构的表观测量值随测量尺度变化，欧氏几何的长度与面积描述不了它们。**
-   Mandelbrot (1967) 用海岸线说明：尺子越短，量出的海岸线越长，于是用分数维刻画这种统计自相似性；
-   Mandelbrot (1982) 把分形几何推广到山脉、云与血管等结构。边界：自然分形多是统计自相似，只在有限尺度区间内
-   成立；书中部分自然分形的解释是启发性的，不是严格统计检验 (Mandelbrot, 1982)。
+6. **Fractals and self-similarity: for many natural structures the apparent measured value changes with the measurement scale, and Euclidean length and area cannot describe them.**
+   Mandelbrot (1967) uses coastlines to show that the shorter the ruler, the longer the measured coastline, and so characterizes this statistical self-similarity with a fractional dimension;
+   Mandelbrot (1982) extends fractal geometry to structures such as mountains, clouds, and blood vessels. Boundary: natural fractals are mostly statistically self-similar and hold only over a finite range of scales;
+   some explanations of natural fractals in the book are heuristic, not rigorous statistical tests (Mandelbrot, 1982).
 
-7. **参数跨过临界值，系统的定性行为会突变：分岔、多稳态与迟滞——系统会"记住"自己从哪来。** 局部的不动点分岔
-   （鞍结、跨临界、叉式）把参数变化翻译成稳定性的得失；双稳态之间的切换可能依赖初始条件与扰动历史
-   (Strogatz, 2015)。接近临界点时恢复速率变慢、方差与自相关升高，可作为早期预警信号 (Scheffer et al., 2009)。
-   边界：预警信号不是充分条件，噪声与季节性会造成假阳性 (Scheffer et al., 2009)；临界转变的系统讨论见
-   `criticality-and-scaling.md`。
+7. **When a parameter crosses a critical value, the qualitative behavior of the system changes abruptly: bifurcation, multistability, and hysteresis — the system “remembers” where it came from.** Local fixed-point bifurcations
+   (saddle-node, transcritical, pitchfork) translate parameter changes into gains and losses of stability; switching between bistable states may depend on initial conditions and disturbance history
+   (Strogatz, 2015). Near a critical point, the recovery rate slows and variance and autocorrelation rise, which can serve as early-warning signals (Scheffer et al., 2009).
+   Boundary: early-warning signals are not sufficient conditions, and noise and seasonality cause false positives (Scheffer et al., 2009); for systematic discussion of critical transitions see
+   `criticality-and-scaling.md`.
 
-8. **预测的极限由敏感性决定：在混沌系统里，提高初始精度只能按对数延长可预测窗口。** 初值误差按 Lyapunov 指数
-   （Lyapunov exponent）指数增长；可预测时长只随初始误差的对数增长——误差缩小一个量级，窗口只增加有限的量，
-   要让窗口翻倍，误差得指数级缩小 (Lorenz, 1963; Ott, 2002)。这是 Lorenz (1963) 之后长期天气预报的基本约束。边界：这条约束
-   针对单条轨迹的逐点预报；统计预测、短期预报与集合预报不在其列。
+8. **The limit of prediction is set by sensitivity: in a chaotic system, improving initial precision extends the predictable window only logarithmically.** Initial error grows exponentially at a rate given by the Lyapunov exponent;
+   the predictable duration grows only with the logarithm of the initial error — reducing the error by an order of magnitude adds only a limited amount to the window,
+   and doubling the window requires exponentially smaller error (Lorenz, 1963; Ott, 2002). This has been a basic constraint on long-range weather forecasting since Lorenz (1963). Boundary: this constraint
+   applies to point-by-point forecasts of a single trajectory; statistical prediction, short-range forecasting, and ensemble forecasting are not covered by it.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**判断"这个系统是不是混沌"**
-- 先看数据：有噪声、非平稳、只有几十个点的序列撑不起混沌诊断 (Grassberger & Procaccia, 1983)。
-- 至少做三件事：估最大 Lyapunov 指数是否为正、看相空间轨迹是否有界且非周期、估吸引子维数是否非整数
-  (Ott, 2002; Strogatz, 2015; Grassberger & Procaccia, 1983)。
-- 用替代数据（相位随机化）与竞争模型（随机过程、线性模型）作对照；只凭"看起来乱"下不了结论【经验】。
-- 报告嵌入维数、时滞、样本长度与去噪方式——这些选择会改变估计 (Grassberger & Procaccia, 1983)。
+**Judging “is this system chaotic”**
+- Look at the data first: a noisy, non-stationary series with only a few dozen points cannot support a chaos diagnosis (Grassberger & Procaccia, 1983).
+- Do at least three things: estimate whether the largest Lyapunov exponent is positive, check whether the phase-space trajectory is bounded and aperiodic, and estimate whether the attractor dimension is non-integer
+  (Ott, 2002; Strogatz, 2015; Grassberger & Procaccia, 1983).
+- Use surrogate data (phase randomization) and competing models (stochastic processes, linear models) as controls; “looks messy” alone cannot support a conclusion [Experience].
+- Report embedding dimension, time delay, sample length, and denoising method — these choices change the estimates (Grassberger & Procaccia, 1983).
 
-**该不该用混沌模型解释**
-- 先问能否写出低维的非线性机制（方程或映射）；写不出机制，就停在描述层面，别借"混沌"当解释 (May, 1976)。
-- 逻辑斯蒂映射适合教学与直觉演示，但不要把它的分岔点直接对到真实种群的观测值 (May, 1976)。
-- 有强随机驱动或多尺度结构时，优先考虑随机动力学或多尺度模型；混沌不是默认解释【经验】。
+**Should a chaos model be used to explain it**
+- First ask whether a low-dimensional nonlinear mechanism (equation or map) can be written down; if not, stay at the descriptive level and do not borrow “chaos” as an explanation (May, 1976).
+- The logistic map is suitable for teaching and intuitive demonstration, but do not map its bifurcation points directly onto observed values of real populations (May, 1976).
+- With strong stochastic driving or multiscale structure, prefer stochastic dynamics or multiscale models; chaos is not the default explanation [Experience].
 
-**预测与预警**
-- 先估 Lyapunov 时间再定可预测窗口；不要给远超窗口的逐点预测 (Lorenz, 1963; Ott, 2002)。
-- 超出窗口改用集合/概率预报，报告分布宽度而不是单点【经验】。
-- 监测恢复速率、方差与自相关作为辅助预警，同时知道它有假阳性 (Scheffer et al., 2009)。
+**Prediction and early warning**
+- Estimate the Lyapunov time first, then set the predictable window; do not give point forecasts far beyond the window (Lorenz, 1963; Ott, 2002).
+- Beyond the window, switch to ensemble / probabilistic forecasts and report the distribution width rather than a single point [Experience].
+- Monitor recovery rate, variance, and autocorrelation as auxiliary warnings, while knowing they produce false positives (Scheffer et al., 2009).
 
-**识别分形、标度与"幂律"**
-- 在对数坐标下看是否存在跨尺度的直线区间；用盒子计数或尺码法估维数，并报告尺度区间
-  (Mandelbrot, 1967; Grassberger & Procaccia, 1983)。
-- 幂律拟合走严格流程，与对数正态、指数等替代分布比较 (Clauset et al., 2009)；分形维数低或幂律成立都不等于机制清楚。
-- 区分严格自相似（可迭代构造）与统计自相似（只在分布意义上成立）(Mandelbrot, 1967, 1982)。
+**Identifying fractals, scaling, and “power laws”**
+- Check on log-log axes whether there is a straight-line range spanning scales; estimate the dimension with box counting or the ruler method, and report the scale range
+  (Mandelbrot, 1967; Grassberger & Procaccia, 1983).
+- Fit power laws with a rigorous procedure and compare with alternative distributions such as lognormal and exponential (Clauset et al., 2009); neither a low fractal dimension nor a valid power law means the mechanism is clear.
+- Distinguish strict self-similarity (constructible by iteration) from statistical self-similarity (holds only in the distributional sense) (Mandelbrot, 1967, 1982).
 
-**写论文与审稿**
-- 明确区分确定性混沌、随机噪声与临界涨落：三者能产生相似的时间序列，必须用机制与检验区分 (Ott, 2002; Scheffer et al., 2009)。
-- 报告参数、初值、积分器与步长：混沌系统对数值方法敏感，换步长可能出现定性差异【经验】。
-- 给分岔图与扫描区间：只给一个参数点的"很乱"的图，读者分不清是混沌、周期窗口还是数值噪声 (Strogatz, 2015)。
-- 用混沌解释金融、生态或气候数据时，先对照该领域的数据检验标准；Sornette (2000) 覆盖广，但部分应用（如金融预测）争议较大。
+**Writing and reviewing papers**
+- Clearly distinguish deterministic chaos, stochastic noise, and critical fluctuations: the three can produce similar time series and must be separated by mechanism and tests (Ott, 2002; Scheffer et al., 2009).
+- Report parameters, initial values, integrator, and step size: chaotic systems are sensitive to numerical methods, and changing the step size can produce qualitative differences [Experience].
+- Give a bifurcation diagram and the parameter scan range: a “very messy” plot at a single parameter value leaves readers unable to tell chaos, periodic windows, and numerical noise apart (Strogatz, 2015).
+- When explaining financial, ecological, or climate data with chaos, first check against the data-testing standards of that field; Sornette (2000) covers a broad range, but some applications (such as financial forecasting) are widely contested.
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 系统对初值敏感，所以是混沌 | 还要有界、非周期、Lyapunov 指数为正；线性不稳定也能放大误差，但不是混沌 | (Lorenz, 1963; Ott, 2002) |
-| 时间序列看起来很乱，就是混沌 | 噪声序列看起来一样乱；必须做定量诊断并与随机模型比较 | (Grassberger & Procaccia, 1983; Ott, 2002) |
-| 混沌就是随机 | 混沌由确定性规则生成，有奇异吸引子，短期可预测 | (Ruelle & Takens, 1971; Strogatz, 2015) |
-| 简单规则只能产生简单行为 | 单峰映射的迭代就能给出倍周期分岔与混沌 | (May, 1976) |
-| 分岔间距的比值是模型巧合 | 倍周期级联的比值普适，单峰映射共享同一常数 | (Feigenbaum, 1978) |
-| 提高计算精度就能长期预报天气 | 初值误差指数放大，精度提升只换来有限的可预测时长 | (Lorenz, 1963; Ott, 2002) |
-| 混沌系统完全无法预测 | 短期可预测；统计性质与分布层面可能稳定 | (Lorenz, 1963; Ott, 2002) |
-| 所有非线性系统都会走向混沌 | 很多非线性系统稳定在不动点或极限环；混沌出现在特定参数区间 | (Strogatz, 2015) |
-| 估计出分维，就证明了分形机制 | 有限尺度估计有偏；要报告尺度区间，区分统计自相似与严格自相似 | (Mandelbrot, 1967; Grassberger & Procaccia, 1983) |
-| 系统突然翻转，一定是外部冲击造成的 | 双稳系统在接近临界点时小扰动也能触发切换；看迟滞与临界慢化 | (Strogatz, 2015; Scheffer et al., 2009) |
+| Sensitive to initial conditions, so it is chaos | It must also be bounded, aperiodic, and have a positive Lyapunov exponent; linear instability can also amplify error but is not chaos | (Lorenz, 1963; Ott, 2002) |
+| If a time series looks messy, it is chaos | Noise series look equally messy; quantitative diagnostics and comparison with stochastic models are required | (Grassberger & Procaccia, 1983; Ott, 2002) |
+| Chaos is randomness | Chaos is generated by deterministic rules, has a strange attractor, and is predictable in the short term | (Ruelle & Takens, 1971; Strogatz, 2015) |
+| Simple rules can only produce simple behavior | Iterating a unimodal map already yields period-doubling bifurcations and chaos | (May, 1976) |
+| The ratio of bifurcation intervals is a coincidence of the model | The ratio in a period-doubling cascade is universal; unimodal maps share the same constant | (Feigenbaum, 1978) |
+| More computational precision allows long-range weather forecasting | Initial error grows exponentially; better precision buys only a limited predictable duration | (Lorenz, 1963; Ott, 2002) |
+| Chaotic systems cannot be predicted at all | Predictable in the short term; statistical properties and distributions may be stable | (Lorenz, 1963; Ott, 2002) |
+| All nonlinear systems move to chaos | Many nonlinear systems stabilize at fixed points or limit cycles; chaos appears in specific parameter ranges | (Strogatz, 2015) |
+| Estimating a fractal dimension proves a fractal mechanism | Finite-scale estimates are biased; report the scale range and distinguish statistical from strict self-similarity | (Mandelbrot, 1967; Grassberger & Procaccia, 1983) |
+| A sudden flip of the system must be caused by an external shock | In a bistable system near a critical point, small perturbations can trigger switching; look at hysteresis and critical slowing down | (Strogatz, 2015; Scheffer et al., 2009) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **真实系统里混沌有多普遍**（有争议）：Lorenz (1963) 的模型高度简化；真实大气、生态与金融序列的混沌诊断长期受噪声、
-  非平稳与数据长度限制 (Grassberger & Procaccia, 1983)。"某系统是混沌的"必须针对该系统的数据检验，不能从模型类比推出。
-- **时间序列估计的可靠性**（前沿，初步）：关联维数与 Lyapunov 指数的估计对嵌入参数与噪声敏感 (Grassberger & Procaccia, 1983;
-  Ott, 2002)；有限数据下不同估计方法结论不一致是常态。
-- **分形、1/f 噪声与幂律的来源**（有争议）：Mandelbrot (1982) 的几何解释启发很大，但很多"分形"只是有限尺度上的幂律；
-  1/f 噪声既可由自组织临界产生，也可由其他机制产生 (Bak et al., 1987; Mandelbrot, 1982)。判别要走严格检验 (Clauset et al., 2009)。
-- **混沌控制的应用**（初步）：小扰动稳定不稳定周期轨道在实验室可行 (Ott, 2002)；在生态管理、金融等真实系统中的应用仍有限，
-  别把"混沌可控制"当成通用方案。
-- **机器学习能否延长混沌预测**（前沿，初步）：数据同化与学习型预测在部分混沌系统上改善了短期预报，但受 Lyapunov 时间这一上限约束
-  (Lorenz, 1963)；这是活跃方向，本表未收相关文献，引用前需核实。
+- **How common chaos is in real systems** (contested): The model of Lorenz (1963) is highly simplified; chaos diagnosis in real atmospheric, ecological, and financial series has long been limited by noise,
+  non-stationarity, and data length (Grassberger & Procaccia, 1983). “System X is chaotic” must be tested against that system's data; it cannot be inferred from model analogy.
+- **Reliability of time-series estimates** (frontier, preliminary): Estimates of correlation dimension and Lyapunov exponent are sensitive to embedding parameters and noise (Grassberger & Procaccia, 1983;
+  Ott, 2002); with limited data, disagreement between estimation methods is the norm.
+- **Origins of fractals, 1/f noise, and power laws** (contested): The geometric explanation of Mandelbrot (1982) is highly influential, but many “fractals” are only power laws over a finite range of scales;
+  1/f noise can be produced by self-organized criticality as well as by other mechanisms (Bak et al., 1987; Mandelbrot, 1982). Discrimination requires rigorous tests (Clauset et al., 2009).
+- **Applications of chaos control** (preliminary): Stabilizing unstable periodic orbits with small perturbations is feasible in the laboratory (Ott, 2002); applications in real systems such as ecological management and finance remain limited,
+  so do not treat “chaos is controllable” as a general solution.
+- **Can machine learning extend chaotic prediction** (frontier, preliminary): Data assimilation and learned prediction have improved short-term forecasts in some chaotic systems, but are bounded by the Lyapunov time
+  (Lorenz, 1963); this is an active direction, and this table includes no related references, so verify before citing.
 
-## 引用边界
+## Citation boundaries
 
-- Lorenz (1963)：高度简化的三变量对流模型，不是真实大气的定量模型；不要把"蝴蝶效应"的说法算作这篇论文的结论。
-- May (1976)：极简模型，不能直接套用到真实种群；参数与真实观测没有一一对应。
-- Feigenbaum (1978)：只覆盖单峰映射的倍周期路线；其他通向混沌的路径不归它管。
-- Ruelle & Takens (1971)：概念性论文，未给出可直接拟合的模型；奇怪吸引子图景不等于所有湍流都已解释。
-- Grassberger & Procaccia (1983)：需要足够长的低噪声时间序列，嵌入参数与尺度选择影响估计。
-- Mandelbrot (1967)：只讨论海岸线一个例子，不覆盖一般分形。Mandelbrot (1982)：部分自然分形解释是启发性的，不是严格统计检验。
-- Ott (2002)：教材，适合定义、方法与混沌控制；不是具体经验结论的来源。
-- Strogatz (2015)：入门到研究生教材，偏几何直观与低维系统；高维与随机动力学前沿不在此书。
-- Scheffer et al. (2009)：早期预警信号并非充分条件，噪声与季节性会产生假阳性。
-- Sornette (2000)：覆盖面广，但部分应用案例（如金融预测）争议较大。
-- Bak et al. (1987)：沙堆模型的幂律是模型性质，不能直接推出真实系统处于自组织临界；这里只借它说明 1/f 噪声来源不唯一。
-- Clauset et al. (2009)：只适用于单变量分布，不能替代机制解释。
+- Lorenz (1963): a highly simplified three-variable convection model, not a quantitative model of the real atmosphere; do not count the “butterfly effect” phrasing as a conclusion of this paper.
+- May (1976): a minimal model, not directly applicable to real populations; its parameters have no one-to-one correspondence with real observations.
+- Feigenbaum (1978): covers only the period-doubling route of unimodal maps; other routes to chaos are outside its scope.
+- Ruelle & Takens (1971): a conceptual paper, giving no model that can be fitted directly; the strange-attractor picture does not mean all turbulence is explained.
+- Grassberger & Procaccia (1983): requires sufficiently long, low-noise time series; embedding parameters and scale choice affect the estimates.
+- Mandelbrot (1967): discusses only one example, coastlines, and does not cover general fractals. Mandelbrot (1982): some explanations of natural fractals are heuristic, not rigorous statistical tests.
+- Ott (2002): a textbook, good for definitions, methods, and chaos control; not a source of specific empirical conclusions.
+- Strogatz (2015): an undergraduate-to-graduate textbook, leaning toward geometric intuition and low-dimensional systems; high-dimensional and stochastic dynamics frontiers are not covered.
+- Scheffer et al. (2009): early-warning signals are not sufficient conditions; noise and seasonality produce false positives.
+- Sornette (2000): broad coverage, but some application cases (such as financial forecasting) are widely contested.
+- Bak et al. (1987): the power law of the sandpile model is a model property and does not directly imply that a real system is at self-organized criticality; it is borrowed here only to show that the sources of 1/f noise are not unique.
+- Clauset et al. (2009): applies only to univariate distributions and cannot replace mechanistic explanation.

@@ -1,122 +1,98 @@
-# 超越成对连边：高阶、多层、时序与重构能改变什么
+# Beyond pairwise edges: What higher-order, multilayer, temporal, and reconstructed networks change
 
-回答"成对网络模型是不是太简化了""多层/相互依赖网络怎么建模""把时间聚合掉行不行""能不能从时间序列反推网络"
-"网络韧性有没有一般规律"这类问题。用户的数据涉及多人同时互动、多种关系叠加、带时间戳的接触，或想做网络重构时读。
-成对网络的基础测度见 `network-science.md`，网络上的传播/同步/级联见 `network-dynamics.md`。
+Use this when answering questions such as “is a pairwise network model too simplistic”, “how do you model multilayer / interdependent networks”, “can I just aggregate time away”, “can I infer a network from time series”, and “is there a general law of network resilience”.
+Read it when the user's data involve simultaneous interactions among multiple people, multiple overlapping relations, or timestamped contacts, or when the user wants to do network reconstruction.
+Basic pairwise network measures are in `network-science.md`; spreading / synchronization / cascades on networks are in `network-dynamics.md`.
 
-## 核心观点
+## Core claims
 
-1. **成对连边是一种简化，不是事实：三人及以上的群体相互作用会产生成对模型预测不到的现象。** Battiston et al. (2020)
-   综述单纯形、超图等高阶结构如何改变传播、同步与演化动力学，指出成对边不足以刻画群体效应。Battiston et al. (2021)
-   进一步总结：多体相互作用导致非线性、双稳态与爆炸式转变，这是成对网络模型无法预测的。证据强度：综述与物理模型
-   为主，实验证据集中在特定系统。**当机制涉及群体规范、多人协作或同时暴露时，先问成对表示够不够。**
+1. **Pairwise edges are a simplification, not a fact: interactions among three or more agents produce phenomena that pairwise models cannot predict.** Battiston et al. (2020) review how higher-order structures such as simplicial complexes and hypergraphs change spreading, synchronization, and evolutionary dynamics, noting that pairwise edges cannot capture group effects. Battiston et al. (2021) further summarize: many-body interactions lead to nonlinearity, bistability, and explosive transitions that pairwise network models cannot predict. Evidence strength: mainly reviews and physical models; experimental evidence is concentrated in specific systems. **When the mechanism involves group norms, multi-person collaboration, or simultaneous exposure, first ask whether a pairwise representation is enough.**
 
-2. **"高阶"不是"更大的网络"：它需要新的数学表示，而选哪种表示就是选假设。** 常用的是单纯复形与超图；单纯复形
-   可配合拓扑数据分析刻画多体相互作用与高维结构 (Bianconi, 2021)。不同表示对"一次三人互动"的编码不同
-   (Battiston et al., 2020)。证据强度：教材与综述；方法仍在发展中。
+2. **“Higher-order” is not “a bigger network”: it requires new mathematical representations, and choosing a representation means choosing assumptions.** Common representations are simplicial complexes and hypergraphs; simplicial complexes can be combined with topological data analysis to characterize many-body interactions and high-dimensional structure (Bianconi, 2021). Different representations encode a “single three-person interaction” differently (Battiston et al., 2020). Evidence strength: textbook and review; methods are still developing.
 
-3. **高阶相互作用会改变相变类型：从连续转变变成爆炸式/一阶转变，伴随双稳态与滞后。** Battiston et al. (2021)
-   总结多体作用的非线性如何让同步、传播等过程出现成对模型中不存在的突变。**后果很实际：系统可能更难预警、
-   更难恢复，也更难用成对模型外推。** 证据强度：理论与模拟为主；实验证据集中在特定系统（初步）。
+3. **Higher-order interactions can change the type of phase transition: from a continuous transition to an explosive / first-order transition, accompanied by bistability and hysteresis.** Battiston et al. (2021) summarize how the nonlinearity of many-body interactions makes synchronization, spreading, and other processes exhibit abrupt changes absent from pairwise models. **The consequence is practical: the system may be harder to warn about, harder to recover, and harder to extrapolate with pairwise models.** Evidence strength: mainly theory and simulation; experimental evidence is concentrated in specific systems (preliminary).
 
-4. **多层网络不是"多张单层网络的平均"：层间耦合与多层测度要单独定义。** Kivelä et al. (2014) 给出多层网络的
-   统一框架，把相互连接的多种网络（社交、交通、生物等）表示为多层结构，并定义多层测度与动力学。
-   De Domenico et al. (2013) 用张量形式化 multiplex 的层间耦合，定义多层网络上的扩散与中心性。**不说明层是什么、
-   耦合是什么，多层网络的结论就无法比较。** 证据强度：形式化框架的共识；实证依赖采样方式。
+4. **A multilayer network is not “the average of several single-layer networks”: interlayer coupling and multilayer measures must be defined separately.** Kivelä et al. (2014) provide a unified framework for multilayer networks, representing multiple interconnected networks (social, transport, biological, etc.) as multilayer structures and defining multilayer measures and dynamics. De Domenico et al. (2013) formalize interlayer coupling in multiplex networks with tensors and define diffusion and centrality on multilayer networks. **Without saying what the layers are and what the coupling is, conclusions about multilayer networks cannot be compared.** Evidence strength: consensus on formal frameworks; empirical results depend on sampling.
 
-5. **把相互依赖的层叠在一起，风险会相互放大：故障可以递归传播并造成突然崩塌。** Buldyrev et al. (2010) 的
-   相互依赖网络模型显示，层间耦合会把单层渗流的连续转变变成一阶突然崩塌。**多层系统的鲁棒性不能由各层鲁棒性
-   相加推出。** 证据强度：模型理论；耦合方式与失效规则被简化。
+5. **Stack interdependent layers together and risks amplify each other: failures can propagate recursively and cause sudden collapse.** The interdependent network model of Buldyrev et al. (2010) shows that interlayer coupling turns the continuous transition of single-layer percolation into a first-order abrupt collapse. **The robustness of a multilayer system cannot be derived by summing the robustness of its layers.** Evidence strength: model theory; coupling patterns and failure rules are simplified.
 
-6. **时序网络：把边聚合成静态图会抹掉"何时发生"，从而改变传播、同步与级联的结论。** Holme & Saramäki (2012)
-   综述边随时间出现或消失如何改变这些过程，以及静态聚合会丢失重要的时间信息。证据强度：综述共识；
-   时序数据的统计检验与模型比较仍不成熟。
+6. **Temporal networks: aggregating edges into a static graph erases “when it happened” and thereby changes conclusions about spreading, synchronization, and cascades.** Holme & Saramäki (2012) review how edges appearing and disappearing over time change these processes, and how static aggregation loses important temporal information. Evidence strength: review consensus; statistical tests and model comparison for temporal data are still immature.
 
-7. **从动力学观测反推网络结构是可行的，但不是唯一的，且强依赖生成模型。** Peixoto (2019) 把随机块模型与连续
-   时间马尔可夫动力学结合，从动力学观测同时重构网络并做社区检测，说明动力学可以反推出潜在结构；其前提是
-   生成过程符合特定的随机块模型与马尔可夫假设。证据强度：方法前沿（初步）；观测不完备时可靠性待检验。
+7. **Inferring network structure from dynamical observations is feasible, but not unique, and strongly dependent on the generative model.** Peixoto (2019) combines stochastic block models with continuous-time Markov dynamics to jointly reconstruct the network and perform community detection from dynamical observations, showing that dynamics can reveal latent structure; the premise is that the generative process conforms to a specific stochastic block model and Markov assumptions. Evidence strength: methodological frontier (preliminary); reliability remains to be tested when observations are incomplete.
 
-8. **网络韧性存在低维的"景观"刻画：用节点到恢复阈值的有效距离预测崩溃与恢复。** Gao et al. (2016) 用一维景观
-   统一刻画不同网络的弹性，但依赖特定动力学与近似，对高度异质或多层网络需谨慎。证据强度：初步/有争议；
-   要点据通识、未核全文，引用时保守。
+8. **Network resilience has a low-dimensional “landscape” characterization: use each node's effective distance to the recovery threshold to predict collapse and recovery.** Gao et al. (2016) use a one-dimensional landscape to characterize the resilience of different networks in a unified way, but it relies on specific dynamics and approximations and should be used cautiously for highly heterogeneous or multilayer networks. Evidence strength: preliminary / contested; the key point rests on general knowledge and the full text was not checked, so cite conservatively.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**先判断：真的需要高阶/多层/时序吗**
-- 缺失或聚集效应的机制是否是三人及以上同时作用（群体规范、多人协作、同时暴露）？是，才考虑高阶 (Battiston et al., 2020; Battiston et al., 2021)。
-- 多种关系（线上/线下、交通/电力、不同层）能否合并成一种边？不能，就用多层 (Kivelä et al., 2014)。
-- 边是否有明确的出现时间、持续时间与顺序？有，就用时序 (Holme & Saramäki, 2012)。
-- 【经验】先做最简成对静态基线，再问高阶/多层/时序模型多解释了什么；没有增量就不要加。
+**First decide: is higher-order / multilayer / temporal really needed?**
+- Is the mechanism behind missing or clustering effects the simultaneous action of three or more agents (group norms, multi-person collaboration, simultaneous exposure)? Only if yes, consider higher-order (Battiston et al., 2020; Battiston et al., 2021).
+- Can multiple relations (online/offline, transport/power, different layers) be merged into one type of edge? If not, use multilayer (Kivelä et al., 2014).
+- Do edges have explicit appearance times, durations, and ordering? If yes, use temporal (Holme & Saramäki, 2012).
+- [Experience] Start with the simplest pairwise static baseline, then ask what higher-order / multilayer / temporal models explain additionally; if there is no gain, do not add them.
 
-**构建高阶表示**
-- 明确"一次群体互动"的编码：一条超边、一个单纯形，还是多个成对边？【经验】编码不同，结果可能不同 (Battiston et al., 2020)。
-- 用单纯复形时注意它对子集的要求；配合拓扑数据分析检查高维结构 (Bianconi, 2021)。
-- 承认数据的稀疏与重构误差：高阶结构的定义与重构方法仍在发展，结论依赖表示 (Battiston et al., 2020)。
-- 【经验】报告高阶项相对成对项的增量（如拟合优度或预测误差），而不是只说"更高阶更真实"。
+**Constructing higher-order representations**
+- Make explicit how a “group interaction” is encoded: one hyperedge, one simplex, or multiple pairwise edges? [Experience] Different encodings can produce different results (Battiston et al., 2020).
+- When using simplicial complexes, note their requirements on subsets; use topological data analysis to examine high-dimensional structure (Bianconi, 2021).
+- Acknowledge data sparsity and reconstruction error: definitions and reconstruction methods for higher-order structure are still developing, and conclusions depend on the representation (Battiston et al., 2020).
+- [Experience] Report the gain of higher-order terms over pairwise terms (e.g., goodness of fit or prediction error), rather than just saying “higher order is more realistic”.
 
-**多层网络分析**
-- 先写清每层节点集合是否相同（multiplex）与层间耦合的方向/强度 (De Domenico et al., 2013; Kivelä et al., 2014)。
-- 层内测度与多层测度分开报告；不要用单层中心性直接平均代替多层中心性【经验】。
-- 高维张量形式计算困难；层数或节点多时做降维、抽样或分块 (De Domenico et al., 2013)。
-- 做失效分析时用递归失效模型，不要用单层渗流阈值近似 (Buldyrev et al., 2010)。
+**Multilayer network analysis**
+- First state whether the node sets of each layer are identical (multiplex) and the direction / strength of interlayer coupling (De Domenico et al., 2013; Kivelä et al., 2014).
+- Report within-layer measures and multilayer measures separately; do not simply average single-layer centralities to substitute for multilayer centrality [Experience].
+- High-dimensional tensor formulations are computationally demanding; reduce dimensionality, sample, or block when the number of layers or nodes is large (De Domenico et al., 2013).
+- For failure analysis, use recursive failure models, not single-layer percolation threshold approximations (Buldyrev et al., 2010).
 
-**时序网络**
-- 保留事件列表（时间戳、源、目标、持续时间），不要先聚合成静态图 (Holme & Saramäki, 2012)。
-- 报告时间窗口、聚合方式与零模型；比较多个时间尺度下的结论【经验】。
-- 若结论只在聚合图上成立，明确说明；时序检验与模型比较仍不成熟 (Holme & Saramäki, 2012)。
-- 【经验】检查采样间隔是否小于事件间隔；严重欠采样会制造伪时序结构。
+**Temporal networks**
+- Keep the event list (timestamp, source, target, duration); do not aggregate into a static graph first (Holme & Saramäki, 2012).
+- Report the time window, aggregation method, and null model; compare conclusions across multiple time scales [Experience].
+- If a conclusion holds only on the aggregated graph, say so explicitly; temporal tests and model comparisons are still immature (Holme & Saramäki, 2012).
+- [Experience] Check whether the sampling interval is shorter than the inter-event interval; severe undersampling can create spurious temporal structure.
 
-**网络重构**
-- 先明确观测是什么：节点状态时间序列、传播事件还是级联记录；缺失机制决定可识别性【经验】。
-- 用带生成模型的统计推断（随机块模型 + 连续时间马尔可夫），而不是只用相关或互信息连边 (Peixoto, 2019)。
-- 报告模型假设、不确定性与留出预测；不要把重构出的网络当作真网络去算中心性/关键节点【经验】。
-- 换一个动力学假设或初始条件重跑，看重构是否稳定【经验】。
+**Network reconstruction**
+- First clarify what the observations are: node state time series, spreading events, or cascade records; the missingness mechanism determines identifiability [Experience].
+- Use statistical inference with a generative model (stochastic block model + continuous-time Markov), not just correlations or mutual information to wire edges (Peixoto, 2019).
+- Report model assumptions, uncertainty, and held-out predictions; do not treat the reconstructed network as the true network for computing centrality / key nodes [Experience].
+- Rerun with a different dynamical assumption or initial condition and check whether the reconstruction is stable [Experience].
 
-**韧性评估**
-- 用有效距离/低维景观做快速筛查，但要在自己的动力学上重新校准；异质或多层网络慎用 (Gao et al., 2016)。
-- 先定义"恢复阈值"对应什么（功能、连通性还是负载），不同动力学阈值不同【经验】。
-- 与模拟或扰动实验对照；不要把普适模式当定律 (Gao et al., 2016)。
+**Resilience assessment**
+- Use effective distance / low-dimensional landscape for rapid screening, but recalibrate on your own dynamics; use cautiously for heterogeneous or multilayer networks (Gao et al., 2016).
+- First define what the “recovery threshold” refers to (function, connectivity, or load); different dynamics have different thresholds [Experience].
+- Compare with simulations or perturbation experiments; do not treat universal patterns as laws (Gao et al., 2016).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 所有相互作用都能简化成成对连边 | 群体效应、同时暴露等需要高阶表示；成对模型会漏掉新现象 | (Battiston et al., 2020; Battiston et al., 2021) |
-| 高阶网络只是"更复杂的图" | 需要单纯复形/超图等新表示与拓扑工具，选表示就是选假设 | (Bianconi, 2021; Battiston et al., 2020) |
-| 高阶效应只是小修正 | 它可能改变相变类型，产生爆炸式转变与双稳态 | (Battiston et al., 2021) |
-| 多层网络的测度就是各层测度取平均 | 层间耦合与多层测度要重新定义 | (Kivelä et al., 2014; De Domenico et al., 2013) |
-| 多层系统的鲁棒性等于各层鲁棒性之和 | 相互依赖会让故障递归放大，出现突然崩塌 | (Buldyrev et al., 2010) |
-| 把时间聚合了不影响结论 | 时序会改变传播、同步与级联，聚合会丢信息 | (Holme & Saramäki, 2012) |
-| 从时间序列能唯一重构出网络 | 重构依赖随机块模型与马尔可夫假设，非唯一 | (Peixoto, 2019) |
-| 网络韧性有放之四海皆准的定律 | 低维景观依赖特定动力学与近似 | (Gao et al., 2016) |
-| 早期的网络综述已经把高阶网络讲完了 | 早期综述未涵盖高阶与多层网络 | (Boccaletti et al., 2006; Albert & Barabási, 2002) |
-| 数据够多，高阶结构自然能估准 | 定义与重构方法仍在发展，结论依赖表示 | (Battiston et al., 2020) |
+| All interactions can be reduced to pairwise edges | Group effects, simultaneous exposure, etc. need higher-order representations; pairwise models miss new phenomena | (Battiston et al., 2020; Battiston et al., 2021) |
+| Higher-order networks are just “more complex graphs” | They need new representations such as simplicial complexes / hypergraphs and topological tools; choosing a representation is choosing assumptions | (Bianconi, 2021; Battiston et al., 2020) |
+| Higher-order effects are just small corrections | They can change the type of phase transition, producing explosive transitions and bistability | (Battiston et al., 2021) |
+| A multilayer network's measures are just the average of each layer's measures | Interlayer coupling and multilayer measures must be redefined | (Kivelä et al., 2014; De Domenico et al., 2013) |
+| The robustness of a multilayer system equals the sum of its layers' robustness | Interdependence amplifies failures recursively, producing sudden collapse | (Buldyrev et al., 2010) |
+| Aggregating time does not affect conclusions | Temporality changes spreading, synchronization, and cascades; aggregation loses information | (Holme & Saramäki, 2012) |
+| Time series can uniquely reconstruct a network | Reconstruction depends on a stochastic block model and Markov assumptions; not unique | (Peixoto, 2019) |
+| Network resilience has a universal law | The low-dimensional landscape depends on specific dynamics and approximations | (Gao et al., 2016) |
+| Early network reviews already covered higher-order networks | Early reviews did not cover higher-order and multilayer networks | (Boccaletti et al., 2006; Albert & Barabási, 2002) |
+| With enough data, higher-order structure can surely be estimated accurately | Definitions and reconstruction methods are still developing; conclusions depend on the representation | (Battiston et al., 2020) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **高阶相互作用到底有多普遍**（有争议）：Battiston et al. (2020, 2021) 给出理论与模型证据，但实验证据集中在
-  特定系统；真实系统里哪些现象必须用高阶、哪些成对模型已经够，没有统一判据。
-- **高阶 vs 成对的基准比较**（前沿，初步）：不同表示（单纯复形 vs 超图）与不同重构方法会给出不同结论
-  (Battiston et al., 2020)，缺少统一基准；引用"高阶模型更好"时要看比较了什么。
-- **高阶相互作用与相变**（前沿）：Battiston et al. (2021) 总结爆炸式转变与双稳态；这些现象在真实系统里的
-  观测证据仍在积累。
-- **网络重构的可识别性**（前沿）：Peixoto (2019) 的重构依赖特定随机块模型与马尔可夫假设；真实动力学未知、
-  观测不完备时重构是否唯一、稳健，仍有争议。
-- **韧性普适模式**：Gao et al. (2016) 提出统一景观框架，但依赖特定动力学与近似；对高度异质或多层网络是否成立
-  有争议。该要点据通识、未核全文，引用时保守。
-- **多层网络的计算可行性**：De Domenico et al. (2013) 的张量形式在高维时计算困难；多层测度与动力学的
-  可扩展性仍在发展中。
-- **时序网络的统计推断**（前沿）：Holme & Saramäki (2012) 指出时序数据的统计检验与模型比较仍不成熟。
+- **How common higher-order interactions really are** (contested): Battiston et al. (2020, 2021) provide theoretical and modeling evidence, but experimental evidence is concentrated in specific systems; there is no unified criterion for which phenomena in real systems require higher-order models and which are adequately captured by pairwise models.
+- **Benchmarking higher-order against pairwise models** (frontier, preliminary): different representations (simplicial complexes vs. hypergraphs) and different reconstruction methods yield different conclusions (Battiston et al., 2020); there is no unified benchmark; when citing “higher-order models are better”, check what was compared.
+- **Higher-order interactions and phase transitions** (frontier): Battiston et al. (2021) summarize explosive transitions and bistability; observational evidence for these phenomena in real systems is still accumulating.
+- **Identifiability of network reconstruction** (frontier): the reconstruction of Peixoto (2019) relies on a specific stochastic block model and Markov assumptions; when the real dynamics are unknown and observations are incomplete, whether reconstruction is unique and robust remains contested.
+- **Universal patterns of resilience**: Gao et al. (2016) propose a unified landscape framework, but it relies on specific dynamics and approximations; whether it holds for highly heterogeneous or multilayer networks is contested. This key point rests on general knowledge and the full text was not checked; cite conservatively.
+- **Computational feasibility of multilayer networks**: the tensor formulation of De Domenico et al. (2013) is computationally difficult at high dimensions; the scalability of multilayer measures and dynamics is still developing.
+- **Statistical inference for temporal networks** (frontier): Holme & Saramäki (2012) note that statistical tests and model comparisons for temporal data are still immature.
 
-## 引用边界
+## Citation boundaries
 
-- Battiston et al. (2021)：观点综述；实验证据集中在特定系统；不能当作"所有系统都有爆炸式转变"的证据。
-- Battiston et al. (2020)：高阶结构的定义与数据重构方法仍在发展；结论依赖所采用的表示。
-- Bianconi (2021)：数学门槛高，应用案例有限；适合作为形式化入门，不提供实证判据。
-- De Domenico et al. (2013)：张量形式在高维时计算困难；multiplex 的层间耦合形式是建模选择。
-- Kivelä et al. (2014)：综述偏形式化；实证结论依赖多层网络的采样方式。
-- Holme & Saramäki (2012)：时序数据的统计检验与模型比较仍不成熟；聚合会丢信息不等于所有结论都会变。
-- Peixoto (2019)：假设生成过程符合特定随机块模型与马尔可夫假设；不能保证真实数据的重构唯一。
-- Gao et al. (2016)：依赖特定动力学与近似；高度异质或多层网络需谨慎；要点据通识、未核全文。
-- Buldyrev et al. (2010)：简化了耦合方式与失效传播规则。
-- Boccaletti et al. (2006)、Albert & Barabási (2002)：综述较早，未包括高阶与多层网络；不要用它们支撑高阶结论。
+- Battiston et al. (2021): a perspective review; experimental evidence is concentrated in specific systems; not evidence that “all systems have explosive transitions”.
+- Battiston et al. (2020): definitions and data reconstruction methods for higher-order structure are still developing; conclusions depend on the representation used.
+- Bianconi (2021): high mathematical threshold, limited application cases; suitable as a formal introduction, does not provide empirical criteria.
+- De Domenico et al. (2013): tensor formulations are computationally difficult at high dimensions; the interlayer coupling form of multiplex networks is a modeling choice.
+- Kivelä et al. (2014): the review is formal in orientation; empirical conclusions depend on how multilayer networks are sampled.
+- Holme & Saramäki (2012): statistical tests and model comparisons for temporal data are still immature; aggregation losing information does not mean all conclusions change.
+- Peixoto (2019): assumes the generative process conforms to a specific stochastic block model and Markov assumptions; cannot guarantee unique reconstruction from real data.
+- Gao et al. (2016): relies on specific dynamics and approximations; highly heterogeneous or multilayer networks require caution; the key point rests on general knowledge and the full text was not checked.
+- Buldyrev et al. (2010): simplifies coupling patterns and failure propagation rules.
+- Boccaletti et al. (2006), Albert & Barabási (2002): early reviews that do not include higher-order and multilayer networks; do not use them to support higher-order claims.

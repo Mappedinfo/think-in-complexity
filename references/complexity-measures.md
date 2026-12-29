@@ -1,120 +1,90 @@
-# 复杂性测度：用什么量"复杂"，以及测度选择本身就是定义
+# Complexity measures: What to use to quantify “complexity”, and the fact that choosing a measure is itself a definition
 
-回答"这个系统有多复杂""这个指标测的是复杂性吗""熵、有效信息、统计复杂度、因果涌现该用哪个"这类问题。
-用户要为论文选一个复杂度指标、比较两个系统、或审一篇声称"量化了复杂性 / 涌现"的文章时读。
-测度背后的网络结构与临界动力学在 `network-science.md`、`criticality-and-scaling.md`。
+Read this when answering questions such as “how complex is this system”, “does this metric measure complexity”, and “should I use entropy, effective information, statistical complexity, or causal emergence”.
+Read it when a user wants to choose a complexity metric for a paper, compare two systems, or review an article that claims to have “quantified complexity / emergence”.
+The network structure and critical dynamics behind the measures are in `network-science.md` and `criticality-and-scaling.md`.
 
-## 核心观点
+## Core claims
 
-1. **"复杂性"没有单一含义，测度是一张清单而不是一个数；先说你测的是哪一维。** Lloyd (2001) 列出的非穷尽清单里，
-   信息熵（Shannon entropy）、算法复杂度（algorithmic complexity）、有效复杂度、逻辑深度、热力学复杂度各自刻画
-   不同性质，彼此并不同义；Prokopenko et al. (2009)
-   用熵、互信息、条件熵等概念尝试把这些测度纳入统一的信息论框架，但测度选择仍取决于你要问的问题。
-   **所以"这个指标测出了复杂性"不构成证据，必须补上"哪种复杂性、在什么尺度上"。**
+1. **“Complexity” has no single meaning: measures are a list, not a number; first say which dimension you are measuring.** In the non-exhaustive list compiled by Lloyd (2001), information entropy (Shannon entropy), algorithmic complexity, effective complexity, logical depth, and thermodynamic complexity each characterize different properties and are not synonymous; Prokopenko et al. (2009) use entropy, mutual information, conditional entropy, and related concepts in an attempt to bring these measures into a unified information-theoretic framework, but the choice of measure still depends on the question you are asking. **So “this metric measured complexity” is not evidence; you must add “which kind of complexity, and at what scale”.**
 
-2. **熵高不等于复杂：熵度量不确定性与平均信息量，随机序列的熵最高却无结构可言。** Shannon (1948) 的熵精确刻画的是
-   平均不确定性，不是"复杂性本身"；把熵直接当复杂度，会把完全随机的噪声判成最复杂。正因如此，Lloyd (2001) 清单
-   里的有效复杂度、统计复杂度等结构型测度，都试图在"完全有序"与"完全随机"之间单独刻画"结构"这一维。
+2. **High entropy does not mean complex: entropy measures uncertainty and average information content, and a random sequence has the highest entropy yet no structure to speak of.** The entropy of Shannon (1948) precisely characterizes average uncertainty, not “complexity itself”; treating entropy directly as complexity judges completely random noise as the most complex. This is exactly why structural measures in the list of Lloyd (2001), such as effective complexity and statistical complexity, try to characterize the dimension of “structure” separately, between “completely ordered” and “completely random”.
 
-3. **Kolmogorov 复杂度（Kolmogorov complexity）把"复杂"定义为不可压缩，但不可计算、依赖描述语言。**
-   Kolmogorov (1968) 用生成对象的最短程序长度定义算法复杂度，把复杂性与不可压缩性绑定；Li & Vitányi (2008) 给出
-   系统处理。代价是：这个量本身不可计算，任何压缩器输出都只是某个语言、某种编码下的近似，不能当作"客观的复杂度读数"。
+3. **Kolmogorov complexity defines “complex” as incompressible, but it is uncomputable and depends on the description language.** Kolmogorov (1968) defines algorithmic complexity as the length of the shortest program that generates the object, binding complexity to incompressibility; Li & Vitányi (2008) give a systematic treatment. The cost: the quantity itself is uncomputable, and any compressor output is only an approximation under some language and some encoding, not an “objective complexity reading”.
 
-4. **统计复杂度（statistical complexity）测的是"可预测的结构"：从观测序列恢复最小因果态模型，其信息量才是复杂度。**
-   Crutchfield & Young (1989) 提出统计复杂度：从序列的递归结构重建最小动力学模型（因果状态），用因果状态集合的
-   信息量刻画结构化复杂性，与熵、维数互补。Grassberger (1986) 的自生成复杂性（self-generated complexity）是同一
-   纲领的另一条路线，主张用系统自身产生序列中可预测的结构信息来量化复杂度。
-   **这一路测度回答的是"要预测下一步，需要记住多少历史"，不是"序列有多随机"。**
+4. **Statistical complexity measures “predictable structure”: recover the minimal causal-state model from an observed sequence, and its information content is the complexity.** Crutchfield & Young (1989) propose statistical complexity: reconstruct the minimal dynamical model (causal states) from the recursive structure of a sequence, and use the information content of the set of causal states to characterize structured complexity, complementary to entropy and dimension. The self-generated complexity of Grassberger (1986) is another route within the same program, arguing that complexity should be quantified by the predictable structural information in the sequence the system itself generates. **This family of measures answers “how much history do I need to remember to predict the next step”, not “how random is the sequence”.**
 
-5. **整合与分化要一起看：脑复杂性测度的核心是信息在子集间如何整合与分化，不是整合得越多越好。** Tononi et al. (1994)
-   用量化神经网络子集间信息整合与分化（integration and segregation）的方式刻画功能分离与整合的平衡；Tononi et al. (1998)
-   进一步讨论整合信息与复杂性、相干性的关系。**这个测度依赖你如何建模系统、选什么尺度**——换一个粗粒化
-   （coarse-graining），值就变。
+5. **Integration and segregation must be looked at together: the core of brain complexity measures is how information is integrated and segregated among subsets, not that more integration is always better.** Tononi et al. (1994) quantify information integration and segregation among subsets of a neural network to characterize the balance of functional segregation and integration; Tononi et al. (1998) further discuss the relation of integrated information to complexity and coherence. **This measure depends on how you model the system and what scale you choose** — change the coarse-graining and the value changes.
 
-6. **因果涌现（causal emergence）可以定量，但数字只在"给定粗粒化与干预分布"下成立。** Hoel et al. (2013) 用有效信息
-   （effective information）比较宏观与微观粗粒化：在特定粗粒化和干预下，宏观的有效信息可以超过微观，"宏观优于微观"
-   是模型内的结论。Rosas et al. (2020) 用信息论统一若干涌现概念，把涌现分解为协同（synergy）、冗余（redundancy）
-   等成分，并给出从多变量数据识别因果涌现的方法。**两者都要求可观测的变量集与分布估计，高维系统很难直接照搬。**
+6. **Causal emergence can be quantified, but the numbers hold only “given a coarse-graining and an intervention distribution”.** Hoel et al. (2013) use effective information to compare macro and micro coarse-grainings: under a particular coarse-graining and intervention, the effective information of the macro level can exceed that of the micro level, and “macro beats micro” is a within-model conclusion. Rosas et al. (2020) use information theory to unify several concepts of emergence, decompose emergence into components such as synergy and redundancy, and give a method for identifying causal emergence from multivariate data. **Both require an observable variable set and distribution estimation; high-dimensional systems are hard to fit directly.**
 
-7. **涌现的概念比测度更宽：弱涌现（weak emergence）讲的是认识论限制，不是"宏观新规律一定存在"。**
-   Bedau (1997) 的弱涌现指宏观性质由微观规则生成、原则上可推导，但实践上只能通过模拟去发现。把弱涌现、
-   Hoel et al. (2013) 的有效信息涌现与 Rosas et al. (2020) 的协同涌现混为一谈，是论文里最常见的概念滑移。
+7. **The concept of emergence is broader than the measures: weak emergence is about an epistemic limitation, not “new macro laws must exist”.** The weak emergence of Bedau (1997) means macro properties are generated by micro rules and are in principle derivable, but in practice can only be discovered through simulation. Conflating weak emergence, the effective-information emergence of Hoel et al. (2013), and the synergistic emergence of Rosas et al. (2020) is the most common conceptual slippage in papers.
 
-8. **测度是"系统 + 观察尺度 + 模型假设"的联合产物，不是系统的固有属性。** 统计复杂度要先从数据推断生成过程，有限
-   数据下估计困难 (Crutchfield & Young, 1989)；脑复杂性测度依赖模型化与粗粒化尺度 (Tononi et al., 1994)；因果
-   涌现依赖粗粒化选择与干预分布 (Hoel et al., 2013)。**"换个尺度结果就翻转"不是测量误差，而是这类测度的正常属性。**
+8. **A measure is a joint product of “system + observation scale + model assumptions”, not an intrinsic property of the system.** Statistical complexity first requires inferring the generating process from data, and estimation is hard with finite data (Crutchfield & Young, 1989); brain complexity measures depend on the model and coarse-graining scale (Tononi et al., 1994); causal emergence depends on the choice of coarse-graining and the intervention distribution (Hoel et al., 2013). **“Change the scale and the result flips” is not measurement error but a normal property of this kind of measure.**
 
-9. **可实操的态度：复杂性测度用来比较与提问，不用来给系统定级。** Lloyd (2001) 的清单本身就是提醒：没有一个数能
-   覆盖所有直觉。**先定问题（不确定性？结构？整合？不可压缩？），再选能回答这个问题的量，并报告它对尺度与参数
-   的敏感性**——这比挑一个"看起来高级"的指标更能说服审稿人。
+9. **A practical attitude: complexity measures are for comparing and asking questions, not for rating systems.** The list of Lloyd (2001) is itself a reminder: no single number covers all intuitions. **First fix the question (uncertainty? structure? integration? incompressibility?), then choose the quantity that answers it, and report its sensitivity to scale and parameters** — this is more convincing to reviewers than picking a metric that “looks sophisticated”.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**别人递来一个"复杂性指标"，先做三查**
-- 定义查：它测的是不确定性、结构、整合，还是可压缩性？(Lloyd, 2001) 说不清是哪一种，就不采信。
-- 尺度查：状态怎么离散化、粗粒化怎么选、时间窗多长？(Hoel et al., 2013; Tononi et al., 1994) 换个设置看结果是否还在。
-- 对照查：和随机打乱、相位随机化或零模型比了吗？【经验】没有对照的单一测度数字没有解释力。
+**When someone hands you a “complexity metric”, run three checks**
+- Definition check: does it measure uncertainty, structure, integration, or compressibility? (Lloyd, 2001) If it cannot say which, do not accept it.
+- Scale check: how are states discretized, how is coarse-graining chosen, how long is the time window? (Hoel et al., 2013; Tononi et al., 1994) Change the setting and see whether the result survives.
+- Control check: is it compared with random shuffling, phase randomization, or a null model? [Experience] A single metric value without a control has no explanatory power.
 
-**为论文选测度**
-- 从问题倒推：要"预测下一步需要多少历史"→ 统计复杂度 (Crutchfield & Young, 1989)；要比较两个系统的结构→ 统计
-  复杂度或互信息类量 (Prokopenko et al., 2009)；要论证整合→ 有效信息类测度 (Tononi et al., 1994)。
-- 能复用成熟测度就不自创；必须自创时给公式、估计量、有限样本偏差与代码【经验】。
-- 至少报告两个尺度 / 参数下的取值【经验】；只报一个设置下的数字，等于没报。
+**Choosing a measure for a paper**
+- Work backward from the question: “how much history is needed to predict the next step” → statistical complexity (Crutchfield & Young, 1989); comparing the structure of two systems → statistical complexity or mutual-information-type quantities (Prokopenko et al., 2009); arguing for integration → effective-information-type measures (Tononi et al., 1994).
+- Reuse a mature measure rather than inventing one; if you must invent one, give the formula, the estimator, finite-sample bias, and code [Experience].
+- Report values at at least two scales/parameter settings [Experience]; reporting a number under a single setting is as good as reporting nothing.
 
-**估计时间序列的复杂度**
-- Kolmogorov 类：不要拿压缩器输出直接宣称"Kolmogorov 复杂度"，压缩器与编码一换值就变 (Li & Vitányi, 2008)。
-- 统计复杂度：先看序列长度够不够推断因果态 (Crutchfield & Young, 1989)；把重建出的因果态模型画出来，比只给一个数有用【经验】。
-- 熵与互信息作为基线先报（熵率、互信息），再说明结构测度多出了什么信息 (Shannon, 1948; Prokopenko et al., 2009)。
+**Estimating the complexity of a time series**
+- Kolmogorov-type: do not take compressor output and claim “Kolmogorov complexity” directly; change the compressor or encoding and the value changes (Li & Vitányi, 2008).
+- Statistical complexity: first check whether the series is long enough to infer causal states (Crutchfield & Young, 1989); plotting the reconstructed causal-state model is more useful than giving a single number [Experience].
+- Report entropy and mutual information as baselines first (entropy rate, mutual information), then explain what extra information the structural measure adds (Shannon, 1948; Prokopenko et al., 2009).
 
-**做因果涌现的定量**
-- 先写清三件事：微观变量是什么、宏观粗粒化方案是什么、干预分布怎么选 (Hoel et al., 2013)。
-- 变量集不全或只有高维观测时，不要用 Rosas et al. (2020) 的分解下因果断言——该方法要求可观测到完整变量集并做分布估计。
-- 区分"宏观在这组干预下有效信息更高"（模型内结果）与"宏观才是真实因果层"（本体论主张，属价值 / 哲学判断）。
+**Quantifying causal emergence**
+- Write down three things first: what the micro variables are, what the macro coarse-graining scheme is, and how the intervention distribution is chosen (Hoel et al., 2013).
+- When the variable set is incomplete or only high-dimensional observations are available, do not draw causal conclusions with the decomposition of Rosas et al. (2020) — the method requires observing the full variable set and estimating the distribution.
+- Distinguish “the macro level has higher effective information under this set of interventions” (a within-model result) from “the macro level is the real causal level” (an ontological claim, a value/philosophical judgment).
 
-**审稿或读文时**
-- 问：为什么是这个测度？与方差、熵、维度这些简单量比，多出了什么信息？(Lloyd, 2001)
-- 问：结论对粗粒化、窗口、参数敏感吗？(Crutchfield & Young, 1989; Tononi et al., 1994)
-- 问：概念是否混用——弱涌现、统计复杂度、因果涌现、整合信息不是同一件事 (Bedau, 1997; Hoel et al., 2013; Rosas et al., 2020)。
+**Reviewing or reading papers**
+- Ask: why this measure? Compared with simple quantities such as variance, entropy, and dimension, what extra information does it provide? (Lloyd, 2001)
+- Ask: are the conclusions sensitive to coarse-graining, window, and parameters? (Crutchfield & Young, 1989; Tononi et al., 1994)
+- Ask: are concepts conflated — weak emergence, statistical complexity, causal emergence, and integrated information are not the same thing (Bedau, 1997; Hoel et al., 2013; Rosas et al., 2020).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 熵越高，系统越复杂 | 熵量的是不确定性；完全随机的序列熵最高，没有结构 | (Shannon, 1948; Lloyd, 2001) |
-| Kolmogorov 复杂度可以精确算出来，用压缩软件估就行 | 它不可计算且依赖描述语言；压缩器只是某种近似 | (Kolmogorov, 1968; Li & Vitányi, 2008) |
-| 复杂性就是某个数字，越大越复杂 | 没有唯一测度；不同测度量的不是同一件事 | (Lloyd, 2001; Prokopenko et al., 2009) |
-| 统计复杂度就是熵率 | 统计复杂度量因果状态集合的信息量，与熵、维数互补 | (Crutchfield & Young, 1989) |
-| 自生成复杂性和统计复杂度是一回事 | 同一纲领下的不同路线，测量方法不统一 | (Crutchfield & Young, 1989; Grassberger, 1986) |
-| 有效信息高就说明宏观因果成立 | 数值依赖粗粒化选择与干预分布，是模型内的量 | (Hoel et al., 2013) |
-| 脑复杂性测度直接测出了意识 | 它刻画整合与分化的平衡，依赖建模与粗粒化，不是对大脑的直接测量 | (Tononi et al., 1994; Tononi et al., 1998) |
-| 弱涌现就是"新性质无法推导" | 弱涌现原则上可推导，只是实践上只能靠模拟去发现 | (Bedau, 1997) |
-| 高维数据也能直接套协同 / 冗余分解 | 该方法要求完整可观测变量集与分布估计，高维难应用 | (Rosas et al., 2020) |
-| 换个尺度结果变了，说明测度有问题 | 测度本来就依赖尺度与粗粒化；要报尺度，而不是藏起来 | (Tononi et al., 1994; Hoel et al., 2013) |
+| Higher entropy means a more complex system | Entropy measures uncertainty; a completely random sequence has the highest entropy and no structure | (Shannon, 1948; Lloyd, 2001) |
+| Kolmogorov complexity can be computed exactly; just estimate it with compression software | It is uncomputable and depends on the description language; a compressor is only an approximation | (Kolmogorov, 1968; Li & Vitányi, 2008) |
+| Complexity is some number; the larger, the more complex | There is no unique measure; different measures do not measure the same thing | (Lloyd, 2001; Prokopenko et al., 2009) |
+| Statistical complexity is the entropy rate | Statistical complexity measures the information content of the set of causal states, complementary to entropy and dimension | (Crutchfield & Young, 1989) |
+| Self-generated complexity and statistical complexity are the same thing | Different routes within the same program, with no unified measurement method | (Crutchfield & Young, 1989; Grassberger, 1986) |
+| High effective information shows that macro causation holds | The value depends on the choice of coarse-graining and the intervention distribution; it is a within-model quantity | (Hoel et al., 2013) |
+| Brain complexity measures directly measure consciousness | They characterize the balance of integration and segregation, depend on modeling and coarse-graining, and are not a direct measurement of the brain | (Tononi et al., 1994; Tononi et al., 1998) |
+| Weak emergence means “new properties cannot be derived” | Weak emergence is in principle derivable; it is just that in practice it can only be discovered by simulation | (Bedau, 1997) |
+| High-dimensional data can be directly plugged into synergy/redundancy decomposition | The method requires a fully observable variable set and distribution estimation; hard to apply in high dimensions | (Rosas et al., 2020) |
+| If the result changes with the scale, the measure is flawed | The measure depends on scale and coarse-graining by construction; report the scale instead of hiding it | (Tononi et al., 1994; Hoel et al., 2013) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **复杂性该用一维标量还是多维剖面**（争议）：Lloyd (2001) 的清单说明单一数字覆盖不了所有直觉；Prokopenko et al. (2009)
-  想用信息论统一这些测度，但统一的是语言不是结论。实操上把测度当多维剖面更诚实【经验】。
-- **因果涌现怎么量**（前沿，初步证据）：Hoel et al. (2013) 用有效信息，Rosas et al. (2020) 用协同 / 冗余分解；
-  两条路线都依赖粗粒化与变量完整性，尚无公认标准。
-- **统计复杂度与自生成复杂性**（方法未统一）：这是同一纲领下的两条路线，Crutchfield & Young (1989) 做因果态重建，
-  Grassberger (1986) 做自生成复杂性；测量方法不统一 (Grassberger, 1986)。
-- **Kolmogorov 复杂度的可操作化**（前沿）：不可计算 (Kolmogorov, 1968)，压缩近似对压缩器敏感 (Li & Vitányi, 2008)；
-  把它当"客观复杂度"引用要谨慎。
-- **有效信息类测度从模型到真实系统**（初步证据）：Tononi et al. (1994) 与 Tononi et al. (1998) 以理论与模型层面
-  为主，经验支持有限；不要直接外推成对大脑或社会的实测结论。
+- **Should complexity be a one-dimensional scalar or a multidimensional profile** (contested): The list of Lloyd (2001) shows that no single number covers all intuitions; Prokopenko et al. (2009) want to unify these measures with information theory, but what is unified is the language, not the conclusions. In practice, treating measures as a multidimensional profile is more honest [Experience].
+- **How to measure causal emergence** (frontier, preliminary evidence): Hoel et al. (2013) use effective information; Rosas et al. (2020) use synergy/redundancy decomposition; both routes depend on coarse-graining and variable completeness, and there is no accepted standard.
+- **Statistical complexity and self-generated complexity** (methods not unified): these are two routes within the same program; Crutchfield & Young (1989) do causal-state reconstruction, while Grassberger (1986) develops self-generated complexity; measurement methods are not unified (Grassberger, 1986).
+- **Operationalizing Kolmogorov complexity** (frontier): it is uncomputable (Kolmogorov, 1968), and compression-based approximations are sensitive to the compressor (Li & Vitányi, 2008); be cautious citing it as “objective complexity”.
+- **Moving effective-information measures from models to real systems** (preliminary evidence): Tononi et al. (1994) and Tononi et al. (1998) are mainly theoretical and model-level, with limited empirical support; do not extrapolate directly to measured conclusions about brains or societies.
 
-## 引用边界
+## Citation boundaries
 
-- Shannon (1948)：熵度量不确定性与平均信息量，不是"复杂性"本身；不要用"香农熵高"直接推出"复杂"。
-- Kolmogorov (1968)：不可计算、依赖描述语言；此处为 1968 年英文转载，原文 1965 年刊于 Problems of Information Transmission。
-- Li & Vitányi (2008)：数学性强；实际应用需注意可计算近似，压缩器不等于复杂度。
-- Lloyd (2001)：短文清单、非穷尽，未深入比较各测度性质；不能当作完备目录。
-- Prokopenko et al. (2009)：综述性文章，对测度的实证比较有限。
-- Crutchfield & Young (1989)：需要从数据推断生成过程，有限数据下估计困难；不是"任何序列都能直接算"。
-- Grassberger (1986)：要点据通识，未核全文；后续测量方法不统一。
-- Tononi et al. (1994)：依赖模型化与粗粒化尺度；不是对真实大脑的直接测量。
-- Tononi et al. (1998)：理论性文章，经验支持有限。
-- Hoel et al. (2013)：结论依赖粗粒化选择与干预分布；"宏观胜过微观"只在特定测度与干预下成立。
-- Rosas et al. (2020)：要求可观测到完整变量集并做分布估计，高维系统难直接应用。
-- Bedau (1997)：概念辨析，无量化定义；不要借它声称涌现可以测出来。
+- Shannon (1948): entropy measures uncertainty and average information content, not “complexity” itself; do not infer “complex” directly from “high Shannon entropy”.
+- Kolmogorov (1968): uncomputable and dependent on the description language; this is the 1968 English reprint, the original appeared in 1965 in Problems of Information Transmission.
+- Li & Vitányi (2008): mathematically heavy; practical application must keep computable approximations in mind, and a compressor is not complexity.
+- Lloyd (2001): a short list-style article, non-exhaustive, without in-depth comparison of the properties of each measure; not a comprehensive catalog.
+- Prokopenko et al. (2009): a review article with limited empirical comparison of measures.
+- Crutchfield & Young (1989): requires inferring the generating process from data; estimation is hard with finite data, and it is not “computable directly for any sequence”.
+- Grassberger (1986): points given as common knowledge, full text not verified; later measurement methods are not unified.
+- Tononi et al. (1994): depends on the model and coarse-graining scale; not a direct measurement of the real brain.
+- Tononi et al. (1998): a theoretical article with limited empirical support.
+- Hoel et al. (2013): conclusions depend on the choice of coarse-graining and the intervention distribution; “macro beats micro” holds only under particular measures and interventions.
+- Rosas et al. (2020): requires observing the full variable set and estimating the distribution; hard to apply directly to high-dimensional systems.
+- Bedau (1997): conceptual analysis with no quantitative definition; do not use it to claim that emergence can be measured.

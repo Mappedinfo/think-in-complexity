@@ -1,136 +1,101 @@
-# 网络科学：网络的基本词汇、测度与它们能回答什么
+# Network science: The basic vocabulary of networks, their measures, and what they can answer
 
-回答"这个系统能不能建成网络""度分布是不是无标度""谁是关键节点""有没有社区""这张网络图该怎么看"这类问题时读。
-网络上的动力学（同步、传播、级联、演化博弈）读 `network-dynamics.md`；高阶、多层、时序网络读 `higher-order-networks.md`；
-幂律与标度的检验细节读 `criticality-and-scaling.md`。
+Read this when answering questions such as “can this system be turned into a network”, “is the degree distribution scale-free”, “who are the key nodes”, “are there communities”, and “how should I read this network diagram”.
+For dynamics on networks (synchronization, contagion, cascades, evolutionary games) read `network-dynamics.md`; for higher-order, multilayer, and temporal networks read `higher-order-networks.md`;
+for the details of power-law and scaling tests read `criticality-and-scaling.md`.
 
-## 核心观点
+## Core claims
 
-1. **网络是建模选择，不是系统的天然属性：先写清节点、边、边界与时间窗。** Newman (2003) 把网络测量、随机图模型、度分布与
-   社区结构放在统一框架里，Barabási (2016) 的教材以"结构决定功能"为主线。同一个系统，用合作、引用、共病、通信关系来建网，
-   会得到不同的结构与不同的结论——"谁和谁相连"本身就是问题的一部分。实操：任何网络分析先报告节点与边的定义、方向、权重、
-   是否二值化、时间窗；论文里的边常常是阈值化之后留下来的【经验】。（学科共识）
+1. **A network is a modeling choice, not an intrinsic property of the system: first write down the nodes, edges, boundary, and time window.** Newman (2003) places network measurement, random graph models, degree distributions, and community structure in one framework, and the textbook of Barabási (2016) takes “structure determines function” as its main thread. For the same system, building networks from collaboration, citation, comorbidity, or communication relations yields different structures and different conclusions — “who is connected to whom” is itself part of the question. In practice: any network analysis should first report the node and edge definitions, direction, weights, whether binarized, and the time window; edges in papers are often what remains after thresholding [Experience]. (Disciplinary consensus)
 
-2. **真实网络既不像随机图，也不像规则格：小世界（高聚类 + 短平均路径）是普遍结构。** Watts & Strogatz (1998) 的规则晶格模型
-   说明，只要加入少量随机重连（rewiring），就能同时得到高聚类系数与短平均路径，解释了从社会网络到神经网络都常见的结构组合。
-   它推翻的常识是"聚类高"与"路径短"不可兼得。边界：模型是人工构造的，不能说明真实网络如何形成。实操：报聚类与路径时，
-   要和同等规模的随机图比较；平均路径只在连通图（或最大连通分量内）有意义【经验】。（学科共识）
+2. **Real networks resemble neither random graphs nor regular lattices: the small world (high clustering + short average path) is a ubiquitous structure.** The regular lattice model of Watts & Strogatz (1998) shows that adding a small amount of random rewiring yields both a high clustering coefficient and a short average path, explaining a structural combination common from social networks to neural networks. The common belief it overturned is that “high clustering” and “short paths” are incompatible. Boundary: the model is artificially constructed and does not explain how real networks form. In practice: when reporting clustering and path length, compare with a random graph of the same size; average path length is meaningful only in a connected graph (or within the largest connected component) [Experience]. (Disciplinary consensus)
 
-3. **度分布是第一诊断：重尾不等于无标度，更不等于幂律。** Barabási & Albert (1999) 的优先连接（preferential attachment）：
-   新节点按度数成比例地连向旧节点，就能生成幂律度分布；Albert & Barabási (2002) 综述了度分布、聚类、相关性与巨连通分量。
-   但优先连接只是可能机制之一，很多真实网络的度分布并非严格幂律；检验幂律要做极大似然估计、拟合优度检验，并与对数正态、指数等
-   替代分布比较 (Clauset et al., 2009)，拟合本身也有不少陷阱 (Newman, 2005)。实操：不要用"平均度"概括重尾；先看尾部样本量
-   够不够。（重尾是共识；"无标度"的普遍性有争议）
+3. **The degree distribution is the first diagnostic: heavy tails do not imply scale-free, and still less a power law.** In the preferential attachment model of Barabási & Albert (1999), new nodes connect to old nodes in proportion to degree, generating a power-law degree distribution; Albert & Barabási (2002) review degree distributions, clustering, correlations, and the giant connected component. But preferential attachment is only one possible mechanism, and the degree distributions of many real networks are not strictly power-law; testing a power law requires maximum likelihood estimation, a goodness-of-fit test, and comparison with alternative distributions such as lognormal and exponential (Clauset et al., 2009), and fitting itself has many pitfalls (Newman, 2005). In practice: do not summarize a heavy tail with the “average degree”; first check whether the tail has enough samples. (Heavy tails are consensus; the ubiquity of “scale-free” is contested)
 
-4. **结构是一组指标，不是一个分数：聚类、同配、路径长度、度相关性要一起报告并配零模型。** 聚类系数量"邻居之间也相连"的
-   程度，平均路径量"典型距离" (Watts & Strogatz, 1998)；同配性（assortativity）量"度大的是否倾向连度大的"，度相关性会影响
-   传播与鲁棒性 (Newman, 2003; Albert & Barabási, 2002)。经验上社会网络多同配、技术网络与生物网络多异配 (Newman, 2003)——
-   这是趋势不是定律，引用时要落到具体数据集。实操：一组基线指标 + 一个保持度序列的随机化网络，才能说某个指标"高"。（学科共识）
+4. **Structure is a set of metrics, not a single score: report clustering, assortativity, path length, and degree correlations together, each with a null model.** The clustering coefficient measures how much “neighbors are also connected”, average path length measures “typical distance” (Watts & Strogatz, 1998); assortativity measures whether high-degree nodes tend to connect to high-degree nodes, and degree correlations affect contagion and robustness (Newman, 2003; Albert & Barabási, 2002). Empirically, social networks tend to be assortative while technological and biological networks tend to be disassortative (Newman, 2003) — this is a trend, not a law, and citations should be tied to a specific dataset. In practice: only a set of baseline metrics plus a degree-preserving randomized network can establish that a metric is “high”. (Disciplinary consensus)
 
-5. **中心性有几种口味，量的是四件不同的事。** Freeman (1978) 把中心性变成可操作指标：度中心性量连接数量，接近中心性
-   （closeness）量到其他节点的距离，介数中心性（betweenness）量经过它的最短路径多少（中介位置）；特征向量中心性
-   （eigenvector centrality）量"邻居有多重要" (Newman, 2010)。它推翻的常识是"最重要的节点就是度最大的节点"。实操：先定义
-   "重要"——传播快（接近）、卡在瓶颈（介数）、连接多（度）、靠近核心（特征向量）——再选指标。边界：中心性只描述结构位置，
-   不直接推断权力或影响力 (Freeman, 1978)。（学科共识）
+5. **Centrality comes in several flavors that measure four different things.** Freeman (1978) turned centrality into operational measures: degree centrality measures the number of connections, closeness centrality measures distance to other nodes, betweenness centrality measures how many shortest paths pass through a node (broker position); eigenvector centrality measures “how important the neighbors are” (Newman, 2010). The common belief it overturned is that “the most important node is the one with the highest degree”. In practice: first define what “important” means — spreading fast (closeness), stuck at a bottleneck (betweenness), many connections (degree), close to the core (eigenvector) — then choose the metric. Boundary: centrality only describes structural position and does not directly infer power or influence (Freeman, 1978). (Disciplinary consensus)
 
-6. **社区结构真实存在，但"社区"没有唯一定义，算法输出不是真理。** Girvan & Newman (2002) 的边介数算法通过逐步移除介数最高的
-   边来揭示社区边界；Fortunato (2010) 的综述系统比较模块度、谱方法、统计推断等方法，并指出社区定义的歧义与评估难题。
-   推论：不同算法、不同分辨率会给出不同划分，模块度类方法还有分辨率问题（Fortunato, 2010 的综述有讨论）。实操：多算法、
-   多分辨率、与零模型比较、报告划分的稳定性；把划分当作探索性结果，而不是事实。（共识 + 方法争议）
+6. **Community structure is real, but “community” has no unique definition and algorithm output is not truth.** The edge betweenness algorithm of Girvan & Newman (2002) reveals community boundaries by progressively removing the edges with the highest betweenness; the review of Fortunato (2010) systematically compares modularity, spectral methods, statistical inference, and other approaches, and points out the ambiguity of community definitions and the difficulty of evaluation. Implication: different algorithms and different resolutions give different partitions, and modularity-based methods suffer from a resolution problem (discussed in the review of Fortunato, 2010). In practice: use multiple algorithms and multiple resolutions, compare with null models, and report the stability of partitions; treat a partition as an exploratory result, not a fact. (Consensus + methodological debate)
 
-7. **零模型是所有网络结论的参照系：没有零模型，指标没有意义。** 配置模型（configuration model）保持度序列、随机重连，
-   用来检验聚类、同配、模体是否超出随机预期；随机图与任意度分布的随机图在 Newman (2003) 的框架里被统一处理，Newman (2010)
-   给出标准处理。实操：聚类要跟同度序列的随机网络比；社区要跟随机块模型或度保持随机化比；模体（motif）的显著性同样靠
-   随机化网络判定（学科通识）。零模型的选择会改变"显著"的含义——保持什么、打乱什么是关键【经验】。（方法共识）
+7. **Null models are the reference frame for every network conclusion: without a null model, a metric means nothing.** The configuration model preserves the degree sequence and rewires randomly, and is used to test whether clustering, assortativity, and motifs exceed random expectation; random graphs and random graphs with arbitrary degree distributions are treated uniformly in the framework of Newman (2003), and Newman (2010) gives the standard treatment. In practice: compare clustering against a random network with the same degree sequence; compare communities against a stochastic block model or degree-preserving randomization; the significance of motifs is likewise judged against randomized networks (disciplinary common knowledge). The choice of null model changes what “significant” means — what is preserved and what is shuffled is the key [Experience]. (Methodological consensus)
 
-8. **网络可视化与统计陷阱：布局会造出聚类，采样会造出枢纽。** 力导向布局把连接多的节点放到中间，图上的团与核心可能是
-   算法产物【经验】；观测网络常见缺失边、抽样偏差与边界截断，度与路径的估计会系统性偏离【经验】；有限样本下度分布的尾部
-   估计尤其不稳 (Clauset et al., 2009)。实操：可视化只用来看异常，不用来下结论；关键判断用统计量加零模型；先做采样与缺失边
-   的敏感性分析。（方法共识 + 经验）
+8. **Network visualization and statistical traps: layouts create clusters, and sampling creates hubs.** Force-directed layouts place highly connected nodes in the center, so cliques and cores in a figure may be artifacts of the algorithm [Experience]; observed networks commonly have missing edges, sampling bias, and boundary truncation, so estimates of degree and paths deviate systematically [Experience]; with finite samples, tail estimates of degree distributions are especially unstable (Clauset et al., 2009). In practice: use visualization only to spot anomalies, not to draw conclusions; base key judgments on statistics plus null models; run sensitivity analyses for sampling and missing edges first. (Methodological consensus + experience)
 
-9. **静态快照会丢信息：时序、多层与高阶结构会改变结论。** 把随时间出现或消失的边聚合成一张静态网，会丢失传播与级联的时间
-   信息 (Holme & Saramäki, 2012)；把多种关系压成一层会丢掉层间耦合 (Kivelä et al., 2014)；成对边不足以刻画三人以上的群体
-   相互作用 (Battiston et al., 2020)。实操：先问数据有没有时间戳、有没有多种关系、相互作用发生在个体还是群体层面；有就升级到
-   对应表示（见 `higher-order-networks.md`）。（学科共识）
+9. **Static snapshots lose information: temporal, multilayer, and higher-order structure change conclusions.** Aggregating edges that appear or disappear over time into a static network loses temporal information about contagion and cascades (Holme & Saramäki, 2012); collapsing multiple relations into one layer loses interlayer coupling (Kivelä et al., 2014); pairwise edges are insufficient to characterize interactions among three or more individuals (Battiston et al., 2020). In practice: first ask whether the data have timestamps, whether there are multiple relations, and whether interactions happen at the individual or group level; if so, upgrade to the corresponding representation (see `higher-order-networks.md`). (Disciplinary consensus)
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**分析一张陌生网络（标准流程）**
-- 先做数据审计：节点与边的定义、方向、权重、自环、重复边、缺失、时间窗【经验】。
-- 基础画像：节点数、边数、平均度、度分布及尾部、连通分量、聚类、平均路径、同配 (Newman, 2003; Newman, 2010)。
-- 每个结构结论配零模型：保持度序列的随机化网络 (Newman, 2003; Newman, 2010)。
-- 度分布重尾时：用极大似然估计、拟合优度与替代分布比较，报告下界与样本量 (Clauset et al., 2009)。
-- 画图只用于找异常；关键结论用统计量 (Newman, 2010)【经验】。
+**Analyzing an unfamiliar network (standard workflow)**
+- Start with a data audit: node and edge definitions, direction, weights, self-loops, duplicate edges, missing data, time window [Experience].
+- Basic profile: number of nodes, number of edges, average degree, degree distribution and its tail, connected components, clustering, average path length, assortativity (Newman, 2003; Newman, 2010).
+- Pair every structural conclusion with a null model: a degree-preserving randomized network (Newman, 2003; Newman, 2010).
+- When the degree distribution is heavy-tailed: use maximum likelihood estimation, goodness of fit, and comparison with alternative distributions, and report the lower bound and sample size (Clauset et al., 2009).
+- Use plots only to spot anomalies; base key conclusions on statistics (Newman, 2010) [Experience].
 
-**回答"谁是最关键的节点"**
-- 先问"关键"指什么，再选中心性：连接多（度）、到全网近（接近）、卡在最短路上（介数）、连着重要的节点（特征向量）
-  (Freeman, 1978; Newman, 2010)。
-- 多个指标一起看：度大但介数低的是"明星"，介数高但度低的是"桥"【经验】；差异明显时解释结构含义。
-- 边界：中心性只说明位置，不说明影响力；要谈影响力得先定义动力学过程（传播、级联）(Freeman, 1978)。
-- 重尾网络里度最大的节点可能是定义效应或采样效应，先检查度估计与数据来源【经验】。
+**Answering “who is the most critical node”**
+- First ask what “critical” means, then choose the centrality: many connections (degree), close to the whole network (closeness), sitting on shortest paths (betweenness), connected to important nodes (eigenvector) (Freeman, 1978; Newman, 2010).
+- Look at several metrics together: high degree with low betweenness is a “star”, high betweenness with low degree is a “bridge” [Experience]; when they diverge, explain the structural meaning.
+- Boundary: centrality only indicates position, not influence; to talk about influence you must first define the dynamical process (contagion, cascades) (Freeman, 1978).
+- In heavy-tailed networks, the highest-degree node may be an artifact of definition or sampling; check the degree estimate and data source first [Experience].
 
-**回答"这个网络是无标度的吗 / 度分布长尾是真的吗"**
-- 不要按 log-log 图判断 (Clauset et al., 2009; Newman, 2005)。
-- 按 Clauset et al. (2009) 的流程：极大似然估指数、选下界、KS 拟合优度、与对数正态与指数等替代分布做比较。
-- 说清楚：拟合上幂律也只是分布描述，不是机制解释 (Clauset et al., 2009)；机制可能是优先连接 (Barabási & Albert, 1999)，
-  也可能是别的。
-- 数据有截断或度有上限时，说明它对尾部推断的影响【经验】。
+**Answering “is this network scale-free / is the long tail of the degree distribution real”**
+- Do not judge from a log-log plot (Clauset et al., 2009; Newman, 2005).
+- Follow the procedure of Clauset et al. (2009): estimate the exponent by maximum likelihood, choose the lower bound, run a KS goodness-of-fit test, and compare with alternative distributions such as lognormal and exponential.
+- Be explicit: even a good power-law fit is only a description of the distribution, not a mechanistic explanation (Clauset et al., 2009); the mechanism may be preferential attachment (Barabási & Albert, 1999), or something else.
+- If the data are truncated or degrees have an upper limit, explain the effect on tail inference [Experience].
 
-**回答"这张网络有没有社区 / 能不能按社区分区"**
-- 先给社区的操作定义（组内连接密、组间连接稀）(Girvan & Newman, 2002; Fortunato, 2010)。
-- 多算法、多分辨率比较；报告模块度与划分稳定性；与度保持零模型比较 (Fortunato, 2010; Newman, 2003)。
-- 社区划分是探索性工具，用来生成假设；不要直接把划分当成真实边界（如行政区、学科）（Fortunato, 2010）【经验】。
+**Answering “does this network have communities / can it be partitioned by community”**
+- First give an operational definition of community (dense within groups, sparse between groups) (Girvan & Newman, 2002; Fortunato, 2010).
+- Compare multiple algorithms and multiple resolutions; report modularity and partition stability; compare against degree-preserving null models (Fortunato, 2010; Newman, 2003).
+- A community partition is an exploratory tool for generating hypotheses; do not treat the partition directly as real boundaries (such as administrative regions or disciplines) (Fortunato, 2010) [Experience].
 
-**读网络分析论文 / 审稿**
-- 查网络构建：节点与边的定义、边界、采样、时间窗是否交代清楚 (Newman, 2010)。
-- 查零模型与显著性：聚类、社区、模体有没有与随机化网络比较 (Newman, 2003)。
-- 查幂律：有没有极大似然估计与替代分布比较 (Clauset et al., 2009)。
-- 查中心性：用的是哪一种，有没有把它当成影响力 (Freeman, 1978)。
-- 查动态结论：静态快照的结论有没有被说成时间过程的结论 (Holme & Saramäki, 2012)。
+**Reading a network analysis paper / reviewing**
+- Check network construction: are node and edge definitions, boundaries, sampling, and time window stated clearly (Newman, 2010).
+- Check null models and significance: are clustering, communities, and motifs compared against randomized networks (Newman, 2003).
+- Check power laws: is there maximum likelihood estimation and comparison with alternative distributions (Clauset et al., 2009).
+- Check centrality: which one is used, and is it treated as influence (Freeman, 1978).
+- Check dynamic claims: are conclusions from a static snapshot presented as conclusions about a temporal process (Holme & Saramäki, 2012).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 度分布在 log-log 图上像直线，就是无标度 | 要极大似然估计、拟合优度并与替代分布比较；直线不是判据 | (Clauset et al., 2009; Newman, 2005) |
-| 无标度网络很普遍，多数网络都是 | 很多真实网络不是严格幂律；优先连接只是机制之一 | (Barabási & Albert, 1999; Clauset et al., 2009) |
-| 度最大的节点就是最重要的节点 | 中心性有几种，量的是不同位置；度大不等于中介或影响力 | (Freeman, 1978; Newman, 2010) |
-| 网络图上分出几团，就说明有社区 | 布局算法会造出视觉聚类；社区定义与划分本身有歧义 | (Fortunato, 2010; Girvan & Newman, 2002) |
-| 聚类系数高，说明网络模块化、有结构 | 要跟同度序列的随机化网络比，才知道是不是真的高 | (Watts & Strogatz, 1998; Newman, 2003) |
-| 小世界就是平均路径短，人人六度可达 | 小世界是高聚类 + 短路径；不连通时路径只在大分量内定义 | (Watts & Strogatz, 1998) |
-| 无标度网络要么很鲁棒、要么很脆弱 | 对随机故障鲁棒、对蓄意攻击脆弱；取决于攻击模型 | (Albert et al., 2000) |
-| 两个节点相连多，就能推出它们互相影响 | 结构位置不等于因果；同配可由共同环境或选择造成 | (Christakis & Fowler, 2007; Freeman, 1978) |
-| 朋友、合作、引用等多种关系合成一张网就行 | 多层结构有层间耦合，合并会丢信息 | (Kivelä et al., 2014; De Domenico et al., 2013) |
-| 把所有时刻的边合成一张静态网就够了 | 聚合会丢时间信息，传播与级联的结论可能变 | (Holme & Saramäki, 2012) |
-| 网络图长得像论文里的图，结构就是那样 | 布局、阈值化与采样都会塑造图形；看图不能替代统计 | (学科通识; Clauset et al., 2009) |
-| 平均度就能概括网络的连接程度 | 度分布的形状（尤其是尾部）常常比均值重要 | (Newman, 2003; Barabási, 2016) |
+| A degree distribution that looks like a straight line on a log-log plot is scale-free | Requires maximum likelihood estimation, goodness of fit, and comparison with alternative distributions; a straight line is not a criterion | (Clauset et al., 2009; Newman, 2005) |
+| Scale-free networks are ubiquitous; most networks are | Many real networks are not strictly power-law; preferential attachment is only one mechanism | (Barabási & Albert, 1999; Clauset et al., 2009) |
+| The highest-degree node is the most important node | Centrality comes in several kinds measuring different positions; high degree is not brokerage or influence | (Freeman, 1978; Newman, 2010) |
+| If a network diagram shows several clumps, there are communities | Layout algorithms create visual clusters; the definition of community and the partition itself are ambiguous | (Fortunato, 2010; Girvan & Newman, 2002) |
+| A high clustering coefficient means the network is modular and structured | Only comparison with a degree-preserving randomized network shows whether it is really high | (Watts & Strogatz, 1998; Newman, 2003) |
+| A small world just means short average paths — six degrees of separation for everyone | A small world is high clustering + short paths; in disconnected networks paths are defined only within the giant component | (Watts & Strogatz, 1998) |
+| Scale-free networks are either very robust or very fragile | Robust to random failures, fragile to targeted attacks; depends on the attack model | (Albert et al., 2000) |
+| If two nodes are strongly connected, they influence each other | Structural position is not causation; assortativity can arise from shared environment or selection | (Christakis & Fowler, 2007; Freeman, 1978) |
+| Friendship, collaboration, citation, and other relations can simply be merged into one network | Multilayer structure has interlayer coupling; merging loses information | (Kivelä et al., 2014; De Domenico et al., 2013) |
+| Collapsing edges from all time points into one static network is enough | Aggregation loses temporal information, and conclusions about contagion and cascades may change | (Holme & Saramäki, 2012) |
+| If the network diagram looks like the figures in papers, the structure is like that | Layout, thresholding, and sampling all shape the figure; looking at a figure cannot replace statistics | (disciplinary common knowledge; Clauset et al., 2009) |
+| The average degree summarizes how connected a network is | The shape of the degree distribution (especially the tail) is often more important than the mean | (Newman, 2003; Barabási, 2016) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **无标度是否普遍、度分布是否真为幂律**（争议）：Barabási & Albert (1999) 的优先连接模型给出了机制；Clauset et al. (2009)
-  的系统检验指出很多声称的幂律经不起与替代分布的比较。当前的稳妥立场：重尾常见，严格幂律要检验，机制可以多样。
-- **社区定义的歧义与划分的统计显著性**（争议）：Fortunato (2010) 的综述指出社区定义、算法评估与显著性检验都有难题；
-  模块度类方法的分辨率问题、"社区是不是只是随机涨落"的争论仍在继续。
-- **小世界结构的形成机制**（前沿）：Watts & Strogatz (1998) 是人工构造的模型，不能说明真实网络如何形成；演化、几何约束、
-  优化等机制尚未定论。
-- **观测网络里的同配与因果**（争议）：社会网络上的"传播"结论要排除同质性（homophily）与共同环境 (Christakis & Fowler, 2007)；
-  单次观测到的结构不能直接做因果解释。
-- **高阶、多层、时序网络的测度尚未标准化**（前沿）：表示方式不同，结论可能不同 (Battiston et al., 2020; Kivelä et al., 2014)。
+- **Is scale-free ubiquitous, and are degree distributions truly power-law?** (contested): The preferential attachment model of Barabási & Albert (1999) provides a mechanism; the systematic tests of Clauset et al. (2009) show that many claimed power laws do not survive comparison with alternative distributions. The current defensible position: heavy tails are common, strict power laws must be tested, and mechanisms can be diverse.
+- **Ambiguity of community definitions and statistical significance of partitions** (contested): The review of Fortunato (2010) notes difficulties in community definition, algorithm evaluation, and significance testing; the resolution problem of modularity-based methods and the debate over whether “communities are just random fluctuations” continue.
+- **Formation mechanisms of small-world structure** (frontier): Watts & Strogatz (1998) is an artificially constructed model and does not explain how real networks form; mechanisms such as evolution, geometric constraints, and optimization remain unsettled.
+- **Assortativity and causation in observed networks** (contested): Conclusions about “contagion” in social networks must rule out homophily and shared environment (Christakis & Fowler, 2007); a structure observed at a single point in time cannot be given a causal interpretation directly.
+- **Measures for higher-order, multilayer, and temporal networks are not yet standardized** (frontier): Different representations may lead to different conclusions (Battiston et al., 2020; Kivelä et al., 2014).
 
-## 引用边界
+## Citation boundaries
 
-- Watts & Strogatz (1998)：规则晶格加少量重连的人工模型，不说明真实网络如何形成；不能拿它证明某个真实网络"就是小世界"。
-- Barabási & Albert (1999)：优先连接只是可能机制之一；很多真实网络的度分布并非严格幂律。
-- Albert & Barabási (2002)：综述截至 2002 年，后续高阶与多层网络进展未涵盖。
-- Newman (2003)：以物理与图论视角为主，偏理论。
-- Newman (2010)：偏数学推导与物理模型，实证案例较少。
-- Barabási (2016)：部分历史与案例叙述带有作者个人立场。
-- Boccaletti et al. (2006)：综述较早，未包括高阶网络与多层网络。
-- Fortunato (2010)：算法与评估的讨论基于 2010 年前的工作。
-- Girvan & Newman (2002)：计算开销大，社区划分依赖移除边的停止准则。
-- Freeman (1978)：只描述结构位置，不直接推断权力或影响力。
-- Albert et al. (2000)：基于静态拓扑与理想化攻击模型，未考虑负载重分配与恢复。
-- Clauset et al. (2009)：只适用于单变量分布，不能替代机制解释。
-- Newman (2005)：偏数学与物理视角，实证检验细节不如 Clauset et al. (2009)。
-- Kivelä et al. (2014)：偏形式化，实证结论依赖多层网络的采样方式；Holme & Saramäki (2012)：时序数据的统计检验与模型比较仍不成熟。
-- 模体、零模型、网络布局：本表没有对应要点卡；相关技巧按学科通识给出，具体数字与结论引用前先核实。
+- Watts & Strogatz (1998): an artificial model of a regular lattice plus a small amount of rewiring; it does not explain how real networks form, and cannot be used to prove that some real network “is a small world”.
+- Barabási & Albert (1999): preferential attachment is only one possible mechanism; the degree distributions of many real networks are not strictly power-law.
+- Albert & Barabási (2002): the review covers work up to 2002 and does not include later advances in higher-order and multilayer networks.
+- Newman (2003): mainly a physics and graph-theory perspective, leaning theoretical.
+- Newman (2010): leans toward mathematical derivation and physical models, with few empirical cases.
+- Barabási (2016): some historical and case narratives carry the author's personal stance.
+- Boccaletti et al. (2006): an early review that does not include higher-order and multilayer networks.
+- Fortunato (2010): the discussion of algorithms and evaluation builds on work before 2010.
+- Girvan & Newman (2002): computationally expensive; the community partition depends on the stopping criterion for edge removal.
+- Freeman (1978): only describes structural position and does not directly infer power or influence.
+- Albert et al. (2000): based on static topology and idealized attack models; does not consider load redistribution and recovery.
+- Clauset et al. (2009): applies only to univariate distributions and cannot replace mechanistic explanation.
+- Newman (2005): a mathematical and physical perspective; empirical test details are less thorough than in Clauset et al. (2009).
+- Kivelä et al. (2014): leans formal; empirical conclusions depend on the sampling of multilayer networks; Holme & Saramäki (2012): statistical tests and model comparison for temporal data are still immature.
+- Motifs, null models, network layouts: this table has no corresponding claim cards; related techniques are given as disciplinary common knowledge, and specific numbers and conclusions should be verified before citation.

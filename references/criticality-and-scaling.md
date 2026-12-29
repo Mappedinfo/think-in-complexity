@@ -1,126 +1,126 @@
-# 临界、标度与幂律：什么时候该谈临界，什么时候只是重尾
+# Criticality, scaling, and power laws: When to talk about criticality, and when it is just a heavy tail
 
-回答"这个分布是不是幂律""系统是不是在临界点""能不能用早期预警预测崩溃""城市/生物标度律靠不靠谱"
-"人类行为为什么是突发的"这类问题。用户手上有重尾数据、时间序列、标度关系或临界转变的猜想时读。
-复杂性的各类测度见 `complexity-measures.md`；气候等具体领域的临界点见 `complexity-in-the-wild.md`。
+Read this when answering questions such as “is this distribution a power law”, “is the system at a critical point”, “can early warnings predict collapse”, “are urban / biological scaling laws reliable”,
+and “why is human behavior bursty”. Read when the user has heavy-tailed data, time series, scaling relations, or a conjecture about a critical transition.
+The various measures of complexity are in `complexity-measures.md`; critical points in specific domains such as climate are in `complexity-in-the-wild.md`.
 
-## 核心观点
+## Core claims
 
-1. **临界点附近的系统有"无特征尺度"的外观：分布呈幂律、涨落大、相关长，不同系统还可能落在同一普适类。**
-   Goldenfeld & Kadanoff (1999) 总结复杂性研究的普适经验：大量看似不同的系统在临界点附近共享标度、幂律与
-   普适类，简单模型可以抓住核心机制。Sornette (2000) 系统整理了幂律、标度与临界现象的数学工具。
-   证据强度：统计物理的理论共识；**"某个具体系统是否临界"必须单独检验，不能从外观推定。**
+1. **Systems near a critical point have a “no characteristic scale” appearance: distributions are power-law, fluctuations are large, correlations are long, and different systems may fall in the same universality class.**
+   Goldenfeld & Kadanoff (1999) summarize the general lesson of complexity research: many seemingly different systems near critical points share scaling, power laws, and
+   universality classes, and simple models can capture the core mechanism. Sornette (2000) systematically organizes the mathematical tools of power laws, scaling, and critical phenomena.
+   Evidence strength: theoretical consensus in statistical physics; **whether a specific system is critical must be tested individually, and cannot be inferred from appearance.**
 
-2. **幂律不等于重尾，更不等于复杂；重尾分布很常见，严格的幂律很少见。** Clauset et al. (2009) 指出许多
-   声称的幂律经不起严格检验：必须用极大似然估计、拟合优度，并与对数正态、指数等替代分布比较。
-   Newman (2005) 也总结了拟合幂律/Pareto/Zipf 时的常见陷阱与生成机制。**看到 log-log 图上一条直线就宣布
-   幂律，是这个领域最常见的错误之一。** 证据强度：方法共识。
+2. **A power law is not the same as a heavy tail, still less as complexity; heavy-tailed distributions are common, strict power laws are rare.** Clauset et al. (2009) point out that many
+   claimed power laws do not survive rigorous testing: one must use maximum likelihood estimation, goodness of fit, and comparison with alternative distributions such as lognormal and exponential.
+   Newman (2005) also summarizes common pitfalls and generating mechanisms when fitting power laws / Pareto / Zipf. **Declaring a power law on seeing a straight line on a log-log plot
+   is one of the most common errors in this field.** Evidence strength: methodological consensus.
 
-3. **从分布反推机制不成立：同一条幂律可以来自不同机制，拟合不能替代机制证据。** Barabási & Albert (1999)
-   用优先连接解释了无标度网络的幂律度分布；Newman (2005) 也讨论优先连接、Yule 过程等生成机制。但优先连接只是
-   可能机制之一，很多真实网络的度分布并非严格幂律 (Barabási & Albert, 1999)。**数据符合幂律，只说明"不能拒绝"，
-   不说明机制被证明。** 证据强度：方法共识。
+3. **Inferring mechanism back from a distribution does not work: the same power law can come from different mechanisms, and fitting cannot replace mechanistic evidence.** Barabási & Albert (1999)
+   explain the power-law degree distribution of scale-free networks with preferential attachment; Newman (2005) also discusses generating mechanisms such as preferential attachment and the Yule process. But preferential attachment is only
+   one possible mechanism, and the degree distributions of many real networks are not strictly power-law (Barabási & Albert, 1999). **Data consistent with a power law only means “cannot reject”,
+   not that a mechanism has been proved.** Evidence strength: methodological consensus.
 
-4. **自组织临界（SOC）是很有吸引力的机制，但"看起来像幂律"不能证明系统处于 SOC。** Bak et al. (1987) 的
-   沙堆模型在无外部调参下自发演化到临界态，产生幂律分布的雪崩；但沙堆的幂律是模型性质，不能直接推出真实系统
-   处于自组织临界。Bak (1996) 把地震、物种灭绝、股市等归入 SOC，属于科普性论述，把大量现象归并的论证较弱。
-   证据强度：模型本身有力；对真实系统的外推有争议。
+4. **Self-organized criticality (SOC) is an attractive mechanism, but “looks like a power law” does not prove the system is at SOC.** The sandpile model of Bak et al. (1987)
+   spontaneously evolves to a critical state without external tuning, producing power-law distributed avalanches; but the sandpile power law is a model property and does not directly imply that a real system
+   is at self-organized criticality. Bak (1996) lumps earthquakes, species extinctions, stock markets, and so on into SOC; this is popular-science exposition, and the argument lumping many phenomena together is weak.
+   Evidence strength: the model itself is powerful; extrapolation to real systems is contested.
 
-5. **临界转变前常有可监测的早期预警信号：临界慢化、方差与自相关升高；但它们不是充分条件。** Scheffer et al.
-   (2009) 给出恢复速率变慢、方差与自相关升高的机制与时间序列监测方法；同时提醒噪声与季节性会产生假阳性。
-   Scheffer et al. (2012) 进一步指出：不同系统适用不同指标，预测"何时"跨阈值仍受随机性与观测尺度限制。
-   证据强度：机制清楚、应用广泛；预测能力有限。
+5. **Critical transitions are often preceded by monitorable early-warning signals: critical slowing down, rising variance and autocorrelation; but they are not sufficient conditions.** Scheffer et al.
+   (2009) give the mechanism and time-series monitoring methods for slower recovery, rising variance, and rising autocorrelation, while warning that noise and seasonality produce false positives.
+   Scheffer et al. (2012) further point out that different systems call for different indicators, and predicting “when” a threshold will be crossed is still limited by randomness and the observation scale.
+   Evidence strength: mechanism clear, applications widespread; predictive power limited.
 
-6. **标度律有经验支持，但指数与普适性有争议：可引用定性方向，不要拿具体指数做预测。** Bettencourt et al.
-   (2007) 发现多数城市指标随人口以幂律标度，并区分出基础设施的亚线性与产出、创新的超线性；West et al. (1997)
-   用分形运输网络解释代谢率与体重的 3/4 次幂。**但 Arcaute et al. (2015) 用数千种城市边界划分检验，发现
-   大多数城市指标随人口近似线性、指数对边界定义高度敏感，普适标度律未得到证实**；生物标度的数据拟合也存在
-   争议 (West et al., 1997)。证据强度：定性方向有经验支持；具体指数有争议。
+6. **Scaling laws have empirical support, but exponents and universality are contested: the qualitative direction can be cited, but do not use specific exponents for prediction.** Bettencourt et al.
+   (2007) find that most urban indicators scale as a power law with population, and distinguish sublinear infrastructure from superlinear output and innovation; West et al. (1997)
+   explain metabolic rate as the 3/4 power of body mass with a fractal transport network. **But Arcaute et al. (2015), testing with thousands of city-boundary delineations, find that
+   most urban indicators scale approximately linearly with population and that exponents are highly sensitive to boundary definitions; universal scaling laws are not confirmed**; data fits for biological scaling are also
+   contested (West et al., 1997). Evidence strength: the qualitative direction has empirical support; specific exponents are contested.
 
-7. **人类活动不是泊松过程：等待时间呈重尾，活动具有突发性。** Barabási (2005) 用任务排队模型生成重尾的
-   等待时间分布，解释了电子邮件等人类行为中的突发与重尾；该结论基于特定数据，普适性有争议。
-   证据强度：初步/有争议；不要从一类行为推到所有人类活动。
+7. **Human activity is not a Poisson process: waiting times are heavy-tailed and activity is bursty.** Barabási (2005) uses a task-queueing model to generate heavy-tailed
+   waiting-time distributions, explaining bursting and heavy tails in human behavior such as email; the conclusion is based on specific data, and its generality is contested.
+   Evidence strength: preliminary / contested; do not generalize from one class of behavior to all human activity.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**检验一个声称的幂律**
-- log-log 图只是描述，不是检验【经验】。不要只对 log-log 坐标做最小二乘直线拟合 (Clauset et al., 2009)。
-- 用极大似然估计指数，并用 KS 等做拟合优度；同时拟合对数正态、指数、拉伸指数等替代分布做比较 (Clauset et al., 2009)。
-- 检查尾部起点 x_min 的选择是否稳健、样本量够不够；报告置信区间与敏感性分析 (Clauset et al., 2009)。
-- 数据是离散、截断或有测量误差时用相应变体，不要照搬连续公式【经验】。
-- 结论写成"与幂律相容/优于替代分布"，而不是"证明了幂律" (Clauset et al., 2009)。
-- 网络数据（如度分布）：优先连接能生成幂律，但不是唯一机制 (Barabási & Albert, 1999; Newman, 2005)。
+**Testing a claimed power law**
+- A log-log plot is only a description, not a test [Experience]. Do not just fit a least-squares line to log-log coordinates (Clauset et al., 2009).
+- Estimate the exponent by maximum likelihood and assess goodness of fit with KS and other tests; also fit alternative distributions such as lognormal, exponential, and stretched exponential for comparison (Clauset et al., 2009).
+- Check whether the choice of tail starting point x_min is robust and whether the sample size is sufficient; report confidence intervals and sensitivity analyses (Clauset et al., 2009).
+- When data are discrete, truncated, or have measurement error, use the corresponding variant; do not copy the continuous formulas [Experience].
+- Write the conclusion as “compatible with a power law / preferred over alternative distributions”, not “proved a power law” (Clauset et al., 2009).
+- Network data (such as degree distributions): preferential attachment can generate power laws, but it is not the only mechanism (Barabási & Albert, 1999; Newman, 2005).
 
-**判断是否在临界 / 是否 SOC**
-- 找多尺度证据：分布、涨落、相关长度、有限尺寸标度；单一幂律不够 (Goldenfeld & Kadanoff, 1999; Sornette, 2000)。
-- 检验 SOC 需要机制证据：系统是否无外部调参自发回到临界、扰动是否产生幂律雪崩、模型能否对应到系统 (Bak et al., 1987)。
-- 不要把"有 1/f 噪声或幂律雪崩"当作 SOC 的证据；沙堆幂律是模型性质 (Bak et al., 1987)。
-- 【经验】报告观测窗口、样本量、截断点；小样本下的幂律很脆弱。
+**Judging whether it is critical / at SOC**
+- Look for multiscale evidence: distributions, fluctuations, correlation length, finite-size scaling; a single power law is not enough (Goldenfeld & Kadanoff, 1999; Sornette, 2000).
+- Testing SOC requires mechanistic evidence: does the system spontaneously return to criticality without external tuning, do perturbations produce power-law avalanches, and can the model be mapped onto the system (Bak et al., 1987).
+- Do not treat “has 1/f noise or power-law avalanches” as evidence of SOC; the sandpile power law is a model property (Bak et al., 1987).
+- [Experience] Report the observation window, sample size, and cutoff point; power laws under small samples are fragile.
 
-**临界转变的监测与预警**
-- 用临界慢化指标：恢复速率下降、方差上升、自相关上升 (Scheffer et al., 2009)。
-- 多指标、多尺度交叉验证；单一指标在噪声与季节性下会假阳性 (Scheffer et al., 2009)。
-- 不同系统用不同指标，先在已知转变的系统上校准；不要承诺"何时"会发生 (Scheffer et al., 2012)。
-- 【经验】把预警信号当"风险升高"而不是"倒计时"；写清假阳性率与基线。
+**Monitoring and early warning of critical transitions**
+- Use critical-slowing-down indicators: declining recovery rate, rising variance, rising autocorrelation (Scheffer et al., 2009).
+- Cross-validate across multiple indicators and multiple scales; a single indicator gives false positives under noise and seasonality (Scheffer et al., 2009).
+- Different systems use different indicators; calibrate first on systems with known transitions; do not promise “when” it will happen (Scheffer et al., 2012).
+- [Experience] Treat early-warning signals as “rising risk” rather than a “countdown”; state the false-positive rate and the baseline.
 
-**标度律与城市/生物**
-- 估计标度指数时说明城市/样本的定义、是截面还是纵向、规模跨多少个数量级 (Bettencourt et al., 2007)。
-- 超线性社会经济指标是经验规律，不要直接当政策因果结论【经验】。
-- 用 WBE 一类机制模型时检查数据与适用范围；生物标度拟合有争议 (West et al., 1997)。
-- 【经验】报告残差、置信区间与稳健性；换定义重算一次。
+**Scaling laws and cities / biology**
+- When estimating scaling exponents, state the definition of the city / sample, whether the data are cross-sectional or longitudinal, and how many orders of magnitude the size spans (Bettencourt et al., 2007).
+- Superlinear socioeconomic indicators are empirical regularities; do not treat them directly as causal policy conclusions [Experience].
+- When using a mechanistic model such as WBE, check the data and the range of applicability; fits of biological scaling are contested (West et al., 1997).
+- [Experience] Report residuals, confidence intervals, and robustness; recompute once with a different definition.
 
-**人类行为/突发活动**
-- 先检验是否泊松：间隔分布是否重尾、是否有突发性 (Barabási, 2005)。
-- 排队模型是候选机制之一，不是唯一解释；先在自己的数据上验证 (Barabási, 2005)。
-- 【经验】区分个体突发与群体节律（昼夜、周）；不要把任务排队机制套到所有行为。
+**Human behavior / bursty activity**
+- First test whether it is Poisson: whether the interval distribution is heavy-tailed and whether there is bursting (Barabási, 2005).
+- The queueing model is one candidate mechanism, not the only explanation; validate it on your own data first (Barabási, 2005).
+- [Experience] Distinguish individual bursts from population rhythms (daily, weekly); do not apply the task-queueing mechanism to all behavior.
 
-**写论文/审稿时的固定动作**
-- 幂律：给 MLE、拟合优度、替代分布比较与 x_min 敏感性；不要只放一张 log-log 图 (Clauset et al., 2009; Newman, 2005)。
-- SOC：区分"模型产生幂律"与"数据支持 SOC"，机制要与系统对应 (Bak et al., 1987)。
-- 早期预警：报告基线假阳性率与多指标一致性 (Scheffer et al., 2009; Scheffer et al., 2012)。
+**Routine checks when writing / reviewing**
+- Power laws: give MLE, goodness of fit, comparison with alternative distributions, and x_min sensitivity; do not just show one log-log plot (Clauset et al., 2009; Newman, 2005).
+- SOC: distinguish “the model produces a power law” from “the data support SOC”; the mechanism must map onto the system (Bak et al., 1987).
+- Early warning: report the baseline false-positive rate and consistency across indicators (Scheffer et al., 2009; Scheffer et al., 2012).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| log-log 图上是直线，就是幂律 | 要 MLE 拟合、拟合优度与替代分布比较 | (Clauset et al., 2009; Newman, 2005) |
-| 重尾就是幂律/无标度 | 重尾可来自对数正态、拉伸指数等，需比较 | (Newman, 2005; Clauset et al., 2009) |
-| 拟合出幂律就找到了机制 | 同分布可来自不同机制，需独立机制证据 | (Barabási & Albert, 1999; Clauset et al., 2009) |
-| 有幂律雪崩，所以系统自组织临界 | 沙堆幂律是模型性质；现实 SOC 需机制证据 | (Bak et al., 1987) |
-| 复杂系统都停在临界点 | 临界只是一类机制；过度统一的论证较弱 | (Bak, 1996) |
-| 有早期预警信号就一定会临界转变 | 非充分条件；噪声与季节性会假阳性 | (Scheffer et al., 2009) |
-| 预警信号能预测何时崩溃 | 何时跨阈值受随机性与观测尺度限制 | (Scheffer et al., 2012) |
-| 城市标度指数是普适常数，可直接用于政策 | 系数随城市定义与截面数据变化 | (Bettencourt et al., 2007) |
-| 生物的 3/4 标度律已无争议 | 理论推导，部分数据拟合有争议 | (West et al., 1997) |
-| 人类活动是泊松过程 | 等待时间重尾、活动突发 | (Barabási, 2005) |
-| 突发性是人类行为的普适规律 | 基于电子邮件等特定数据，普适性有争议 | (Barabási, 2005) |
-| 1/f 噪声就证明系统处于自组织临界 | 只说明有标度；沙堆的幂律是模型性质 | (Bak et al., 1987) |
+| A straight line on a log-log plot means a power law | Requires MLE fitting, goodness of fit, and comparison with alternative distributions | (Clauset et al., 2009; Newman, 2005) |
+| A heavy tail is a power law / scale-free | Heavy tails can come from lognormal, stretched exponential, etc.; comparison is needed | (Newman, 2005; Clauset et al., 2009) |
+| Fitting a power law finds the mechanism | The same distribution can come from different mechanisms; independent mechanistic evidence is needed | (Barabási & Albert, 1999; Clauset et al., 2009) |
+| Power-law avalanches mean the system is self-organized critical | The sandpile power law is a model property; real-world SOC needs mechanistic evidence | (Bak et al., 1987) |
+| All complex systems sit at a critical point | Criticality is only one class of mechanism; over-unified arguments are weak | (Bak, 1996) |
+| Early-warning signals guarantee a critical transition | Not a sufficient condition; noise and seasonality produce false positives | (Scheffer et al., 2009) |
+| Early-warning signals can predict when collapse happens | When the threshold is crossed is limited by randomness and the observation scale | (Scheffer et al., 2012) |
+| Urban scaling exponents are universal constants usable directly in policy | Coefficients change with city definitions and cross-sectional data | (Bettencourt et al., 2007) |
+| The biological 3/4 scaling law is no longer contested | Theoretical derivation; fits to some data are contested | (West et al., 1997) |
+| Human activity is a Poisson process | Waiting times are heavy-tailed and activity is bursty | (Barabási, 2005) |
+| Burstiness is a universal law of human behavior | Based on specific data such as email; generality is contested | (Barabási, 2005) |
+| 1/f noise proves the system is at self-organized criticality | It only shows scaling; the sandpile power law is a model property | (Bak et al., 1987) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **幂律到底有多普遍**（有争议）：Clauset et al. (2009) 的严格流程让很多声称的幂律失败；Newman (2005) 则把
-  幂律/Pareto/Zipf 视为有广泛生成机制的现象。争的不是"有没有幂律"，而是"默认它常见，还是默认它罕见"。
-- **自组织临界的适用范围**（有争议）：Bak et al. (1987) 的沙堆模型是强有力的机制示例；Bak (1996) 把地震、
-  灭绝、股市都纳入 SOC，归并论证较弱；真实系统是否自组织到临界，需要逐案检验。
-- **早期预警信号的统计功效**（前沿，初步）：Scheffer et al. (2009) 给出机制与指标，Scheffer et al. (2012)
-  承认不同系统适用不同指标、预测时间受限；假阳性与漏报的权衡仍无统一标准。
-- **标度律的机制**（有争议）：West et al. (1997) 的分形运输网络解释 3/4 幂，后来对部分生物数据的拟合存在争议。
-  城市标度 (Bettencourt et al., 2007) 的截面数据与定义依赖也限制因果解释。
-- **人类动力学的普适性**（有争议）：Barabási (2005) 的排队模型解释重尾等待时间；数据来源有限，普适性有争议。
-- **临界预测在金融等领域的应用**（有争议）：Sornette (2000) 介绍了临界现象工具，书中部分应用案例（如金融预测）
-  争议较大。
+- **How common power laws really are** (contested): The rigorous procedure of Clauset et al. (2009) makes many claimed power laws fail; Newman (2005), by contrast, treats
+  power laws / Pareto / Zipf as phenomena with a wide range of generating mechanisms. The dispute is not “are there power laws” but “assume they are common, or assume they are rare”.
+- **Scope of self-organized criticality** (contested): The sandpile model of Bak et al. (1987) is a powerful mechanistic example; Bak (1996) brings earthquakes,
+  extinctions, and stock markets all into SOC with a weak lumping argument; whether real systems self-organize to criticality needs case-by-case testing.
+- **Statistical power of early-warning signals** (frontier, preliminary): Scheffer et al. (2009) give mechanisms and indicators, and Scheffer et al. (2012)
+  acknowledge that different systems need different indicators and that prediction time is limited; the trade-off between false positives and missed warnings still has no unified standard.
+- **Mechanisms of scaling laws** (contested): The fractal transport network of West et al. (1997) explains the 3/4 power, but later fits to some biological data are contested.
+  Cross-sectional data and definition dependence in urban scaling (Bettencourt et al., 2007) also limit causal interpretation.
+- **Generality of human dynamics** (contested): The queueing model of Barabási (2005) explains heavy-tailed waiting times; data sources are limited, and generality is contested.
+- **Applications of criticality prediction in finance and other fields** (contested): Sornette (2000) introduces tools of critical phenomena, but some application cases in the book (such as financial forecasting)
+  are widely contested.
 
-## 引用边界
+## Citation boundaries
 
-- Clauset et al. (2009)：只适用于单变量分布；不能替代机制解释；需要足够样本，x_min 选择影响指数估计。
-- Newman (2005)：偏数学与物理视角，实证检验细节不如 Clauset et al. (2009)；生成机制不等于数据证明。
-- Barabási & Albert (1999)：优先连接只是可能机制之一；很多真实网络的度分布并非严格幂律。
-- Bak et al. (1987)：沙堆模型的幂律是模型性质；不能直接推出真实系统处于自组织临界。
-- Bak (1996)：科普性论述；把大量现象归并入 SOC 的论证较弱。
-- Scheffer et al. (2009)：预警信号非充分条件；噪声与季节性造成假阳性。
-- Scheffer et al. (2012)：综述，未给出通用预测方法；预测何时跨阈值仍受限制。
-- Sornette (2000)：覆盖面广；部分应用案例（如金融预测）争议较大。
-- Bettencourt et al. (2007)：基于截面数据与特定国家的城市定义；标度系数会随定义变化。
-- West et al. (1997)：理论推导；后来对部分生物数据的拟合存在争议。
-- Barabási (2005)：基于电子邮件等特定数据；普适性有争议。
-- Goldenfeld & Kadanoff (1999)：短评，未给出系统方法；不能当实证检验依据。
+- Clauset et al. (2009): applies only to univariate distributions; cannot replace mechanistic explanation; requires sufficient samples, and the choice of x_min affects exponent estimates.
+- Newman (2005): a mathematical and physical perspective; empirical test details are less thorough than in Clauset et al. (2009); a generating mechanism is not proof from data.
+- Barabási & Albert (1999): preferential attachment is only one possible mechanism; the degree distributions of many real networks are not strictly power-law.
+- Bak et al. (1987): the power law of the sandpile model is a model property; it cannot directly imply that a real system is at self-organized criticality.
+- Bak (1996): popular-science exposition; the argument lumping many phenomena into SOC is weak.
+- Scheffer et al. (2009): early-warning signals are not sufficient conditions; noise and seasonality cause false positives.
+- Scheffer et al. (2012): a review, giving no general prediction method; predicting when a threshold will be crossed remains limited.
+- Sornette (2000): broad coverage; some application cases (such as financial forecasting) are widely contested.
+- Bettencourt et al. (2007): based on cross-sectional data and country-specific city definitions; scaling coefficients change with definitions.
+- West et al. (1997): theoretical derivation; later fits to some biological data are contested.
+- Barabási (2005): based on specific data such as email; generality is contested.
+- Goldenfeld & Kadanoff (1999): a short commentary, giving no systematic method; cannot serve as a basis for empirical tests.
